@@ -284,7 +284,7 @@ var STATUS={OK:['ok','Vinculado'],SIMULADO:['sim','Simulação'],IGNORADO:['ign'
 
 var PERFIS=['FIORINO','HR','VUC','3/4','TOCO','TRUCK','CARRETA','TRUCK LONG'];
 var NOMES_TIPO={vincular:'Vincular',iniciar:'Iniciar rota',roteirizar:'Roteirização',impactar:'Rota impactada',reentrega:'Reentrega',prealerta:'Pré-alerta'};
-var ABA_NOME={SUMARE:'Café Sumaré',GRU:'Café GRU',SJC:'Café SJC'};
+var ABA_NOME={SUMARE:'Café Sumaré',GRU:'Café GRU',SJC:'Café SJC',AGUDOS:'Café Agudos'};
 function hojeISO(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 var S={view:'gate',err:'',pass:'',acoes:[],enviados:[],msg:'',msgOk:false,msg2:'',msg2Ok:false,msg3:'',msg3Ok:false,pre:null,preTexto:'',edata:isoMais(hojeISO(),1),rdata:hojeISO(),rperfil:'',busy:false,prog:progGet(),poll:null};
 var root=document.getElementById('root');
@@ -339,8 +339,8 @@ function carregaPend(){
     return decrypt(env,S.pass).then(function(d){S.pend=d;render();},function(){});
   }).catch(function(){});
 }
-var OPS=[['TODAS','Todas'],['SUMARE','Café Sumaré'],['GRU','Café GRU'],['SJC','Café SJC'],['SEM','Sem operação']];
-var NOP={SUMARE:'Sumaré',GRU:'GRU',SJC:'SJC',SEM:'Sem operação'};
+var OPS=[['TODAS','Todas'],['SUMARE','Café Sumaré'],['GRU','Café GRU'],['SJC','Café SJC'],['AGUDOS','Café Agudos'],['SEM','Sem operação']];
+var NOP={SUMARE:'Sumaré',GRU:'GRU',SJC:'SJC',AGUDOS:'Agudos',SEM:'Sem operação'};
 /* cada rota e de UMA operacao: GRU_SJC (registro antigo) conta como GRU */
 function opDe(x){var o=(x&&x.operacao)||'SEM';return o==='GRU_SJC'?'GRU':o;}
 var SITS=[['TODAS','Todas as situações'],['finalizar','Falta finalizar'],['nao_iniciada','Não iniciadas'],['sem_movimento','Sem movimento'],['conferencia','Conferência']];
@@ -535,7 +535,7 @@ function graficoSla(serie,sm){
   return s+'</svg>';}
 /* um grafico de SLA diario por operacao (cada rota pertence a uma unica operacao) */
 function graficosPorOperacao(porOp){
-  var ordem=['SUMARE','GRU','SJC','SEM'],now=new Date();
+  var ordem=['SUMARE','GRU','SJC','AGUDOS','SEM'],now=new Date();
   var cards=ordem.filter(function(o){return porOp[o]&&porOp[o].length;}).map(function(o){
     var c=calcIx(porOp[o],now),ser=serieDia(c.venc),ok=c.sla!==null&&c.sla>=METAS.sla;
     return '<section class="ixcard"><div class="ix-h"><h2>'+(ABA_NOME[o]||NOP[o]||o)+'</h2><span class="opsla'+(c.sla===null?'':(ok?' g':' r'))+'">'+(c.sla===null?'—':fmt1(c.sla)+'%')+'</span></div>'+
@@ -606,8 +606,8 @@ var LIBP={};
 function carregaScript(u){return LIBP[u]||(LIBP[u]=new Promise(function(ok,err){var s=document.createElement('script');s.src=u;s.onload=ok;
   s.onerror=function(){delete LIBP[u];err(new Error('Não consegui carregar a biblioteca do relatório. Verifique a internet e tente de novo.'));};document.head.appendChild(s);}));}
 function carregaLibs(k){return LIBS[k].reduce(function(p,u){return p.then(function(){return carregaScript(u);});},Promise.resolve());}
-var REL_OPS=[['TODAS','Completo (todas as operações)'],['SUMARE','Café Sumaré'],['GRU','Café GRU'],['SJC','Café SJC']];
-var REL_ARQ={TODAS:'Completo',SUMARE:'Sumare',GRU:'GRU',SJC:'SJC'};
+var REL_OPS=[['TODAS','Completo (todas as operações)'],['SUMARE','Café Sumaré'],['GRU','Café GRU'],['SJC','Café SJC'],['AGUDOS','Café Agudos']];
+var REL_ARQ={TODAS:'Completo',SUMARE:'Sumare',GRU:'GRU',SJC:'SJC',AGUDOS:'Agudos'};
 function fmtDMA(iso){return String(iso).slice(8,10)+'/'+String(iso).slice(5,7)+'/'+String(iso).slice(0,4);}
 function fmtDM(iso){return String(iso).slice(8,10)+'/'+String(iso).slice(5,7);}
 function fmtDH(s){s=String(s||'');return s.slice(8,10)+'/'+s.slice(5,7)+' '+s.slice(11,16);}
@@ -700,7 +700,7 @@ function gerarPdf(d){
     doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(110,110,110);
     doc.text(d.aoVivo?'Rotas MANDALOG abertas agora, das mais críticas para as menos críticas. Vermelho = fora do prazo; amarelo = em alerta.':'Rotas que saíram '+(d.periodo?'entre '+fmtDMA(d.D)+' e '+fmtDMA(d.D2):'em '+fmtDMA(d.D))+' e ainda não foram finalizadas.',M,y+3.5);y+=8;
     if(!d.linhas.length){doc.setFontSize(10);doc.setTextColor(20,128,63);doc.setFont('helvetica','bold');doc.text('Nenhuma pendência para este período.',M,y+3);y+=8;}
-    else if(d.op==='TODAS'){['SUMARE','GRU','SJC','SEM'].forEach(function(o){var ls=d.linhas.filter(function(l){return l.op===o;});if(!ls.length)return;
+    else if(d.op==='TODAS'){['SUMARE','GRU','SJC','AGUDOS','SEM'].forEach(function(o){var ls=d.linhas.filter(function(l){return l.op===o;});if(!ls.length)return;
       titulo((ABA_NOME[o]||NOP[o])+' · '+ls.length+' pendência'+(ls.length>1?'s':'')+' · '+ls.filter(function(l){return l.faixa==='estourada';}).length+' fora do prazo',[200,90,0]);tabela(ls);});}
     else{tabela(d.linhas);}
     if(d.conf&&d.conf.length){
@@ -831,7 +831,7 @@ function andamento(){
 }
 /* ---------- reentregas: NFs nao entregues, lancadas pelo cliente como reentrega para outro dia ---------- */
 function reentregas(off){
-  return '<section class="card"><h2>Reentregas</h2><p class="hint">Notas que não foram entregues e que o cliente lançou como reentrega. Cole <b>uma NF por linha, com a senha ao lado</b> (<span class="mono">NF;senha</span>). O robô copia cliente e cidade da primeira entrega, na própria aba, e cria uma linha nova com STATUS = REENTREGA e a senha (Sumaré: coluna COMPLEMENTO; GRU e SJC: coluna SENHAS).</p>'+
+  return '<section class="card"><h2>Reentregas</h2><p class="hint">Notas que não foram entregues e que o cliente lançou como reentrega. Cole <b>uma NF por linha, com a senha ao lado</b> (<span class="mono">NF;senha</span>). O robô copia cliente e cidade da primeira entrega, na própria aba, e cria uma linha nova com STATUS = REENTREGA e a senha (Sumaré e Agudos: coluna COMPLEMENTO; GRU e SJC: coluna SENHAS).</p>'+
     '<form id="reentForm"><div class="grid">'+
     '<label>Nº do plano<input id="ePlano" class="mono" inputmode="numeric" placeholder="plano novo, ex.: 6103333346" maxlength="40" required></label>'+
     '<label>Data de saída<input id="eData" type="date" value="'+esc(S.edata)+'" required></label>'+
@@ -839,7 +839,7 @@ function reentregas(off){
     '<label>Placa<input id="ePlaca" class="mono" placeholder="ABC1D23" maxlength="8" required></label>'+
     '<label>Perfil do veículo<select id="ePerfil" class="sel" required><option value="">Escolha…</option>'+PERFIS.map(function(x){return '<option'+(S.eperfil===x?' selected':'')+'>'+x+'</option>';}).join('')+'</select></label></div>'+
     '<label style="margin-top:12px">NFs e senhas (uma por linha)<textarea id="eNfs" class="mono" rows="7" spellcheck="false" placeholder="436452;04526982&#10;436453;04526983&#10;436460;04527001" required></textarea></label>'+
-    '<div class="ops"><button class="btn" type="submit" data-aba="SUMARE"'+off+'>Café Sumaré</button><button class="btn" type="submit" data-aba="GRU"'+off+'>Café GRU</button><button class="btn" type="submit" data-aba="SJC"'+off+'>Café SJC</button></div></form>'+
+    '<div class="ops"><button class="btn" type="submit" data-aba="SUMARE"'+off+'>Café Sumaré</button><button class="btn" type="submit" data-aba="GRU"'+off+'>Café GRU</button><button class="btn" type="submit" data-aba="SJC"'+off+'>Café SJC</button><button class="btn" type="submit" data-aba="AGUDOS"'+off+'>Café Agudos</button></div></form>'+
     (S.msg3?'<p class="msg'+(S.msg3Ok?' ok':(S.busy?'':' bad'))+'" role="status">'+esc(S.msg3)+'</p>':'')+'</section>';
 }
 /* "436452;04526982" ou "436452 04526982" ou so "436452"  ->  [{nf, senha}] */
@@ -856,7 +856,7 @@ function leNfs(txt){
 }
 /* ---------- pre-alerta dos motoristas (texto padrao + mapa) ---------- */
 function prealerta(off){
-  var R=S.pre&&S.pre.r,h='<section class="card"><h2>Pré-alerta</h2><p class="hint">Texto padrão para o grupo dos motoristas. Informe plano, data e horário e escolha a operação pelo botão (Café Sumaré, Café GRU ou Café SJC): o robô traz o restante da <b>planilha</b> (e do <b>GM7</b> quando a planilha não tiver) e monta a mensagem e o mapa da rota.</p>'+
+  var R=S.pre&&S.pre.r,h='<section class="card"><h2>Pré-alerta</h2><p class="hint">Texto padrão para o grupo dos motoristas. Informe plano, data e horário e escolha a operação pelo botão (Café Sumaré, Café GRU, Café SJC ou Café Agudos): o robô traz o restante da <b>planilha</b> (e do <b>GM7</b> quando a planilha não tiver) e monta a mensagem e o mapa da rota.</p>'+
     '<form id="preForm"><div class="grid">'+
     '<label>Nº do plano<input id="prPlano" class="mono" inputmode="numeric" placeholder="ex.: 6103319770" maxlength="40" required></label>'+
     '<label>Data de saída<input id="prData" type="date" value="'+esc(S.prdata||hojeISO())+'" required></label>'+
@@ -864,7 +864,7 @@ function prealerta(off){
     '<label>Senha (opcional)<input id="prSenha" class="mono" placeholder="senha da rota" maxlength="40"></label>'+
     '<label>Controle Nº (opcional)<input id="prCtl" class="mono" maxlength="30"></label>'+
     '<label>Nº Pré-Ordem (opcional)<input id="prPre" class="mono" maxlength="30"></label></div>'+
-    '<div class="ops"><button class="btn" type="submit" data-aba="SUMARE"'+(S.pre&&S.pre.estado==='aguardando'?' disabled':off)+'>Café Sumaré</button><button class="btn" type="submit" data-aba="GRU"'+(S.pre&&S.pre.estado==='aguardando'?' disabled':off)+'>Café GRU</button><button class="btn" type="submit" data-aba="SJC"'+(S.pre&&S.pre.estado==='aguardando'?' disabled':off)+'>Café SJC</button></div></form>';
+    '<div class="ops"><button class="btn" type="submit" data-aba="SUMARE"'+(S.pre&&S.pre.estado==='aguardando'?' disabled':off)+'>Café Sumaré</button><button class="btn" type="submit" data-aba="GRU"'+(S.pre&&S.pre.estado==='aguardando'?' disabled':off)+'>Café GRU</button><button class="btn" type="submit" data-aba="SJC"'+(S.pre&&S.pre.estado==='aguardando'?' disabled':off)+'>Café SJC</button><button class="btn" type="submit" data-aba="AGUDOS"'+(S.pre&&S.pre.estado==='aguardando'?' disabled':off)+'>Café Agudos</button></div></form>';
   if(S.pre&&S.pre.msg)h+='<p class="msg'+(S.pre.estado==='erro'?' bad':(S.pre.estado==='pronto'?' ok':''))+'" role="status">'+esc(S.pre.msg)+'</p>';
   if(R&&R.texto){var c=R.conferencia||{};
     h+='<div class="sep"></div><h2 style="font-size:20px">Mensagem pronta</h2>'+
@@ -1029,7 +1029,7 @@ function render(){
       '<label>Nº do plano<input id="rPlano" class="mono" inputmode="numeric" placeholder="ex.: 6103333346" maxlength="40" required></label>'+
       '<label>Data do lançamento<input id="rData" type="date" value="'+esc(S.rdata)+'" required></label>'+
       '<label>Perfil do veículo<select id="rPerfil" class="sel" required><option value="">Escolha…</option>'+PERFIS.map(function(x){return '<option'+(S.rperfil===x?' selected':'')+'>'+x+'</option>';}).join('')+'</select></label></div>'+
-      '<div class="ops"><button class="btn" type="submit" data-aba="SUMARE"'+off+'>Café Sumaré</button><button class="btn" type="submit" data-aba="GRU"'+off+'>Café GRU</button><button class="btn" type="submit" data-aba="SJC"'+off+'>Café SJC</button></div></form>'+
+      '<div class="ops"><button class="btn" type="submit" data-aba="SUMARE"'+off+'>Café Sumaré</button><button class="btn" type="submit" data-aba="GRU"'+off+'>Café GRU</button><button class="btn" type="submit" data-aba="SJC"'+off+'>Café SJC</button><button class="btn" type="submit" data-aba="AGUDOS"'+off+'>Café Agudos</button></div></form>'+
       '<div class="sep"></div>'+
       '<h2 style="font-size:20px">Rota impactada</h2><p class="hint">O cliente cancelou o plano? Muda a coluna de emissão das linhas desse plano para NÃO EMITIR, em todas as abas. Não apaga nada.</p>'+
       '<form id="impForm"><div class="grid"><label>Nº do plano<input id="iPlano" class="mono" inputmode="numeric" placeholder="ex.: 6103333346" maxlength="40" required></label>'+
@@ -1092,7 +1092,7 @@ root.addEventListener('submit',function(ev){
   if(id==='roteForm'){
     var aba=ev.submitter&&ev.submitter.getAttribute('data-aba');
     var p3=document.getElementById('rPlano').value.trim(),dt=document.getElementById('rData').value,pf=document.getElementById('rPerfil').value;
-    if(!aba){S.msg2='Escolha a operação pelos botões Café Sumaré, Café GRU ou Café SJC.';S.msg2Ok=false;render();return;}
+    if(!aba){S.msg2='Escolha a operação pelos botões Café Sumaré, Café GRU, Café SJC ou Café Agudos.';S.msg2Ok=false;render();return;}
     if(!/^[A-Za-z0-9._\- ]{3,40}$/.test(p3)){S.msg2='Número do plano inválido.';S.msg2Ok=false;render();return;}
     if(!/^\d{4}-\d{2}-\d{2}$/.test(dt)){S.msg2='Escolha a data do lançamento.';S.msg2Ok=false;render();return;}
     if(PERFIS.indexOf(pf)<0){S.msg2='Escolha o perfil do veículo.';S.msg2Ok=false;render();return;}
@@ -1103,7 +1103,7 @@ root.addEventListener('submit',function(ev){
     var pp=document.getElementById('prPlano').value.trim(),pd=document.getElementById('prData').value,ph=document.getElementById('prHora').value,ps=document.getElementById('prSenha').value.trim();
     var abaP=ev.submitter&&ev.submitter.getAttribute('data-aba');
     function ep(m){S.pre={estado:'erro',msg:m};render();}
-    if(!abaP)return ep('Escolha a operação pelos botões Café Sumaré, Café GRU ou Café SJC.');
+    if(!abaP)return ep('Escolha a operação pelos botões Café Sumaré, Café GRU, Café SJC ou Café Agudos.');
     if(!/^[A-Za-z0-9._\- ]{3,40}$/.test(pp))return ep('Número do plano inválido.');
     if(!/^\d{4}-\d{2}-\d{2}$/.test(pd))return ep('Escolha a data de saída.');
     if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(ph))return ep('Informe o horário (HH:MM).');
@@ -1114,7 +1114,7 @@ root.addEventListener('submit',function(ev){
     var pf5=document.getElementById('ePerfil').value;
     var nfs=leNfs(document.getElementById('eNfs').value);
     function e3(m){S.msg3=m;S.msg3Ok=false;render();}
-    if(!aba5)return e3('Escolha a operação pelos botões Café Sumaré, Café GRU ou Café SJC.');
+    if(!aba5)return e3('Escolha a operação pelos botões Café Sumaré, Café GRU, Café SJC ou Café Agudos.');
     if(!/^[A-Za-z0-9._\- ]{3,40}$/.test(pl5))return e3('Número do plano inválido.');
     if(!/^\d{4}-\d{2}-\d{2}$/.test(dt5))return e3('Escolha a data de saída.');
     if(mo5.length<3)return e3('Informe o motorista.');
