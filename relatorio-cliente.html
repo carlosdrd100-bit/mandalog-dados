@@ -236,6 +236,8 @@ table.rt{width:100%;border-collapse:collapse;font-size:16px}
 .rt td:first-child{border-left:6px solid var(--rc,#cbd3e1)}
 .rt tr.r-NO_PATIO{--rc:var(--info)}.rt tr.r-CARREGANDO{--rc:var(--wa)}.rt tr.r-CARREGADO{--rc:var(--ok)}.rt tr.r-IMPACTADO{--rc:var(--no)}.rt tr.r-AGUARDANDO{--rc:#b9c2d3}
 .rt .hh{font-weight:800;font-size:20px;color:var(--navy);white-space:nowrap;width:150px}
+.rt .ofn{display:inline-block;margin-bottom:4px;padding:3px 9px;border-radius:7px;background:var(--navy);color:#fff;font-family:Consolas,Menlo,"Roboto Mono","DejaVu Sans Mono","Courier New",monospace;font-weight:800;font-size:18px;letter-spacing:.04em;white-space:nowrap}
+.rt .ofn small{font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:11px;font-weight:800;color:#ffb36b;margin-right:6px;letter-spacing:.06em}
 .rt td.mo{width:330px}.rt td.mo b{display:block}
 .rt .dd{display:block;font-size:13px;font-weight:800;color:#55607a;text-transform:uppercase}
 .rt .sub{display:block;font-size:13px;color:#6f7a92}
@@ -630,7 +632,7 @@ function colDia(p,realHora){
 }
 function colMot(p){return '<td class="mo"><b>'+esc(p.motorista||'Sem motorista')+'</b><span class="sub">Placa '+esc(placaDe(p)||'—')+' · '+esc(p.perfil)+'</span>'+
   (reentrega(p)?'<span class="bdg re">↻ '+esc(TX_REENT.toUpperCase())+'</span>':'')+'</td>';}
-function colDest(p){return '<td>'+esc(p.cidade)+'<span class="sub">OF '+esc(p.of)+' · '+esc(p.entregas)+' entregas</span></td>';}
+function colDest(p){return '<td><span class="ofn"><small>OF</small>'+esc(p.of)+'</span><span style="display:block">'+esc(p.cidade)+'</span><span class="sub">'+esc(p.entregas)+' entregas</span></td>';}
 
 function renderCli(){
   var l=doDia(),c=conta(l),fech=S.tipo==='fech';
@@ -662,14 +664,14 @@ function renderCli(){
       (c.imp?' '+c.imp+' plano'+(c.imp===1?' não pôde ser atendido':'s não puderam ser atendidos')+' (motivo informado abaixo).':'')+'</div>';
   }
   html+='<div class="rel-s wa"><h3>⏳ '+(fech?'Pendentes para o próximo turno':'Pendentes · dia e horário de carregamento')+'<span class="n">'+pend.length+'</span></h3>'+
-    (pend.length?'<table class="rt"><thead><tr><th>Dia / horário</th><th>Motorista / placa</th><th>Destino</th><th class="c">Atrelado GM</th><th class="c">Logado GM</th><th class="c">Situação</th></tr></thead><tbody>'+
+    (pend.length?'<table class="rt"><thead><tr><th>Dia / horário</th><th>Motorista / placa</th><th>OF / Destino</th><th class="c">Atrelado GM</th><th class="c">Logado GM</th><th class="c">Situação</th></tr></thead><tbody>'+
       pend.map(function(p){var s=situacao(p),g=gmDe(p);return '<tr class="r-'+s+'">'+colDia(p)+colMot(p)+colDest(p)+'<td class="c">'+pillGM(g&&g.atrelado,g)+'</td><td class="c">'+pillGM(g&&g.logado,g)+'</td><td class="c"><span class="pill p-'+s+'">'+ST[s]+'</span></td></tr>';}).join('')+
       '</tbody></table>':'<div class="rel-vz">Nenhum carregamento pendente.</div>')+'</div>';
   if(imp.length)html+='<div class="rel-s no"><h3>⚠ Planos impactados <small>não atendidos · motivo</small><span class="n">'+imp.length+'</span></h3>'+
-    '<table class="rt"><thead><tr><th>Dia</th><th>Motorista / placa</th><th>Destino</th><th>Motivo</th></tr></thead><tbody>'+
+    '<table class="rt"><thead><tr><th>Dia</th><th>Motorista / placa</th><th>OF / Destino</th><th>Motivo</th></tr></thead><tbody>'+
     imp.map(function(p){var m=mk(p)||{};return '<tr class="r-IMPACTADO">'+colDia(p)+colMot(p)+colDest(p)+'<td class="mt">'+esc(m.motivo||'motivo não informado')+'</td></tr>';}).join('')+'</tbody></table></div>';
   html+='<div class="rel-s ok"><h3>✓ Carregamentos realizados<span class="n">'+feitos.length+'</span></h3>'+
-    (feitos.length?'<table class="rt"><thead><tr><th>Carregado</th><th>Motorista / placa</th><th>Destino</th><th class="c">Chegada</th><th class="c">Atrelado GM</th><th class="c">Logado GM</th></tr></thead><tbody>'+
+    (feitos.length?'<table class="rt"><thead><tr><th>Carregado</th><th>Motorista / placa</th><th>OF / Destino</th><th class="c">Chegada</th><th class="c">Atrelado GM</th><th class="c">Logado GM</th></tr></thead><tbody>'+
       feitos.map(function(p){var m=mk(p)||{},g=gmDe(p);return '<tr class="r-CARREGADO">'+colDia(p,m.carregado)+colMot(p)+colDest(p)+'<td class="c">'+esc(m.chegou||'—')+'</td><td class="c">'+pillGM(g&&g.atrelado,g)+'</td><td class="c">'+pillGM(g&&g.logado,g)+'</td></tr>';}).join('')+'</tbody></table>'
       :'<div class="rel-vz">Nenhum carregamento concluído até agora.</div>')+'</div>';
   html+='<div class="rel-f"><span>Conferente: <b>'+esc(CONFERENTE)+'</b>'+(semGM?' · '+semGM+' pendente'+(semGM===1?'':'s')+' com ajuste no GM em andamento':'')+'</span><span>GM7Driver lido às <b>'+(S.gmEm?hm(S.gmEm):'—')+'</b> · <b>Mandalog</b> Operações Logísticas</span></div>';
