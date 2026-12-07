@@ -543,6 +543,9 @@ function pedir(f){
     .then(function(x){
       if(!S.pre||S.pre.id!==id)return;
       if(!(x.j&&x.j.ok)){S.pre={id:id,estado:'erro',msg:'Não foi possível gerar: '+((x.j&&x.j.erro)||('HTTP '+x.s)),r:null};render();return;}
+      /* sem a planilha nao da para saber se e agendamento: nao monta mensagem */
+      if((x.j.avisos||[]).some(function(a){return /^(planilhas nao lidas|programação diária não lida|roteirização não lida)/.test(a);})){
+        S.pre={id:id,estado:'erro',msg:'A planilha do Google não respondeu, então nenhum pré-alerta foi montado. Clique no motorista de novo.',r:null};render();return;}
       var r=montar(x.j,f);S.mot=r.conferencia.motorista||f.motorista||'';S.fone=fones()[chave(S.mot)]||'';S.pre={id:id,estado:'pronto',msg:'Pré-alerta gerado'+(r.agenda?' · ENTREGA AGENDADA':' · rota normal'),r:r};S.preTexto=r.texto;render();var al=document.getElementById('resultado');if(al&&al.scrollIntoView)al.scrollIntoView({behavior:'smooth'});})
     .catch(function(){if(S.pre&&S.pre.id===id){S.pre={id:id,estado:'erro',msg:'Não consegui falar com a Cloudflare.',r:null};render();}});
 }
