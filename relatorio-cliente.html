@@ -14,6 +14,14 @@
   --r:16px; --sh:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06);
 }
 *{box-sizing:border-box}
+.login{position:fixed;inset:0;z-index:50;background:rgba(20,40,75,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.login[hidden]{display:none}
+.login form{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:22px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px}
+.login img{height:44px;align-self:center}
+.login b{font-size:17px;text-align:center}
+.login input{font:inherit;font-size:16px;padding:12px;border:1px solid var(--ln);border-radius:10px;width:100%}
+.login button{font:inherit;font-weight:700;padding:12px;border:0;border-radius:10px;background:var(--or);color:#fff;cursor:pointer}
+.login .msg{color:var(--no);font-size:13px;text-align:center;min-height:1em}
 html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 "Segoe UI",Roboto,system-ui,-apple-system,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 button{font:inherit;cursor:pointer}
 .app{max-width:1180px;margin:0 auto;padding:0 14px 110px}
@@ -185,6 +193,11 @@ table.rt{width:100%;border-collapse:separate;border-spacing:0;font-size:16px}
 
 <div class="fundo" id="fundo"><div class="folha" id="folha"></div></div>
 <div class="toast" id="toast"></div>
+<div class="login" id="login" hidden><form id="loginForm" autocomplete="on">
+  <img id="loginLogo" alt="Mandalog"><b>Relatório de carregamentos</b>
+  <input id="loginSenha" type="password" autocomplete="current-password" placeholder="Senha do relatório" aria-label="Senha do relatório">
+  <div class="msg" id="loginMsg"></div><button type="submit">Entrar</button>
+</form></div>
 
 <script>
 /* =====================================================================
@@ -241,11 +254,16 @@ function curto(n){n=String(n||'').trim().split(/\s+/);return n.length>2?n[0]+' '
 function gmSimulado(lista){var g={};lista.forEach(function(p,i){var a=(i%5)!==3, l=a&&(i%4)!==2;g[p.of]={atrelado:a,logado:l,placa:a?'':'',simulado:true};});return g;}
 
 function k(p){return p.of+'|'+p.data;}
-function api(corpo){
-  corpo.senha=senha();
-  return fetch(WORKER_URL.replace(/\/$/,'')+'/relatorio',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)})
-    .then(function(r){return r.json().catch(function(){return {ok:false,erro:'HTTP '+r.status};});})
-    .then(function(j){if(j&&!j.ok&&/senha/i.test(j.erro||''))LS.del(LS_SENHA);return j;});
+function api(corpo,msg){
+  return senha(msg).then(function(s){
+    corpo.senha=s;
+    return fetch(WORKER_URL.replace(/\/$/,'')+'/relatorio',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)})
+      .then(function(r){return r.json().catch(function(){return {ok:false,erro:'HTTP '+r.status};});})
+      .then(function(j){
+        if(j&&!j.ok&&/senha/i.test(j.erro||'')){LS.del(LS_SENHA);return api(corpo,'Senha incorreta. Tente de novo.');}
+        return j;
+      });
+  });
 }
 function carregar(){
   S.carregando=true;$('dot').style.background='#d97706';$('syncTxt').textContent='lendo planilha e GM7…';
@@ -265,7 +283,24 @@ function carregar(){
     escolheDia();render();
   }
 }
-function senha(){var s=LS.get(LS_SENHA);if(!s){s=(prompt('Senha do relatório Mandalog:')||'').trim();if(s)LS.set(LS_SENHA,s);}return s||'';}
+/* senha pedida numa tela da própria página (prompt() não funciona no navegador interno do WhatsApp e de outros apps) */
+var pedindoSenha=null;
+function senha(msg){
+  var s=LS.get(LS_SENHA);
+  if(s)return Promise.resolve(s);
+  if(pedindoSenha){if(msg)$('loginMsg').textContent=msg;return pedindoSenha;}
+  pedindoSenha=new Promise(function(ok){
+    var o=$('login'),i=$('loginSenha');
+    $('loginLogo').src=LOGO;$('loginMsg').textContent=msg||'';i.value='';o.hidden=false;
+    setTimeout(function(){i.focus();},60);
+    $('loginForm').onsubmit=function(e){
+      e.preventDefault();var v=i.value.trim();
+      if(!v){$('loginMsg').textContent='Digite a senha.';return;}
+      LS.set(LS_SENHA,v);o.hidden=true;pedindoSenha=null;ok(v);
+    };
+  });
+  return pedindoSenha;
+}
 
 function salvarMarca(chave,dados){
   var antes=S.marcas[chave];
