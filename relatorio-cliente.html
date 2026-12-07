@@ -71,6 +71,17 @@ button{font:inherit;cursor:pointer}
 .hora{background:var(--navy);color:#fff;border-radius:10px;padding:6px 8px;text-align:center;min-width:58px;font-weight:700;font-size:16px;line-height:1.1}
 .hora small{display:block;font-size:10px;font-weight:600;opacity:.75;text-transform:uppercase}
 .hora.aj{background:var(--or)}
+.of-t .pl{color:var(--tx)}.of-t .pl strong{font-weight:800;letter-spacing:.03em}
+.hora em{display:block;font-style:normal;font-size:11px;font-weight:700;opacity:.9;margin-bottom:1px}
+.acoes button.dt{flex:0 0 auto;border-color:var(--or);color:var(--or)}
+.rapidos{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.rapidos button{border:1px solid var(--ln);background:#fff;border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px;color:var(--navy)}
+.rapidos button.re{border-color:var(--or);color:var(--or)}
+.rapidos button.re.on{background:var(--or);color:#fff}
+.tag.t-re{background:var(--wabg);color:#b45309}
+.rt .re{display:block;font-size:13px;font-weight:700;color:#b45309}
+.lin2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rt .dd{display:block;font-size:13px;font-weight:700;color:#55607a;text-transform:uppercase}
 .of-t{flex:1;min-width:0}
 .of-t b{display:block;font-size:15px}
 .of-t span{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -215,20 +226,20 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVUAAACECAYAAAAgGbgQAA
 
 var ST = {AGUARDANDO:'Aguardando', NO_PATIO:'No pátio', CARREGANDO:'Carregando', CARREGADO:'Carregado', NAO_CARREGA:'Não carrega'};
 
-/* OFs reais da aba NOVA PROGRAMAÇÃO (05/12/2026). Só para o protótipo. */
+/* OFs reais da aba NOVA PROGRAMAÇÃO e placas da DISPONIBILIDADE (06/12/2026). Só para a demonstração. */
 var EXEMPLO = [
- ['6103372418','MET - VAREJO','BRAGANCA PAULISTA','MATADOURO','VAN',1225,8,'2026-12-04','16:00','ALEX DOS SANTOS','','so madrugada da segunda'],
- ['6103372695','MET - VAREJO','ITU','CIDADE NOVA I','VAN',632,7,'2026-12-04','16:00','LUIS ANTONIO ANDO','','so carrega na madrugada de segunda'],
- ['6103372689','MET - VAREJO','PIRACICABA','PAULICEIA','VAN',884,6,'2026-12-04','16:00','BRAULIO SOUZA','',''],
- ['6103372685','MET - VAREJO','BOITUVA','CENTRO','VAN',1491,1,'2026-12-04','16:00','DIONE SOARES GALEGO','',''],
+ ['6103372418','MET - VAREJO','BRAGANCA PAULISTA','MATADOURO','VAN',1225,8,'2026-12-04','16:00','ALEX DOS SANTOS','GHA9A82','so madrugada da segunda'],
+ ['6103372695','MET - VAREJO','ITU','CIDADE NOVA I','VAN',632,7,'2026-12-04','16:00','LUIS ANTONIO ANDO','SYV9A71','so carrega na madrugada de segunda'],
+ ['6103372689','MET - VAREJO','PIRACICABA','PAULICEIA','VAN',884,6,'2026-12-04','16:00','BRAULIO SOUZA','CKT3H95',''],
+ ['6103372685','MET - VAREJO','BOITUVA','CENTRO','VAN',1491,1,'2026-12-04','16:00','DIONE SOARES GALEGO','FDL6D77',''],
  ['6103372575','MET - VAREJO','PIRACICABA','VILA AREAO','FIORINO',489,1,'2026-12-04','18:00','RODRIGO','',''],
- ['6103380250','CAP - VAREJO','CAMPINAS','VILA SAO JOAQUIM','FIORINO',408,12,'2026-12-04','18:00','ANA PAULA PEDROSO','',''],
- ['6103380199','CAP - VAREJO','VALINHOS','PARQUE NOVA SUICA','FIORINO',540,12,'2026-12-07','03:00','ANA PRISCILA DOS REIS CANOVA','',''],
- ['6103380251','CAP - VAREJO','CAMPINAS','PONTE PRETA','FIORINO',374,13,'2026-12-07','03:00','DANIELE APARECIDA DE OLIVEIRA MAGALHAES','',''],
- ['6103380197','CAP - VAREJO','CAMPINAS','PARQUE DOM PEDRO II','FIORINO',572,14,'2026-12-07','03:00','JEFERSON COSTA SILVA','',''],
- ['6103380193','CAP - VAREJO','COSMOPOLIS','PARQUE DONA ESTER','FIORINO',500,7,'2026-12-07','03:00','ANDERSON SANTA RODRIGUES','',''],
- ['6103380192','CAP - VAREJO','MONTE MOR','TERRA PRETA','FIORINO',561,2,'2026-12-07','03:00','LEANDRO TEODORO DIAS','',''],
- ['6103380264','MET - VAREJO','MOGI MIRIM','VILA BORDIGNON','FIORINO',528,15,'2026-12-07','03:00','PEDRO VITOR','','']
+ ['6103380250','CAP - VAREJO','CAMPINAS','VILA SAO JOAQUIM','FIORINO',408,12,'2026-12-04','18:00','ANA PAULA PEDROSO','PVW3J73',''],
+ ['6103380199','CAP - VAREJO','VALINHOS','PARQUE NOVA SUICA','FIORINO',540,12,'2026-12-07','03:00','ANA PRISCILA DOS REIS CANOVA','QWW2F03',''],
+ ['6103380251','CAP - VAREJO','CAMPINAS','PONTE PRETA','FIORINO',374,13,'2026-12-07','03:00','DANIELE APARECIDA DE OLIVEIRA MAGALHAES','EAW3F02',''],
+ ['6103380197','CAP - VAREJO','CAMPINAS','PARQUE DOM PEDRO II','FIORINO',572,14,'2026-12-07','03:00','JEFERSON COSTA SILVA','SYP3A08',''],
+ ['6103380193','CAP - VAREJO','COSMOPOLIS','PARQUE DONA ESTER','FIORINO',500,7,'2026-12-07','03:00','ANDERSON SANTA RODRIGUES','GGO9G15',''],
+ ['6103380192','CAP - VAREJO','MONTE MOR','TERRA PRETA','FIORINO',561,2,'2026-12-07','03:00','LEANDRO TEODORO DIAS','BZF3B58',''],
+ ['6103380264','MET - VAREJO','MOGI MIRIM','VILA BORDIGNON','FIORINO',528,15,'2026-12-07','03:00','PEDRO VITOR','ECM1H58','']
 ].map(function(r){return {of:r[0],destino:r[1],cidade:r[2],bairro:r[3],perfil:r[4],peso:r[5],entregas:r[6],data:r[7],hora:r[8],motorista:r[9],placa:r[10],obs:r[11]};});
 
 /* ------------------------------ estado ------------------------------ */
@@ -315,30 +326,35 @@ function salvarMarca(chave,dados){
 
 /* ---------------------------- regras ---------------------------- */
 function situacao(p){return (S.marcas[k(p)]&&S.marcas[k(p)].status)||'AGUARDANDO';}
+/* dia e horário de carregamento: os da NOVA PROGRAMAÇÃO, ou os remarcados pela conferente */
 function previsao(p){var m=S.marcas[k(p)];return (m&&m.previsao)||p.hora||'';}
-function ajustada(p){var m=S.marcas[k(p)];return !!(m&&m.previsao&&m.previsao!==p.hora);}
+function dataEf(p){var m=S.marcas[k(p)];return (m&&m.novaData)||p.data||'';}
+function ajustada(p){var m=S.marcas[k(p)];return !!(m&&((m.previsao&&m.previsao!==p.hora)||(m.novaData&&m.novaData!==p.data)));}
+function reentrega(p){var m=S.marcas[k(p)];return !!(m&&m.reentrega==='SIM');}
+var TX_REENT='Continuará a rota do dia anterior (reentrega)';
+function quando(p){return (dataEf(p)?semana(dataEf(p))+' '+dm(dataEf(p)):'sem data');}
+function ordem(a,b){return (dataEf(a)+previsao(a)).localeCompare(dataEf(b)+previsao(b))||a.of.localeCompare(b.of);}
 function gmDe(p){return S.gm[p.of]||null;}
 function gmOk(g){return !!(g&&g.achado!==false);}
 function placaDe(p){var g=gmDe(p);return p.placa||(gmOk(g)&&g.placa)||'';}
-function doDia(){return S.prog.filter(function(p){return p.data===S.dia;}).sort(function(a,b){return previsao(a).localeCompare(previsao(b))||a.of.localeCompare(b.of);});}
+/* S.dia vazio = TODAS as OFs da programação (padrão) */
+function doDia(){return S.prog.filter(function(p){return !S.dia||dataEf(p)===S.dia;}).sort(ordem);}
 function conta(l){
   var c={tot:l.length,car:0,pend:0,nao:0,atr:0,log:0,gmOk:0};
   l.forEach(function(p){var s=situacao(p),g=gmDe(p);if(s==='CARREGADO')c.car++;else if(s==='NAO_CARREGA')c.nao++;else c.pend++;if(gmOk(g)){c.gmOk++;if(g.atrelado)c.atr++;if(g.logado)c.log++;}});
   return c;
 }
-function escolheDia(){
-  var dias=uniq(S.prog.map(function(p){return p.data;}).filter(Boolean)).sort();
-  if(S.dia&&dias.indexOf(S.dia)>=0)return;
-  var h=hojeISO();S.dia=dias.indexOf(h)>=0?h:(dias.filter(function(d){return d<h;}).pop()||dias[0]||h);
-}
+function diasEf(){return uniq(S.prog.map(dataEf).filter(Boolean)).sort();}
+function escolheDia(){if(S.dia&&diasEf().indexOf(S.dia)<0)S.dia='';}
 function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i;});}
 
 /* ---------------------------- telas ---------------------------- */
 function render(){renderDias();renderOp();if(S.aba==='cli')renderCli();}
 
 function renderDias(){
-  var dias=uniq(S.prog.map(function(p){return p.data;}).filter(Boolean)).sort(),h=hojeISO();
-  $('dias').innerHTML=dias.map(function(d){var n=S.prog.filter(function(p){return p.data===d;}).length;
+  var dias=diasEf(),h=hojeISO();
+  $('dias').innerHTML='<button data-dia="*" class="'+(!S.dia?'on':'')+'">Todas<span>'+S.prog.length+' OF</span></button>'+
+    dias.map(function(d){var n=S.prog.filter(function(p){return dataEf(p)===d;}).length;
     return '<button data-dia="'+d+'" class="'+(d===S.dia?'on':'')+'">'+(d===h?'Hoje':semana(d))+' '+dm(d)+'<span>'+n+' OF</span></button>';}).join('');
 }
 
@@ -368,19 +384,20 @@ function renderOp(){
     else bt='<button data-a="AGUARDANDO" data-of="'+k(p)+'">Desfazer</button>';
     var tempos=[m.chegou?'chegou '+m.chegou:'',m.inicio?'início '+m.inicio:'',m.carregado?'carregado '+m.carregado:''].filter(Boolean).join(' · ');
     return '<article class="of st-'+s+'">'+
-      '<div class="of-h"><div class="hora'+(ajustada(p)?' aj':'')+'"><small>'+(ajustada(p)?'nova prev.':'previsto')+'</small>'+esc(previsao(p)||'--:--')+'</div>'+
-      '<div class="of-t"><b>'+esc(p.motorista||'Sem motorista')+'</b><span>OF '+esc(p.of)+' · '+esc(p.cidade)+' · '+esc(p.perfil)+' · '+esc(p.entregas)+' entregas</span>'+
-      (placaDe(p)?'<span>Placa '+esc(placaDe(p))+'</span>':'')+'</div></div>'+
-      '<div class="tags"><span class="tag t-'+s+'">'+ST[s]+'</span>'+tagGM('Atrelado',g?g.atrelado:null,g)+(g&&g.achado===false?'':tagGM('Logado',g?g.logado:null,g))+(gmOk(g)&&g.emRota?'<span class="tag t-CARREGADO">Rota iniciada no GM</span>':'')+(tempos?'<span class="tag t-neu">'+esc(tempos)+'</span>':'')+'</div>'+
+      '<div class="of-h"><div class="hora'+(ajustada(p)?' aj':'')+'"><small>'+(ajustada(p)?'remarcado':'carrega')+'</small><em>'+esc(quando(p))+'</em>'+esc(previsao(p)||'--:--')+'</div>'+
+      '<div class="of-t"><b>'+esc(p.motorista||'Sem motorista')+'</b><span class="pl">Placa <strong>'+esc(placaDe(p)||'não informada')+'</strong> · '+esc(p.perfil)+'</span>'+
+      '<span>OF '+esc(p.of)+' · '+esc(p.cidade)+' · '+esc(p.entregas)+' entregas</span>'+
+      (ajustada(p)?'<span>Programado pelo cliente: '+esc(dm(p.data))+' '+esc(p.hora)+'</span>':'')+'</div></div>'+
+      '<div class="tags"><span class="tag t-'+s+'">'+ST[s]+'</span>'+(reentrega(p)?'<span class="tag t-re">↻ '+TX_REENT+'</span>':'')+tagGM('Atrelado',g?g.atrelado:null,g)+(g&&g.achado===false?'':tagGM('Logado',g?g.logado:null,g))+(gmOk(g)&&g.emRota?'<span class="tag t-CARREGADO">Rota iniciada no GM</span>':'')+(tempos?'<span class="tag t-neu">'+esc(tempos)+'</span>':'')+'</div>'+
       (p.obs||m.obs?'<div class="obs">'+esc([p.obs,m.obs].filter(Boolean).join(' · '))+'</div>':'')+
-      '<div class="acoes">'+bt+'<button class="mini" data-edit="'+k(p)+'">⋯ Ajustar</button></div></article>';
+      '<div class="acoes">'+bt+'<button class="dt" data-edit="'+k(p)+'" data-foco="fData">📅 Dia / horário</button><button class="mini" data-edit="'+k(p)+'">⋯ Ajustar</button></div></article>';
   }).join('');
 }
 
 function linhaPend(p){
   var s=situacao(p),g=gmDe(p);
-  return '<tr><td class="hh'+(ajustada(p)?' aj':'')+'">'+esc(previsao(p)||'--:--')+(ajustada(p)?'<span class="sub">prog. '+esc(p.hora)+'</span>':'')+'</td>'+
-    '<td><b>'+esc(curto(p.motorista)||'Sem motorista')+'</b><span class="sub">'+(placaDe(p)?esc(placaDe(p))+' · ':'')+esc(p.perfil)+'</span></td>'+
+  return '<tr><td class="hh'+(ajustada(p)?' aj':'')+'"><span class="dd">'+esc(quando(p))+'</span>'+esc(previsao(p)||'--:--')+(ajustada(p)?'<span class="sub">remarcado · cliente: '+esc(dm(p.data))+' '+esc(p.hora)+'</span>':'')+(reentrega(p)?'<span class="re">↻ '+TX_REENT+'</span>':'')+'</td>'+
+    '<td><b>'+esc(p.motorista||'Sem motorista')+'</b><span class="sub">Placa '+esc(placaDe(p)||'—')+' · '+esc(p.perfil)+'</span></td>'+
     '<td>'+esc(p.cidade)+'<span class="sub">OF '+esc(p.of)+' · '+esc(p.entregas)+' entregas</span></td>'+
     '<td class="c">'+pillGM(g&&g.atrelado,g)+'</td><td class="c">'+pillGM(g&&g.logado,g)+'</td>'+
     '<td class="c"><span class="pill p-'+s+'">'+ST[s]+'</span></td></tr>';
@@ -394,8 +411,10 @@ function renderCli(){
   var nao=l.filter(function(p){return situacao(p)==='NAO_CARREGA';});
   var pct=c.tot?Math.round(c.car/c.tot*100):0, pctN=c.tot?Math.round(c.nao/c.tot*100):0;
   var semGM=pend.filter(function(p){var g=gmDe(p);return g&&(!g.atrelado||!g.logado);}).length;
+  var ds=uniq(l.map(dataEf).filter(Boolean)).sort();
+  var periodo=S.dia?semana(S.dia)+' '+dma(S.dia):(ds.length>1?'de '+dm(ds[0])+' a '+dm(ds[ds.length-1]):(ds[0]?semana(ds[0])+' '+dma(ds[0]):'programação em aberto'));
   var html=
-  '<div class="rel-h"><img src="'+LOGO+'" alt="Mandalog"><div class="tt"><h2>Status dos carregamentos</h2><p>3 Corações · '+semana(S.dia)+' '+dma(S.dia)+' · '+c.tot+' OFs programadas</p></div>'+
+  '<div class="rel-h"><img src="'+LOGO+'" alt="Mandalog"><div class="tt"><h2>Status dos carregamentos</h2><p>3 Corações · '+periodo+' · '+c.tot+' OFs programadas</p></div>'+
   '<div class="selo"><span class="tp'+(fech?' fech':'')+'">'+(fech?'FECHAMENTO DO TURNO':'ATUALIZAÇÃO PARCIAL')+'</span><span class="hr">Posição das '+hm()+'</span></div></div>'+
   '<div class="rel-k">'+
     '<div class="rk"><b>'+c.tot+'</b><span>Programados</span></div>'+
@@ -410,13 +429,13 @@ function renderCli(){
       ?'Fim do turno da conferente '+esc(CONFERENTE)+' às '+hm()+'. '+c.pend+' carregamento'+(c.pend===1?' segue pendente':'s seguem pendentes')+' para o próximo turno, com previsão de chegada abaixo.'
       :'Fim do turno da conferente '+esc(CONFERENTE)+' às '+hm()+'. Todos os carregamentos do dia foram concluídos.')+'</div>';
   }
-  html+='<div class="rel-s"><h3>'+(fech?'Pendentes para o próximo turno':'Pendentes · previsão de chegada')+' <span class="n wa">'+pend.length+'</span></h3>'+
-    (pend.length?'<table class="rt"><thead><tr><th>Previsão</th><th>Motorista</th><th>Destino</th><th class="c">Atrelado GM</th><th class="c">Logado GM</th><th class="c">Situação</th></tr></thead><tbody>'+pend.map(linhaPend).join('')+'</tbody></table>':'<div class="rel-vz">Nenhum carregamento pendente.</div>')+'</div>';
+  html+='<div class="rel-s"><h3>'+(fech?'Pendentes para o próximo turno':'Pendentes · dia e horário de carregamento')+' <span class="n wa">'+pend.length+'</span></h3>'+
+    (pend.length?'<table class="rt"><thead><tr><th>Dia / horário</th><th>Motorista / placa</th><th>Destino</th><th class="c">Atrelado GM</th><th class="c">Logado GM</th><th class="c">Situação</th></tr></thead><tbody>'+pend.map(linhaPend).join('')+'</tbody></table>':'<div class="rel-vz">Nenhum carregamento pendente.</div>')+'</div>';
   html+='<div class="rel-s"><h3>Carregamentos realizados <span class="n ok">'+feitos.length+'</span></h3>'+
     (feitos.length?'<table class="rt"><thead><tr><th>Carregado</th><th>Motorista</th><th>Destino</th><th class="c">Chegada</th><th class="c">Atrelado GM</th><th class="c">Logado GM</th></tr></thead><tbody>'+
-      feitos.map(function(p){var m=S.marcas[k(p)]||{},g=gmDe(p);return '<tr><td class="hh" style="color:var(--ok)">'+esc(m.carregado||'--:--')+'</td><td><b>'+esc(curto(p.motorista))+'</b><span class="sub">'+(placaDe(p)?esc(placaDe(p))+' · ':'')+esc(p.perfil)+'</span></td><td>'+esc(p.cidade)+'<span class="sub">OF '+esc(p.of)+' · '+esc(p.entregas)+' entregas</span></td><td class="c">'+esc(m.chegou||'—')+'</td><td class="c">'+pillGM(g&&g.atrelado,g)+'</td><td class="c">'+pillGM(g&&g.logado,g)+'</td></tr>';}).join('')+'</tbody></table>'
+      feitos.map(function(p){var m=S.marcas[k(p)]||{},g=gmDe(p);return '<tr><td class="hh" style="color:var(--ok)"><span class="dd">'+esc(quando(p))+'</span>'+esc(m.carregado||'--:--')+'</td><td><b>'+esc(p.motorista)+'</b><span class="sub">Placa '+esc(placaDe(p)||'—')+' · '+esc(p.perfil)+'</span></td><td>'+esc(p.cidade)+'<span class="sub">OF '+esc(p.of)+' · '+esc(p.entregas)+' entregas</span></td><td class="c">'+esc(m.chegou||'—')+'</td><td class="c">'+pillGM(g&&g.atrelado,g)+'</td><td class="c">'+pillGM(g&&g.logado,g)+'</td></tr>';}).join('')+'</tbody></table>'
       :'<div class="rel-vz">Nenhum carregamento concluído até agora.</div>')+'</div>';
-  if(nao.length)html+='<div class="rel-s"><h3>Não carregam hoje <span class="n no">'+nao.length+'</span></h3><table class="rt"><tbody>'+
+  if(nao.length)html+='<div class="rel-s"><h3>Não carregam <span class="n no">'+nao.length+'</span></h3><table class="rt"><tbody>'+
     nao.map(function(p){var m=S.marcas[k(p)]||{};return '<tr><td><b>'+esc(curto(p.motorista))+'</b><span class="sub">OF '+esc(p.of)+' · '+esc(p.cidade)+'</span></td><td>'+esc(m.motivo||m.obs||'sem motivo informado')+'</td></tr>';}).join('')+'</tbody></table></div>';
   html+='<div class="rel-f"><span>Conferente: <b>'+esc(CONFERENTE)+'</b>'+(semGM?' · '+semGM+' pendente'+(semGM===1?'':'s')+' com ajuste no GM em andamento':'')+'</span><span>GM7Driver lido às <b>'+(S.gmEm?hm(S.gmEm):'—')+'</b> · <b>Mandalog</b> Operações Logísticas</span></div>';
   $('rel').innerHTML=html;ajustaEscala();
@@ -432,16 +451,28 @@ function marcar(of,st){
   if(st==='AGUARDANDO'){d.chegou='';d.inicio='';d.carregado='';d.motivo='';}
   salvarMarca(of,d);
 }
-function abrirAjuste(of){
+function somaDias(iso,n){var d=new Date((iso||hojeISO())+'T12:00:00');d.setDate(d.getDate()+n);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);}
+function abrirAjuste(of,foco){
   var p=S.prog.filter(function(x){return k(x)===of;})[0],m=S.marcas[of]||{};
-  $('folha').innerHTML='<h3>'+esc(p.motorista||'OF '+p.of)+'</h3><p>OF '+esc(p.of)+' · '+esc(p.cidade)+' · programado '+esc(p.hora)+'</p>'+
-    '<label>Nova previsão de chegada</label><input type="time" id="fPrev" value="'+esc(m.previsao||p.hora||'')+'">'+
+  $('folha').innerHTML='<h3>'+esc(p.motorista||'OF '+p.of)+'</h3><p>OF '+esc(p.of)+' · '+esc(p.cidade)+' · placa '+esc(placaDe(p)||'não informada')+'<br>Programado pelo cliente: <b>'+esc(semana(p.data)+' '+dma(p.data))+' às '+esc(p.hora||'--:--')+'</b></p>'+
+    '<div class="lin2"><div><label>Dia de carregamento</label><input type="date" id="fData" value="'+esc(dataEf(p))+'"></div>'+
+    '<div><label>Horário</label><input type="time" id="fPrev" value="'+esc(previsao(p))+'"></div></div>'+
+    '<div class="rapidos"><button type="button" data-d="0">Hoje</button><button type="button" data-d="1">Amanhã</button><button type="button" data-d="+1">+1 dia</button><button type="button" data-d="cli">Voltar ao do cliente</button>'+
+      '<button type="button" class="re'+(reentrega(p)?' on':'')+'" id="fReent">↻ '+TX_REENT.toUpperCase()+'</button></div>'+
     '<label>Situação</label><select id="fSt">'+Object.keys(ST).map(function(k){return '<option value="'+k+'"'+(situacao(p)===k?' selected':'')+'>'+ST[k]+'</option>';}).join('')+'</select>'+
     '<label>Observação para o cliente</label><textarea id="fObs" rows="2" maxlength="140" placeholder="Ex.: motorista em trânsito, chega 30 min depois">'+esc(m.obs||'')+'</textarea>'+
     '<div class="acoes"><button id="fCanc">Cancelar</button><button class="pri" id="fOk">Salvar</button></div>';
   $('fundo').classList.add('on');
   $('fCanc').onclick=fechar;
-  $('fOk').onclick=function(){var st=$('fSt').value,d={previsao:$('fPrev').value,obs:$('fObs').value.trim(),status:st};
+  $('fReent').onclick=function(e){e.stopPropagation();this.classList.toggle('on');};
+  $('folha').querySelectorAll('.rapidos button[data-d]').forEach(function(b){b.onclick=function(e){e.stopPropagation();var v=b.dataset.d;
+    if(v==='cli'){$('fData').value=p.data;$('fPrev').value=p.hora||'';return;}
+    $('fData').value=v==='+1'?somaDias($('fData').value||p.data,1):somaDias(hojeISO(),+v);};});
+  if(foco)setTimeout(function(){var f=$(foco);if(f)f.focus();},80);
+  $('fOk').onclick=function(){var st=$('fSt').value,nd=$('fData').value,d={previsao:$('fPrev').value,obs:$('fObs').value.trim(),status:st};
+    if(!nd){toast('Informe o dia de carregamento');return;}
+    d.novaData=nd===p.data?'':nd;if(d.previsao===p.hora)d.previsao='';
+    d.reentrega=$('fReent').classList.contains('on')?'SIM':'';
     if(st==='NAO_CARREGA')d.motivo=d.obs;
     if(st!==situacao(p)){var agora=hm();if(st==='NO_PATIO'&&!m.chegou)d.chegou=agora;if(st==='CARREGADO'&&!m.carregado)d.carregado=agora;}
     salvarMarca(of,d);fechar();};
@@ -457,7 +488,7 @@ function enviar(){
   html2canvas(clone,{scale:1.5,backgroundColor:'#ffffff',useCORS:true,logging:false}).then(function(cv){
     document.body.removeChild(clone);
     cv.toBlob(function(blob){
-      var nome='Mandalog-carregamentos-'+S.dia+'-'+hm().replace(':','h')+'.png';
+      var nome='Mandalog-carregamentos-'+(S.dia||'todas')+'-'+hm().replace(':','h')+'.png';
       var arq=new File([blob],nome,{type:'image/png'});
       if(navigator.canShare&&navigator.canShare({files:[arq]})){
         navigator.share({files:[arq]}).catch(function(){}).then(function(){b.disabled=false;});return;
@@ -478,10 +509,10 @@ function trocaAba(a){
 document.addEventListener('click',function(e){
   var t=e.target.closest('button');if(!t)return;
   if(t.dataset.aba)trocaAba(t.dataset.aba);
-  else if(t.dataset.dia){S.dia=t.dataset.dia;render();}
+  else if(t.dataset.dia){S.dia=t.dataset.dia==='*'?'':t.dataset.dia;render();}
   else if(t.dataset.f){S.filtro=t.dataset.f;renderOp();}
   else if(t.dataset.a)marcar(t.dataset.of,t.dataset.a);
-  else if(t.dataset.edit)abrirAjuste(t.dataset.edit);
+  else if(t.dataset.edit)abrirAjuste(t.dataset.edit,t.dataset.foco);
   else if(t.dataset.tipo){S.tipo=t.dataset.tipo;document.querySelectorAll('#seg button').forEach(function(b){b.classList.toggle('on',b===t);});if(S.aba==='cli')renderCli();}
 });
 $('fundo').addEventListener('click',function(e){if(e.target===this)fechar();});
