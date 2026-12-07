@@ -272,6 +272,10 @@ body.cc .wrap{max-width:820px}
 .mot span{display:block;font-size:13px;opacity:.75}
 .btn.wa{background:#1A9E4B;border-color:#1A9E4B;color:#fff}
 #preFb:empty{display:none}
+.mot.ag{border:2px solid #E5484D}
+.mot em{display:inline-block;background:#C4161C;color:#fff;font-style:normal;font-weight:700;font-size:12px;border-radius:6px;padding:2px 8px;margin-bottom:4px}
+.mot b{display:block}
+.grupo{margin:6px 0 0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
 </style>
 </head>
 <body class="cc">
@@ -441,7 +445,9 @@ function montar(d,f){
   if(!p)alertas.push('Plano não está na programação diária: não sei se é agendamento. Confira antes de enviar.');
   else if(!agenda&&!/^\s*ROTA/i.test(p.ordem||''))alertas.push('ORDEM CARREG está como "'+(p.ordem||'vazio')+'": tratei como rota normal. Confira.');
   if(p&&p.complemento)alertas.push('O número '+f.plano+' está como COMPLEMENTO do plano '+(p.plano||'?')+': os dados são da linha dele.');
-  if(p&&p.dataProg&&p.dataProg!==f.data)alertas.push('A programação deste plano é de '+dmy(p.dataProg)+' e você informou '+dmy(f.data)+'.');
+  /* carregamento = dia da programacao; a data escolhida pode ser a da saida (dia seguinte ou segunda-feira) */
+  var carga=(p&&p.dataProg)||f.data,dias=(new Date(f.data+'T12:00:00')-new Date(carga+'T12:00:00'))/86400000;
+  if(dias<0||dias>3){alertas.push('A programação deste plano é de '+dmy(carga)+' e você escolheu '+dmy(f.data)+'.');}
   var mPl=linhas.map(function(x){return x.motorista;}).filter(Boolean)[0]||'',pPl=linhas.map(function(x){return x.placa;}).filter(Boolean)[0]||'';
   var mot=nomeMot(mPl||(p&&p.motorista)||gm.motorista),placa=(pPl||(p&&p.placa)||gm.placa||'').toUpperCase();
   if(!mot)alertas.push('Sem motorista nas planilhas e no GM7.');
@@ -460,6 +466,7 @@ function montar(d,f){
     if(parada&&parada.endereco)ag.endereco=enderecoDe(parada);
     else{var reg=[listaPv(p.bairros).join(', '),listaPv(p.cidades).join(', ')].filter(Boolean).join(' - ');ag.endereco=(reg?reg+' — ':'')+'CONFIRMAR ENDEREÇO';alertas.push('Não achei o endereço completo da agenda no GM7.');}
     if(!ag.data)alertas.push('Agendamento sem data na planilha.');
+    else if(ag.data<hojeISO())alertas.push('A data da agenda ('+dmy(ag.data)+') já passou.');
     if(!ag.hora)alertas.push('Agendamento sem horário na coluna CONSOLIDADO / HORARIO.');
     else if(ag.hora==='00:00')alertas.push('O horário da agenda está 00:00. Confira.');
     var noDestino=horaCurta(String(p.destino||'').split(/\d{1,2}[.\/]\d{1,2}(?:[.\/]\d{2,4})?/).pop());
@@ -475,7 +482,7 @@ function montar(d,f){
 
   var L=agenda?topo:['🚨 *PRÉ-ALERTA DE CARREGAMENTO* 🚨',''];
   L.push(mot?'Olá, *'+mot.toUpperCase()+'*! Segue sua programação:':'Olá! Segue sua programação:','');
-  L.push((agenda?'🚚 *Carregamento:* ':'📅 *Data:* ')+dmy(f.data));
+  L.push((agenda?'🚚 *Carregamento:* ':'📅 *Data:* ')+dmy(carga));
   if(d.base)L.push('🏭 *Base:* '+d.base);
   L.push('🗺️ *Plano:* '+f.plano);
   if(placa)L.push('🚛 *Placa:* '+placa);
@@ -577,8 +584,14 @@ function listaHtml(){
   if(l.estado==='erro')return '<p class="msg bad" role="status">Não foi possível listar: '+esc(l.msg)+'</p>';
   var q=chave(S.busca),qp=q.replace(/ /g,'');
   var vis=l.planos.filter(function(p){return !q||chave(p.motorista).indexOf(q)>=0||placaLimpa(p.placa).indexOf(qp)>=0||p.plano.indexOf(qp)>=0;});
-  var h=vis.map(function(p){return '<button type="button" class="mot" data-act="mot" data-plano="'+esc(p.plano)+'" data-mot="'+esc(nomeMot(p.motorista))+'"><b>'+esc(p.motorista||'SEM MOTORISTA')+'</b><span>'+esc(p.placa||'sem placa')+' · Plano '+esc(p.plano)+' · '+p.nfs+' NF</span></button>';}).join('');
-  if(!vis.length){h='<p class="hint">'+(l.planos.length?'Ninguém encontrado com "'+esc(S.busca)+'".':'Nenhum plano na roteirização em '+dmy(S.data)+'.')+'</p>';
+  function item(p){var a=p.agenda;
+    return '<button type="button" class="mot'+(a?' ag':'')+'" data-act="mot" data-plano="'+esc(p.plano)+'" data-mot="'+esc(nomeMot(p.motorista))+'">'+
+      (a?'<em>AGENDA '+esc(a.data?dmy(a.data).slice(0,5):'?')+(a.hora?' · '+esc(a.hora):'')+'</em>':'')+
+      '<b>'+esc(p.motorista||'SEM MOTORISTA')+'</b><span>'+esc(p.placa||'sem placa')+' · Plano '+esc(p.plano)+(p.nfs?' · '+p.nfs+' NF':'')+'</span></button>';}
+  var prog=vis.filter(function(p){return p.origem==='prog';}),rote=vis.filter(function(p){return p.origem!=='prog';});
+  var h=(prog.length?'<p class="grupo">Programação de '+dmy(S.data)+' · todas as operações</p>'+prog.map(item).join(''):'')+
+    (rote.length?'<p class="grupo">Roteirização · saída em '+dmy(S.data)+'</p>'+rote.map(item).join(''):'');
+  if(!vis.length){h='<p class="hint">'+(l.planos.length?'Ninguém encontrado com "'+esc(S.busca)+'".':'Nenhum plano na programação nem na roteirização em '+dmy(S.data)+'.')+'</p>';
     if(/^\d{6,15}$/.test(S.busca.trim()))h+='<button type="button" class="btn ghost" data-act="mot" data-plano="'+esc(S.busca.trim())+'" data-mot="">Gerar pelo plano '+esc(S.busca.trim())+'</button>';}
   return h;
 }
