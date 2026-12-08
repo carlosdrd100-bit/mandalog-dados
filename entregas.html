@@ -52,6 +52,13 @@ button.wa,button.wa:hover{background:linear-gradient(135deg,#22c55e,#128c4a);bor
 .avisos ul{margin:6px 0 0;padding-left:18px;max-height:190px;overflow:auto}
 #fb{min-height:20px;color:#7ee2a8;margin:0 0 6px;font-size:13px;font-weight:600}
 #ver img{width:100%;border-radius:18px;display:block;background:#fff;margin-bottom:12px;box-shadow:0 24px 60px -28px rgba(0,0,0,.8)}
+.tipo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.tipo button.on{background:linear-gradient(135deg,#2f7bff,#1746d1);border:0;color:#fff;box-shadow:0 10px 24px -10px rgba(47,123,255,.8)}
+.tipo button[data-tipo="F"].on{background:linear-gradient(135deg,#7c4dff,#5b2ee5);box-shadow:0 10px 24px -10px rgba(124,77,255,.8)}
+.envios{background:var(--sup);border:1px solid var(--lin);border-radius:16px;padding:12px 14px;margin:0 0 12px;font-size:12.5px}
+.envios p{margin:6px 0 0;color:var(--sub)}.envios .ln{margin:8px 0}
+.chip{background:rgba(47,123,255,.2);border:1px solid rgba(47,123,255,.6);border-radius:999px;padding:3px 10px;font-weight:700}.chip.f{background:rgba(124,77,255,.22);border-color:rgba(124,77,255,.7)}
+button.menor{min-height:30px;font-size:12px;padding:0 10px;border-radius:9px}
 @media (max-width:430px){.atualizar{flex-direction:column;align-items:stretch}.atualizar p{text-align:center}}
 </style>
 </head>
@@ -81,7 +88,7 @@ var LS='mandalog-programacao-v1',CADA=120000,META=97,W=1080;
 var NAVY='#14284b',OR='#f07c1e',OK='#15a05a',PEN='#e08600',DEV='#d6343b',RE='#7c3aed',CINZA='#5b6783',FUNDO='#f2f4f8',LINHA='#e1e6ef';
 var FONTE='"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif';
 var OPS=[['GRU','Café GRU'],['SJC','Café SJC'],['SUMARE','Café Sumaré'],['AGUDOS','Café Agudos']];
-var S={aba:'cliente',op:'',busca:'',dados:null,lendo:false,ultima:0,pedido:0};
+var S={tipo:'P',aba:'cliente',op:'',busca:'',dados:null,lendo:false,ultima:0,pedido:0};
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function hoje(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
@@ -186,8 +193,10 @@ function alturaOps(rotas){var n=OPS.filter(function(o){return rotas.some(functio
 function imagemCliente(rotas,titOp){
   var s=soma(rotas),nfs=0;rotas.forEach(function(r){r.entregas.forEach(function(e){nfs+=e.nfs.length;});});
   var yPlanos=974+alturaOps(rotas),h=yPlanos+18+Math.ceil(rotas.length/2)*118+90,c=novo(h);
-  topo('Resumo das entregas','3 Corações · '+titOp+' · Saídas de '+dmy(S.dados.data));
+  var fecha=S.tipo==='F',hist=envios();
+  topo(fecha?'Fechamento das entregas':'Resumo parcial das entregas','3 Corações · '+titOp+' · Saídas de '+dmy(S.dados.data),[(fecha?'FECHAMENTO · ':'PARCIAL · ')+horaAgora(),fecha?VERDE[1]:AZUL[0]]);
   heroi(268,s,s.rotas+' planos carregados  ·  '+nfs+' notas fiscais');
+  if(hist.length){var h2=hist.slice(-5).map(textoEnvio).join('  ·  ');txt(cabe('Envios: '+h2,690,16,600),320,480,16,T2,600);}
   blocos(522,s);aderencias(726,s);
   operacoes(974,rotas);
   txt('Planos do dia',40,yPlanos,26,T1,800);
@@ -258,7 +267,26 @@ function canvasDe(id){var tit=S.op?nomeOp(S.op):'Todas as operações';return id
 var ICONE={wa:'<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/>',bx:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m21 15-5-5L5 21"/>',
   pdf:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6"/><path d="m9 15 3 3 3-3"/>',ver:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'};
 function botao(attr,rotulo,cls){var k=(attr.match(/^data-(wa|bx|pdf|ver)=/)||[])[1];return '<button type="button" '+attr+(cls?' class="'+cls+'"':'')+'>'+(k?'<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONE[k]+'</svg>':'')+rotulo+'</button>';}
-function acoes(id){var resumo=id==='cliente'||id==='interno';return '<div class="ln">'+botao('data-wa="'+id+'"',id==='cliente'?'Enviar ao cliente (WhatsApp)':id==='interno'?'Enviar à gestão (WhatsApp)':'Enviar no WhatsApp','wa')+botao('data-bx="'+id+'"','Baixar imagem')+(id==='interno'?botao('data-pdf="'+id+'"','Baixar PDF'):'')+(resumo?'':botao('data-ver="'+id+'"','Ver'))+'</div>';}
+/* ---------- parcial / fechamento: horarios dos envios (guardados so neste aparelho) ---------- */
+var LSE='mandalog-envios-v1',NOMETIPO={P:'Parcial',F:'Fechamento'};
+function todosEnvios(){try{return JSON.parse(localStorage.getItem(LSE))||{};}catch(e){return {};}}
+function chaveEnvio(){return S.dados.data+'|'+(S.op||'TODAS');}
+function envios(){return todosEnvios()[chaveEnvio()]||[];}
+function gravarEnvios(lista){var t=todosEnvios();t[chaveEnvio()]=lista;
+  var k=Object.keys(t).sort();while(k.length>60)delete t[k.shift()];
+  try{localStorage.setItem(LSE,JSON.stringify(t));}catch(e){}}
+function horaAgora(){return new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}
+function textoEnvio(e){return NOMETIPO[e.t]+' '+(e.d===hojeCurto()?'':e.d+' ')+e.h;}
+function hojeCurto(){return new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});}
+function registrarEnvio(){gravarEnvios(envios().concat([{t:S.tipo,d:hojeCurto(),h:horaAgora()}]).slice(-20));}
+function painelEnvios(rotas){
+  var l=envios(),pen=soma(rotas).pen;
+  return '<div class="tipo">'+botao('data-tipo="P"','Resumo parcial',S.tipo==='P'?'on':'')+botao('data-tipo="F"','Fechamento',S.tipo==='F'?'on':'')+'</div>'+
+    (S.tipo==='F'&&pen?'<p class="st bad">Atenção: ainda há '+pen+' entrega(s) pendente(s) neste fechamento.</p>':'')+
+    '<div class="envios"><b>Envios registrados neste aparelho</b>'+(l.length?'<div class="ln">'+l.map(function(e){return '<span class="chip'+(e.t==='F'?' f':'')+'">'+esc(textoEnvio(e))+'</span>';}).join('')+'</div>'+botao('data-desfazer="1"','Apagar último','menor'):'<p>Nenhum envio deste resumo ainda.</p>')+'</div>';
+}
+
+function acoes(id){var resumo=id==='cliente'||id==='interno';return '<div class="ln">'+botao('data-wa="'+id+'"',id==='cliente'?'Enviar '+(S.tipo==='F'?'fechamento':'parcial')+' ao cliente (WhatsApp)':id==='interno'?'Enviar à gestão (WhatsApp)':'Enviar no WhatsApp','wa')+botao('data-bx="'+id+'"','Baixar imagem')+(id==='interno'?botao('data-pdf="'+id+'"','Baixar PDF'):'')+(resumo?'':botao('data-ver="'+id+'"','Ver'))+'</div>';}
 function mostrar(c){var i=new Image();i.src=c.toDataURL('image/png');i.alt='Imagem que será enviada';$('ver').innerHTML='';$('ver').appendChild(i);}
 function conferir(rotas){
   var div=[],semGm=[];
@@ -285,7 +313,7 @@ function tela(){
   if(S.aba!=='rotas')$('busca').innerHTML='';
   else if(!$('q'))$('busca').innerHTML='<label style="margin-bottom:10px">Plano, motorista ou placa<input id="q" autocomplete="off" value="'+esc(S.busca)+'"></label>';
   if(!daOp().length){$('conteudo').innerHTML='<p class="st">Nenhuma rota na roteirização em '+dmy(S.dados.data)+(S.op?' para '+nomeOp(S.op):'')+'.</p>';return;}
-  if(S.aba!=='rotas'){$('topo').innerHTML=conferir(daOp())+acoes(S.aba);mostrar(canvasDe(S.aba));}
+  if(S.aba!=='rotas'){$('topo').innerHTML=conferir(daOp())+(S.aba==='cliente'?painelEnvios(daOp()):'')+acoes(S.aba);mostrar(canvasDe(S.aba));}
   else $('conteudo').innerHTML=cartoesRotas();
 }
 function situacao(m,ruim){$('st').textContent=m;$('st').className='st'+(ruim?' bad':'');}
@@ -313,7 +341,7 @@ setInterval(function(){if(S.dados&&!document.hidden&&Date.now()-S.ultima>=CADA)l
 
 /* ---------- envio ---------- */
 function blob(c){var b=atob(c.toDataURL('image/png').split(',')[1]),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Blob([u],{type:'image/png'});}
-function nome(id){return (id==='cliente'?'Entregas'+(S.op?'-'+S.op:''):id==='interno'?'Interno'+(S.op?'-'+S.op:''):'Plano-'+id)+'-'+S.dados.data+'.png';}
+function nome(id){return (id==='cliente'?(S.tipo==='F'?'Fechamento':'Parcial')+(S.op?'-'+S.op:''):id==='interno'?'Interno'+(S.op?'-'+S.op:''):'Plano-'+id)+'-'+S.dados.data+'.png';}
 /* ---------- PDF (A4, montado no proprio navegador, sem biblioteca) ---------- */
 function paginas(c){
   var alt=Math.floor(c.width*842/595),cortes=c.cortes||[],ini=0,out=[];
@@ -348,10 +376,12 @@ function pdfDe(c){
 function baixar(b,arq){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=arq;a.click();}
 
 function whats(id){
+  if(id==='cliente')registrarEnvio();
   var c=canvasDe(id),f=new File([blob(c)],nome(id),{type:'image/png'}),fb=$('fb');
-  if(/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return;}
+  if(/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});if(id==='cliente')tela();return;}
   var cop;try{cop=navigator.clipboard.write([new ClipboardItem({'image/png':blob(c)})]);}catch(e){cop=Promise.reject(e);}
   window.open('https://wa.me/','_blank','noopener');
+  if(id==='cliente')tela();
   cop.then(function(){fb.textContent='Imagem copiada. Na conversa do WhatsApp, cole com Ctrl+V e envie.';},function(){fb.textContent='Não consegui copiar a imagem: use "Baixar imagem" e anexe.';});
 }
 document.querySelector('main').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;
@@ -359,6 +389,8 @@ document.querySelector('main').addEventListener('click',function(ev){var b=ev.ta
   if(b.getAttribute('data-act')==='ler')ler(false);
   else if(b.hasAttribute('data-aba')){S.aba=b.getAttribute('data-aba');tela();}
   else if(b.hasAttribute('data-op')){S.op=b.getAttribute('data-op');tela();}
+  else if(b.hasAttribute('data-tipo')){S.tipo=b.getAttribute('data-tipo');tela();}
+  else if(b.hasAttribute('data-desfazer')){gravarEnvios(envios().slice(0,-1));tela();}
   else if(b.hasAttribute('data-wa'))whats(b.getAttribute('data-wa'));
   else if(b.hasAttribute('data-bx')){var id=b.getAttribute('data-bx');baixar(blob(canvasDe(id)),nome(id));}
   else if(b.hasAttribute('data-pdf')){var q=b.getAttribute('data-pdf');baixar(pdfDe(canvasDe(q)),nome(q).replace(/png$/,'pdf'));$('fb').textContent='PDF baixado. Uso interno: não enviar ao cliente.';}
