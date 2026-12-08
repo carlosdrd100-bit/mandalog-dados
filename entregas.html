@@ -4,40 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Mandalog · Entregas do dia</title>
+<title>Mandalog · Visibilidade das Entregas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0f1729;color:#e8edf7;font:15px/1.45 "Segoe UI",system-ui,sans-serif;padding:14px}
+:root{--f:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;--lin:rgba(148,163,205,.18);--sup:rgba(255,255,255,.045);--txt:#eef1fb;--sub:#9aa6c8;--lar:#ff7a1a;--rosa:#ff2d78}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 85% -10%,rgba(122,68,255,.28),transparent 60%),radial-gradient(700px 420px at -10% 8%,rgba(255,122,26,.16),transparent 60%),#0a0f22;background-attachment:fixed;color:var(--txt);font:15px/1.45 var(--f);padding:18px 14px;-webkit-font-smoothing:antialiased}
 main{max-width:640px;margin:0 auto}
-h1{font-size:21px;margin:0 0 10px}h1 em{color:#ff8a2a;font-style:normal}
-label{display:block;font-size:12.5px;color:#aab6cf;font-weight:700}
-input{display:block;width:100%;font:inherit;color:#e8edf7;background:#182340;border:1px solid #41507a;border-radius:10px;padding:9px 10px;margin-top:4px;color-scheme:dark}
-.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.ln{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
-button{font:inherit;font-weight:700;border-radius:10px;padding:9px 13px;border:1px solid #41507a;background:transparent;color:#e8edf7;cursor:pointer}
-button.on{background:#ff7a1a;border-color:#ff7a1a;color:#14213d}
-button.wa{background:#157f3d;border-color:#157f3d;color:#fff}
-.st{font-size:13.5px;color:#aab6cf;margin:0 0 10px}.st.bad{color:#ff9a9e;font-weight:700}
-.card{background:#182340;border:1px solid #2b3a63;border-radius:12px;padding:12px;margin-bottom:10px}
-.card b.pl{font-family:Consolas,monospace;font-size:17px;background:#fff;color:#14284b;border-radius:6px;padding:1px 8px}
-.card .m{margin:6px 0 2px;font-weight:700}
-.card .i{font-size:13px;color:#aab6cf;margin:0 0 8px}
+h1{font-size:23px;font-weight:800;letter-spacing:-.025em;line-height:1.2;margin:0 0 16px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#ff9a3c,#ff4d8d);-webkit-background-clip:text;background-clip:text;color:transparent}
+label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sub)}
+input{display:block;width:100%;height:46px;font:600 15px var(--f);letter-spacing:0;text-transform:none;color:var(--txt);background:var(--sup);border:1px solid var(--lin);border-radius:14px;padding:0 14px;margin-top:6px;color-scheme:dark;transition:border-color .15s,box-shadow .15s}
+input:focus{outline:0;border-color:var(--lar);box-shadow:0 0 0 4px rgba(255,122,26,.2)}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;align-items:end}
+.ln{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font:700 14px var(--f);letter-spacing:-.005em;color:var(--txt);background:var(--sup);border:1px solid var(--lin);border-radius:14px;padding:0 16px;cursor:pointer;transition:transform .12s,background .15s,box-shadow .15s,border-color .15s}
+button:hover{background:rgba(255,255,255,.1);border-color:rgba(148,163,205,.4)}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+button svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button:disabled{opacity:.7;cursor:wait;transform:none}
+button:disabled svg{animation:gira 1s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+button.principal,button.principal:hover{background:linear-gradient(135deg,var(--lar),var(--rosa));border:0;color:#fff;box-shadow:0 10px 26px -8px rgba(255,70,100,.65);padding:0 20px}
+button.wa,button.wa:hover{background:linear-gradient(135deg,#22c55e,#128c4a);border:0;color:#fff;box-shadow:0 10px 24px -10px rgba(34,197,94,.7);flex:1 1 100%;min-height:50px;font-size:15px}
+.ln button[data-bx],.ln button[data-pdf],.ln button[data-ver]{flex:1 1 130px}
+#abas{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--sup);border:1px solid var(--lin);border-radius:16px}
+#abas:empty{display:none}
+#abas button{background:transparent;border:0;border-radius:12px;color:var(--sub);padding:0 6px;font-size:13.5px;line-height:1.2}
+#abas button.on{background:#fff;color:#0b1437;box-shadow:0 6px 16px -8px rgba(0,0,0,.6)}
+#ops{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+#ops:empty{display:none}
+#ops button{flex:none;min-height:36px;border-radius:999px;font-size:13px;color:var(--sub)}
+#ops button.on{background:rgba(255,122,26,.18);border-color:var(--lar);color:#ffb375}
+.atualizar{display:flex;gap:12px;align-items:center;margin:0 0 12px}.atualizar button{flex:none}
+.atualizar p{margin:0;font-size:12px;line-height:1.4;color:#ffc58a}
+.st{font-size:13px;color:var(--sub);margin:0 0 12px}.st.bad{color:#ff9aa8;font-weight:700}
+.card{background:var(--sup);border:1px solid var(--lin);border-radius:18px;padding:14px;margin-bottom:12px}
+.card b.pl{font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;background:#fff;color:#0b1437;border-radius:9px;padding:3px 10px}
+.card .m{margin:10px 0 2px;font-weight:700}
+.card .i{font-size:12.5px;color:var(--sub);margin:0 0 10px}
 .card .ln{margin:0}
-.grupo{font-size:12px;font-weight:800;letter-spacing:.08em;color:#aab6cf;margin:14px 0 8px;text-transform:uppercase}
-.avisos{background:#3a2a10;border:1px solid #e08600;border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:13px}
-.avisos ul{margin:4px 0 0;padding-left:18px}
-#fb{min-height:20px;color:#7ee2a8;margin:0 0 6px;font-size:13.5px}
-#ver img{width:100%;border-radius:10px;display:block;background:#fff;margin-bottom:10px}
+.grupo{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--sub);margin:18px 0 10px;text-transform:uppercase}
+.avisos{background:rgba(255,176,32,.1);border:1px solid rgba(255,176,32,.45);border-radius:16px;padding:12px 14px;margin:0 0 12px;font-size:12.5px}
+.avisos ul{margin:6px 0 0;padding-left:18px;max-height:190px;overflow:auto}
+#fb{min-height:20px;color:#7ee2a8;margin:0 0 6px;font-size:13px;font-weight:600}
+#ver img{width:100%;border-radius:18px;display:block;background:#fff;margin-bottom:12px;box-shadow:0 24px 60px -28px rgba(0,0,0,.8)}
+@media (max-width:430px){.atualizar{flex-direction:column;align-items:stretch}.atualizar p{text-align:center}}
 </style>
 </head>
 <body>
 <main>
-<h1>Mandalog <em>Entregas do dia</em></h1>
+<h1>Mandalog <em>Visibilidade das Entregas</em></h1>
 <div class="grade">
 <label>Data de saída<input id="data" type="date"></label>
 <label>Senha de programação<input id="senha" type="password" autocomplete="off"></label>
 </div>
-<div class="ln"><button type="button" class="on" data-act="ler">Atualizar agora</button></div>
+<div class="atualizar"><button type="button" class="principal" data-act="ler" id="btler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span id="btlertx">Atualizar agora</span></button><p>Evite clicar várias vezes em "Atualizar agora": cada clique abre outra leitura em paralelo. Clique uma vez e aguarde.</p></div>
 <p class="st" id="st" role="status">Informe a senha e clique em Atualizar.</p>
 <div class="ln" id="abas"></div>
 <div class="ln" id="ops"></div>
@@ -54,7 +79,7 @@ var WORKER_URL='https://mandalog-painel.carlos-eduardo-c87.workers.dev';
 var LOGO='https://mandalogcel-wq.github.io/mandalog-torre/assets/mandalog.png';
 var LS='mandalog-programacao-v1',CADA=120000,META=97,W=1080;
 var NAVY='#14284b',OR='#f07c1e',OK='#15a05a',PEN='#e08600',DEV='#d6343b',RE='#7c3aed',CINZA='#5b6783',FUNDO='#f2f4f8',LINHA='#e1e6ef';
-var FONTE='"Segoe UI",system-ui,sans-serif';
+var FONTE='"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif';
 var OPS=[['GRU','Café GRU'],['SJC','Café SJC'],['SUMARE','Café Sumaré'],['AGUDOS','Café Agudos']];
 var S={aba:'cliente',op:'',busca:'',dados:null,lendo:false,ultima:0,pedido:0};
 function $(id){return document.getElementById(id);}
@@ -184,9 +209,9 @@ function imagemInterna(rotas,titOp){
   topo('Resumo interno',titOp+' · Saídas de '+dmy(S.dados.data),['USO INTERNO · NÃO ENVIAR AO CLIENTE','#D91A4A']);
   heroi(268,s,s.rotas+' rotas  ·  '+(s.rotas-semLogin.length)+' logadas  ·  '+s.inic+' iniciadas');
   blocos(522,s);aderencias(726,s);
-  var y=952;
+  var y=952,cortes=[944,yOps-32,yTab-32];
   [[semLogin,'Rotas NÃO LOGADAS no GM7Driver',VERM,'#fff','Todas as rotas estão logadas'],[semInicio,'Logadas, mas NÃO INICIADAS',AMBAR,'#241300','Nenhuma rota logada parada']].forEach(function(a){
-    var l=a[0],alt=alerta(l)-18;cartao(40,y,1000,alt,22);
+    var l=a[0],alt=alerta(l)-18;cartao(40,y,1000,alt,22);cortes.push(y-9);l.forEach(function(r,i){if(i>1)cortes.push(y+70+i*40);});
     if(!l.length){txt('✓ '+a[4],64,y+48,22,VERDE[1],800);y+=alt+18;return;}
     g.save();trilha(40,y,1000,alt,22);g.clip();ret(40,y,1000,58,grad(40,y,1000,58,a[2]));g.restore();
     txt(a[1],64,y+38,22,a[3],800);txt(String(l.length),1016,y+40,30,a[3],800,'right');
@@ -196,6 +221,8 @@ function imagemInterna(rotas,titOp){
   operacoes(yOps,rotas);
   txt('Todas as rotas',40,yTab,26,T1,800);
   var y0=yTab+18;cartao(40,y0,1000,50+rotas.length*50+10,22);
+  for(var k=1;18+k*190<alturaOps(rotas)-34;k++)cortes.push(yOps+10+k*190);
+  rotas.forEach(function(r,i){if(i>1)cortes.push(y0+50+i*50);});cortes.push(y0+50+rotas.length*50+22);c.cortes=cortes;
   [['Plano',64],['Motorista',200],['Entregas',560,'right'],['Pend.',630,'right'],['Devol.',700,'right'],['Login',752,'center'],['Início',824,'center'],['Apontam.',932,'right'],['Assinat.',1020,'right']].forEach(function(k){txt(k[0],k[1],y0+32,15,T2,800,k[2]);});
   rotas.forEach(function(r,i){var yy=y0+50+i*50,t=soma([r]);ret(60,yy,960,1,TRILHO);
     txt(r.plano,64,yy+32,18,T1,800);txt(cabe(r.motorista||'—',285,16),200,yy+32,16,T1,600);
@@ -217,7 +244,7 @@ function imagemRota(r){
   r.entregas.forEach(function(e,i){var y=y0+64+i*66,cor=e.situacao==='OK'?VERDE:(e.situacao==='DEV'?VERM:AMBAR),l=duas(e.rotulo,164,14,800);
     ret(60,y,960,1,TRILHO);g.fillStyle=cor[0];g.beginPath();g.arc(80,y+33,15,0,Math.PI*2);g.fill();txt(String(i+1),80,y+39,15,e.situacao==='PEN'?'#241300':'#fff',800,'center');
     txt(cabe(e.cliente||'—',378,18,800),108,y+29,18,T1,800);txt(cabe(e.cidade+(e.reentrega?'  ·  ↻ reentrega':''),378,15),108,y+51,15,T2,400);
-    txt(cabe(e.nfs.slice(0,e.nfs.length>2?1:2).join(', ')+(e.nfs.length>2?' +'+(e.nfs.length-1):''),130,16,600),500,y+39,16,T1,600);
+    txt(cabe(e.nfs.slice(0,e.nfs.length>2?1:2).join(', ')+(e.nfs.length>2?' +'+(e.nfs.length-1):''),140,15,600),500,y+39,15,T1,600);
     txt(e.chegada||'—',668,y+39,17,T1,700,'center');txt(e.saida||'—',740,y+39,17,T1,700,'center');
     if(e.situacao==='OK'&&e.gm)txt(e.assinou?'✓':'✕',806,y+42,25,e.assinou?VERDE[1]:VERM[1],800,'center');else txt('—',806,y+39,17,T2,600,'center');
     caixa(840,y+10,182,46,12,cor[0]);l.forEach(function(t,k){txt(t,931,y+(l.length>1?29+k*18:39),14,e.situacao==='PEN'?'#241300':'#fff',800,'center');});});
@@ -228,8 +255,10 @@ function imagemRota(r){
 /* ---------- tela ---------- */
 function daOp(){return S.dados?S.dados.rotas.filter(function(r){return !S.op||r.op===S.op;}):[];}
 function canvasDe(id){var tit=S.op?nomeOp(S.op):'Todas as operações';return id==='cliente'?imagemCliente(daOp(),tit):id==='interno'?imagemInterna(daOp(),tit):imagemRota(S.dados.rotas.filter(function(r){return r.op+'-'+r.plano===id;})[0]);}
-function botao(attr,rotulo,cls){return '<button type="button" '+attr+(cls?' class="'+cls+'"':'')+'>'+rotulo+'</button>';}
-function acoes(id){var resumo=id==='cliente'||id==='interno';return '<div class="ln">'+botao('data-wa="'+id+'"',id==='cliente'?'Enviar ao cliente (WhatsApp)':id==='interno'?'Enviar à gestão (WhatsApp)':'Enviar no WhatsApp','wa')+botao('data-bx="'+id+'"','Baixar imagem')+(resumo?'':botao('data-ver="'+id+'"','Ver'))+'</div>';}
+var ICONE={wa:'<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/>',bx:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m21 15-5-5L5 21"/>',
+  pdf:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6"/><path d="m9 15 3 3 3-3"/>',ver:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'};
+function botao(attr,rotulo,cls){var k=(attr.match(/^data-(wa|bx|pdf|ver)=/)||[])[1];return '<button type="button" '+attr+(cls?' class="'+cls+'"':'')+'>'+(k?'<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONE[k]+'</svg>':'')+rotulo+'</button>';}
+function acoes(id){var resumo=id==='cliente'||id==='interno';return '<div class="ln">'+botao('data-wa="'+id+'"',id==='cliente'?'Enviar ao cliente (WhatsApp)':id==='interno'?'Enviar à gestão (WhatsApp)':'Enviar no WhatsApp','wa')+botao('data-bx="'+id+'"','Baixar imagem')+(id==='interno'?botao('data-pdf="'+id+'"','Baixar PDF'):'')+(resumo?'':botao('data-ver="'+id+'"','Ver'))+'</div>';}
 function mostrar(c){var i=new Image();i.src=c.toDataURL('image/png');i.alt='Imagem que será enviada';$('ver').innerHTML='';$('ver').appendChild(i);}
 function conferir(rotas){
   var div=[],semGm=[];
@@ -260,6 +289,7 @@ function tela(){
   else $('conteudo').innerHTML=cartoesRotas();
 }
 function situacao(m,ruim){$('st').textContent=m;$('st').className='st'+(ruim?' bad':'');}
+function travar(sim){S.lendo=sim;$('btler').disabled=sim;$('btlertx').textContent=sim?'Lendo…':'Atualizar agora';}
 
 /* ---------- leitura ---------- */
 function ler(automatica){
@@ -267,15 +297,16 @@ function ler(automatica){
   if(!senha||!data)return situacao('Informe a data e a senha de programação.',true);
   if(automatica&&S.lendo)return;
   try{var v=guardado();v.senha=senha;localStorage.setItem(LS,JSON.stringify(v));}catch(e){}
-  var n=++S.pedido;S.lendo=true;S.ultima=Date.now();
+  var n=++S.pedido;travar(true);S.ultima=Date.now();
+  var corta=window.AbortController?new AbortController():null,limite=setTimeout(function(){if(corta)corta.abort();},240000);
   if(S.dados&&S.dados.data!==data){S.dados=null;tela();}
   situacao('Lendo a planilha e o GM7… pode levar até 2 minutos.');
-  fetch(WORKER_URL+'/entregas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha:senha,data:data})})
+  fetch(WORKER_URL+'/entregas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha:senha,data:data}),signal:corta?corta.signal:undefined})
     .then(function(r){return r.json().then(function(j){if(!j.ok)throw new Error(j.erro||('HTTP '+r.status));return j;});})
-    .then(function(j){if(n!==S.pedido)return;S.lendo=false;S.dados=j;
+    .then(function(j){clearTimeout(limite);if(n!==S.pedido)return;travar(false);S.dados=j;
       situacao('Atualizado em '+quando(j.lidoEm)+'. Atualiza sozinho a cada 2 minutos com a tela aberta.');tela();})
-    .catch(function(e){if(n!==S.pedido)return;S.lendo=false;
-      var m=/fetch|network|JSON/i.test(String(e.message))?'não consegui falar com a Cloudflare':e.message;
+    .catch(function(e){clearTimeout(limite);if(n!==S.pedido)return;travar(false);
+      var m=e.name==='AbortError'?'a leitura demorou demais':/fetch|network|JSON/i.test(String(e.message))?'não consegui falar com a Cloudflare':e.message;
       situacao('Não atualizou: '+m+(S.dados?'. Mostrando a leitura de '+quando(S.dados.lidoEm)+'.':'.'),true);});
 }
 setInterval(function(){if(S.dados&&!document.hidden&&Date.now()-S.ultima>=CADA)ler(true);},5000);
@@ -283,6 +314,39 @@ setInterval(function(){if(S.dados&&!document.hidden&&Date.now()-S.ultima>=CADA)l
 /* ---------- envio ---------- */
 function blob(c){var b=atob(c.toDataURL('image/png').split(',')[1]),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Blob([u],{type:'image/png'});}
 function nome(id){return (id==='cliente'?'Entregas'+(S.op?'-'+S.op:''):id==='interno'?'Interno'+(S.op?'-'+S.op:''):'Plano-'+id)+'-'+S.dados.data+'.png';}
+/* ---------- PDF (A4, montado no proprio navegador, sem biblioteca) ---------- */
+function paginas(c){
+  var alt=Math.floor(c.width*842/595),cortes=c.cortes||[],ini=0,out=[];
+  while(ini<c.height){
+    var topoPag=ini?40:0,cabe=alt-topoPag-40,fim=c.height;
+    if(c.height-ini>cabe+40){fim=ini+cabe;var bons=cortes.filter(function(y){return y>ini+200&&y<=ini+cabe;});if(bons.length)fim=Math.max.apply(null,bons);}
+    var p=document.createElement('canvas');p.width=c.width;p.height=alt;var q=p.getContext('2d');
+    q.fillStyle='#EEF1FA';q.fillRect(0,0,p.width,p.height);q.drawImage(c,0,ini,c.width,fim-ini,0,topoPag,c.width,fim-ini);
+    out.push(p);ini=fim;
+  }
+  return out;
+}
+function pdfDe(c){
+  var pags=paginas(c),partes=[],pos=0,ini=[],enc=function(s){var u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return u;};
+  var por=function(x){var u=typeof x==='string'?enc(x):x;partes.push(u);pos+=u.length;};
+  var obj=function(n,dic,dados){ini[n]=pos;por(n+' 0 obj\n'+dic+'\n');if(dados){por('stream\n');por(dados);por('\nendstream\n');}por('endobj\n');};
+  por('%PDF-1.4\n');
+  obj(1,'<</Type/Catalog/Pages 2 0 R>>');
+  obj(2,'<</Type/Pages/Count '+pags.length+'/Kids['+pags.map(function(p,i){return (3+i*3)+' 0 R';}).join(' ')+']>>');
+  pags.forEach(function(p,i){
+    var n=3+i*3,jpg=enc(atob(p.toDataURL('image/jpeg',0.92).split(',')[1])),des='q 595 0 0 842 0 0 cm /I Do Q';
+    obj(n,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I '+(n+2)+' 0 R>>>>/Contents '+(n+1)+' 0 R>>');
+    obj(n+1,'<</Length '+des.length+'>>',enc(des));
+    obj(n+2,'<</Type/XObject/Subtype/Image/Width '+p.width+'/Height '+p.height+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+jpg.length+'>>',jpg);
+  });
+  var xref=pos,total=3+pags.length*3;
+  por('xref\n0 '+total+'\n0000000000 65535 f \n');
+  for(var k=1;k<total;k++)por(('000000000'+ini[k]).slice(-10)+' 00000 n \n');
+  por('trailer\n<</Size '+total+'/Root 1 0 R>>\nstartxref\n'+xref+'\n%%EOF');
+  return new Blob(partes,{type:'application/pdf'});
+}
+function baixar(b,arq){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=arq;a.click();}
+
 function whats(id){
   var c=canvasDe(id),f=new File([blob(c)],nome(id),{type:'image/png'}),fb=$('fb');
   if(/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return;}
@@ -296,13 +360,16 @@ document.querySelector('main').addEventListener('click',function(ev){var b=ev.ta
   else if(b.hasAttribute('data-aba')){S.aba=b.getAttribute('data-aba');tela();}
   else if(b.hasAttribute('data-op')){S.op=b.getAttribute('data-op');tela();}
   else if(b.hasAttribute('data-wa'))whats(b.getAttribute('data-wa'));
-  else if(b.hasAttribute('data-bx')){var id=b.getAttribute('data-bx'),a=document.createElement('a');a.href=URL.createObjectURL(blob(canvasDe(id)));a.download=nome(id);a.click();}
+  else if(b.hasAttribute('data-bx')){var id=b.getAttribute('data-bx');baixar(blob(canvasDe(id)),nome(id));}
+  else if(b.hasAttribute('data-pdf')){var q=b.getAttribute('data-pdf');baixar(pdfDe(canvasDe(q)),nome(q).replace(/png$/,'pdf'));$('fb').textContent='PDF baixado. Uso interno: não enviar ao cliente.';}
   else if(b.hasAttribute('data-ver')){mostrar(canvasDe(b.getAttribute('data-ver')));$('ver').scrollIntoView({behavior:'smooth'});}
 });
 document.querySelector('main').addEventListener('input',function(ev){if(ev.target.id==='q'){S.busca=ev.target.value;$('conteudo').innerHTML=cartoesRotas();}});
 $('data').value=hoje();$('senha').value=guardado().senha||'';
 $('data').addEventListener('change',function(){if($('senha').value)ler(false);});
 var img=new Image();img.crossOrigin='anonymous';img.onload=function(){logo=img;if(S.dados)tela();};img.src=LOGO;
+var fontes=document.fonts?Promise.all(['400','500','600','700','800'].map(function(p){return document.fonts.load(p+' 20px "Plus Jakarta Sans"','Ação');})).catch(function(){}):Promise.resolve();
+fontes.then(function(){if(S.dados)tela();});
 })();
 </script>
 </body>
