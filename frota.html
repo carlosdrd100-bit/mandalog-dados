@@ -79,7 +79,7 @@ button{font:inherit;cursor:pointer}
 .dtit h1{margin:4px 0 8px;font:800 32px/1.1 'Sora';letter-spacing:-.03em}
 .dtit p{margin:0;font-size:15px;font-weight:500}
 .fx{display:inline-block;color:#fff;font-weight:800;font-size:12px;border-radius:20px;padding:3px 10px;margin-left:4px;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
-.kpis.dk{grid-template-columns:repeat(4,1fr)}
+.kpis.dk{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .kpi.okk{background:#0F5132;border-color:#0F5132;color:#fff}.kpi.okk small,.kpi.okk span{color:#BBF7D0}
 .farol{display:inline-flex;flex-direction:column;gap:4px;background:var(--ink);padding:5px;border-radius:10px;flex:none}
 .farol i{width:12px;height:12px;border-radius:50%;background:#3A322B}
@@ -267,7 +267,8 @@ button{font:inherit;cursor:pointer}
  * ===================================================================== */
 var WORKER_URL='https://mandalog-painel.carlos-eduardo-c87.workers.dev';
 var LS='mandalog-frota';
-var OPS=[['AGUDOS','Café Agudos (Bauru)','CAFÉ AGUDOS (BAURU)'],['SUMARE','Café Sumaré','CAFÉ SUMARÉ']];
+var OPS=[['AGUDOS','Café Agudos (Bauru)','CAFÉ AGUDOS (BAURU)'],['SUMARE','Café Sumaré','CAFÉ SUMARÉ'],['GRU','Café GRU','CAFÉ GRU']];
+var COR_OP={AGUDOS:'#FF6B00',SUMARE:'#1C1712',GRU:'#2F4A7A'};
 var COR={PROG:'#FF6B00',LIVRE:'#1C1712',IND:'#D9D0C8'};
 var NOME_ST={PROG:'Programados',LIVRE:'Sem programação',IND:'Indisponíveis'};
 var S={senha:'',dados:null,lidoEm:null,op:'AGUDOS',lendo:false,erro:'',busca:'',vis:'hoje',mes:'',opx:'TODAS',hist:{},lendoH:false,erroH:''};
@@ -283,7 +284,7 @@ var titulo=function(s){return chave(s).toLowerCase().replace(/(^|\s)(\S)/g,funct
 var hhmm=function(d){return d?new Date(d).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';};
 var dataCurta=function(s){var m=String(s||'').match(/(\d{1,2})\/(\d{1,2})/);return m?('0'+m[1]).slice(-2)+'/'+('0'+m[2]).slice(-2):'';};
 var nomeOp=function(k){for(var i=0;i<OPS.length;i++)if(OPS[i][0]===k)return OPS[i];return OPS[0];};
-var perfilK=function(p){var k=chave(p)||'SEM PERFIL';return k==='MEDIO'?'MÉDIO':k;};
+var perfilK=function(p){var k=(chave(p)||'SEM PERFIL').replace(/R{3,}/g,'RR');return k==='MEDIO'?'MÉDIO':k;};
 var tipoK=function(t){var k=chave(t);if(/^AG\b/.test(k))return 'AGENDADO';return k||'SEM TIPO';};
 
 var IC={
@@ -462,7 +463,7 @@ var LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVUAAACECAYAAAAgGbgQAAA9
  * Farol por perfil = disponíveis ÷ frota do perfil: verde >= 70%, amarelo 40% a 69%, vermelho < 40%.
  * ===================================================================== */
 var FAROL={v:['#16A34A','Alta','🟢'],a:['#EAB308','Média','🟡'],r:['#DC2626','Baixa','🔴']};
-var CD={D:'#16A34A',P:'#FF6B00',I:'#D9D0C8'},ND={D:'Disponíveis',P:'Já programados',I:'Indisponíveis'},ND1={D:'Disponível',P:'Já programado',I:'Indisponível'};
+var CD={D:'#16A34A',P:'#FF6B00',I:'#D9D0C8'},ND={D:'Livres (sem carga)',P:'Já programados',I:'Indisponíveis'},ND1={D:'Livre',P:'Já programado',I:'Indisponível'};
 var FAROL_V=70,FAROL_A=40;
 var LOGO_IMG=null;function logoImg(){if(!LOGO_IMG){LOGO_IMG=new Image();LOGO_IMG.src=LOGO;}return LOGO_IMG;}
 function farolDe(d,t){var p=t?d*100/t:0;return p>=FAROL_V?'v':p>=FAROL_A?'a':'r';}
@@ -471,12 +472,12 @@ function analisarDisp(o){
   var n={D:0,P:0,I:0},perf={};
   veic.forEach(function(v){n[v.st]++;var p=perf[v.perfil]=perf[v.perfil]||{D:0,P:0,I:0,t:0};p[v.st]++;p.t++;});
   var ordem=Object.keys(perf).sort(function(x,y){return perf[y].t-perf[x].t||x.localeCompare(y);});
-  ordem.forEach(function(p){perf[p].f=farolDe(perf[p].D,perf[p].t);});
+  ordem.forEach(function(p){perf[p].A=perf[p].D+perf[p].P;perf[p].f=farolDe(perf[p].A,perf[p].t);});
   var datas={};veic.forEach(function(v){var d=dataCurta(v.data);if(d)datas[d]=(datas[d]||0)+1;});
   var dataDisp=Object.keys(datas).sort(function(a,b){return datas[b]-datas[a];})[0]||'';
   var ordSt={D:0,P:1,I:2};
   veic.sort(function(a,b){return ordem.indexOf(a.perfil)-ordem.indexOf(b.perfil)||ordSt[a.st]-ordSt[b.st]||chave(a.motorista).localeCompare(chave(b.motorista));});
-  return {veic:veic,n:n,total:veic.length,perf:perf,ordem:ordem,dataDisp:dataDisp,pctD:pct(n.D,veic.length),farol:farolDe(n.D,veic.length)};
+  return {veic:veic,n:n,total:veic.length,perf:perf,ordem:ordem,dataDisp:dataDisp,apt:n.D+n.P,pctD:pct(n.D+n.P,veic.length),farol:farolDe(n.D+n.P,veic.length)};
 }
 function farolHtml(f,grande){return '<div class="farol'+(grande?' g':'')+'">'+['r','a','v'].map(function(k){return '<i class="'+k+(k===f?' on':'')+'"></i>';}).join('')+'</div>';}
 function telaDisp(){
@@ -487,23 +488,23 @@ function telaDisp(){
   if(!bruto||!bruto.ok)return h+'<div class="av1 erro">'+IC.al+'<div>'+esc(op[1])+': '+esc((bruto&&bruto.erro)||'operação não lida')+'</div></div>';
   var a=analisarDisp(bruto),fg=FAROL[a.farol];
   h+='<section class="dhero fade"><div class="dlogo"><img src="'+LOGO+'" alt="Mandalog"></div>'+
-    '<div class="dtit"><small>Disponibilidade de frota</small><h1>'+esc(op[1])+'</h1><p><b>'+a.n.D+'</b> de <b>'+a.total+'</b> veículos disponíveis para carregar · <span class="fx" style="background:'+fg[0]+'">'+fg[1]+' disponibilidade</span></p></div>'+
+    '<div class="dtit"><small>Disponibilidade de frota</small><h1>'+esc(op[1])+'</h1><p><b>'+a.apt+'</b> de <b>'+a.total+'</b> veículos disponíveis'+(a.n.P?' ('+a.n.D+' livre'+(a.n.D===1?'':'s')+' · '+a.n.P+' já programado'+(a.n.P===1?'':'s')+')':'')+' · <span class="fx" style="background:'+fg[0]+'">'+fg[1]+' disponibilidade</span></p></div>'+
     '<div class="dia"><small>Data</small><b class="num">'+esc(a.dataDisp||'--/--')+'</b><span>'+esc(semana(isoDe(a.dataDisp)))+'</span></div></section>';
   h+='<div class="kpis dk fade">'+
     kpi('Frota total',a.total,'veículos cadastrados')+
-    kpi('Disponíveis',a.n.D,a.pctD+'% da frota',CD.D,'okk')+
+    kpi('Disponíveis',a.apt,a.pctD+'% da frota'+(a.n.P?' · livres + programados':''),CD.D,'okk')+(a.n.P?kpi('Livres',a.n.D,'sem carga ainda',CD.D):'')+
     (a.n.P?kpi('Já programados',a.n.P,pct(a.n.P,a.total)+'% da frota',CD.P):'')+
     kpi('Indisponíveis',a.n.I,pct(a.n.I,a.total)+'% da frota',CD.I)+'</div>';
-  h+='<div class="card fade" style="margin-bottom:16px"><div class="cab"><div><h3>Disponibilidade por perfil <span class="tag">farol</span></h3><p class="sub">Verde ≥ '+FAROL_V+'% da frota do perfil disponível · amarelo '+FAROL_A+'% a '+(FAROL_V-1)+'% · vermelho abaixo de '+FAROL_A+'%</p></div></div><div class="ptiles">'+
+  h+='<div class="card fade" style="margin-bottom:16px"><div class="cab"><div><h3>Disponibilidade por perfil <span class="tag">farol</span></h3><p class="sub">Disponível = livre + já programado · verde ≥ '+FAROL_V+'% da frota do perfil · amarelo '+FAROL_A+'% a '+(FAROL_V-1)+'% · vermelho abaixo de '+FAROL_A+'%</p></div></div><div class="ptiles">'+
     a.ordem.map(function(p){var x=a.perf[p],f=FAROL[x.f];
-      return '<div class="ptile f'+x.f+'"><div class="pt1"><b>'+esc(p)+'</b>'+farolHtml(x.f)+'</div><div class="pt2"><span class="num">'+x.D+'</span><em>de '+x.t+'<br>disponíve'+(x.D===1?'l':'is')+'</em></div>'+
+      return '<div class="ptile f'+x.f+'"><div class="pt1"><b>'+esc(p)+'</b>'+farolHtml(x.f)+'</div><div class="pt2"><span class="num">'+x.A+'</span><em>de '+x.t+'<br>disponíve'+(x.A===1?'l':'is')+'</em></div>'+
         '<div class="trk">'+['D','P','I'].map(function(k){return x[k]?'<div style="width:'+(x[k]*100/x.t)+'%;background:'+CD[k]+'"></div>':'';}).join('')+'</div>'+
-        '<div class="pt3"><span style="color:'+f[0]+'">● '+f[1]+' · '+pct(x.D,x.t)+'%</span>'+(x.P?'<span>'+x.P+' prog.</span>':'')+(x.I?'<span>'+x.I+' indisp.</span>':'')+'</div></div>';}).join('')+'</div></div>';
+        '<div class="pt3"><span style="color:'+f[0]+'">● '+f[1]+' · '+pct(x.A,x.t)+'%</span>'+(x.P?'<span>'+x.D+' livre'+(x.D===1?'':'s')+'</span><span>'+x.P+' prog.</span>':'')+(x.I?'<span>'+x.I+' indisp.</span>':'')+'</div></div>';}).join('')+'</div></div>';
   h+='<div class="card fade"><div class="cab"><div><h3>Veículos por perfil <span class="tag">'+a.total+'</span></h3><p class="sub">Exatamente como está na aba DISPONIBILIDADE da operação</p></div><div class="sp" style="flex:1"></div>'+
     '<button class="btn" data-act="nomes">'+(S.nomes?'Ocultar motoristas':'Mostrar motoristas')+'</button></div>'+
     '<div class="leg">'+['D','P','I'].filter(function(k){return k!=='P'||a.n.P;}).map(function(k){return '<span><i style="background:'+CD[k]+'"></i>'+ND[k]+'</span>';}).join('')+'</div>';
   a.ordem.forEach(function(p){var x=a.perf[p];
-    h+='<div class="dgrp"><div class="dgh"><b>'+esc(p)+'</b><span>'+x.D+' de '+x.t+' disponíve'+(x.D===1?'l':'is')+'</span>'+farolHtml(x.f)+'</div><div class="dvs">'+
+    h+='<div class="dgrp"><div class="dgh"><b>'+esc(p)+'</b><span>'+x.A+' de '+x.t+' disponíve'+(x.A===1?'l':'is')+(x.P?' · '+x.D+' livre'+(x.D===1?'':'s'):'')+'</span>'+farolHtml(x.f)+'</div><div class="dvs">'+
       a.veic.filter(function(v){return v.perfil===p;}).map(function(v){
         return '<div class="dv s'+v.st+'"><i style="background:'+CD[v.st]+'"></i><div><b>'+esc(S.nomes?titulo(v.motorista):(v.placa||'—'))+'</b><span>'+esc(S.nomes?(v.placa||''):'')+(v.obs?(S.nomes&&v.placa?' · ':'')+'<em>'+esc(v.obs)+'</em>':'')+'</span></div><u>'+ND1[v.st]+'</u></div>';}).join('')+'</div></div>';});
   h+='</div>';
@@ -515,12 +516,12 @@ function textoDisp(a,op){
   L.push('*MANDALOG · DISPONIBILIDADE DE FROTA*');
   L.push('*'+op[2]+'* · '+(a.dataDisp||'')+' ('+semana(isoDe(a.dataDisp)).toLowerCase()+')');
   L.push('');
-  L.push(FAROL[a.farol][2]+' *'+a.n.D+' de '+a.total+' veículos disponíveis* ('+a.pctD+'%)');
+  L.push(FAROL[a.farol][2]+' *'+a.apt+' de '+a.total+' veículos disponíveis* ('+a.pctD+'%)');if(a.n.P)L.push('✅ Livres (sem carga): '+a.n.D);
   if(a.n.P)L.push('🟠 Já programados: '+a.n.P);
   L.push('⚪ Indisponíveis: '+a.n.I);
   L.push('');
   L.push('*Por perfil*');
-  a.ordem.forEach(function(p){var x=a.perf[p];L.push(FAROL[x.f][2]+' '+p+': *'+x.D+'* de '+x.t+' disponíve'+(x.D===1?'l':'is'));});
+  a.ordem.forEach(function(p){var x=a.perf[p];L.push(FAROL[x.f][2]+' '+p+': *'+x.A+'* de '+x.t+' disponíve'+(x.A===1?'l':'is')+(x.P?' ('+x.D+' livre'+(x.D===1?'':'s')+')':''));});
   var obs=a.veic.filter(function(v){return v.st==='D'&&v.obs;});
   if(obs.length){L.push('');L.push('*Observações*');obs.forEach(function(v){L.push('• '+v.perfil+' '+v.placa+(S.nomes?' ('+titulo(v.motorista)+')':'')+': '+v.obs);});}
   return L.join('\n');
@@ -545,7 +546,7 @@ function imagemDisp(a,op){
   tx(g,'DISPONIBILIDADE DE FROTA',M+30,y+170,F(800,16),'rgba(255,255,255,.9)');
   g.font='800 40px Sora';tx(g,corta(g,op[1],W-M-250-M-30),M+30,y+214,'800 40px Sora','#fff');
   var fg=FAROL[a.farol];
-  tx(g,a.n.D+' de '+a.total+' veículos disponíveis para carregar',M+30,y+250,F(600,18),'rgba(255,255,255,.95)');
+  tx(g,a.apt+' de '+a.total+' veículos disponíveis'+(a.n.P?' · '+a.n.D+' livre'+(a.n.D===1?'':'s')+' · '+a.n.P+' já programado'+(a.n.P===1?'':'s'):''),M+30,y+250,F(600,18),'rgba(255,255,255,.95)');
   var dw=200,dx=W-M-28-dw,dy=y+28;rr(g,dx,dy,dw,128,24);g.fillStyle='#fff';g.fill();
   tx(g,'DATA',dx+dw/2,dy+28,F(800,13),'#FF6B00','center');tx(g,a.dataDisp||'--/--',dx+dw/2,dy+86,'800 56px Sora','#1C1712','center');
   tx(g,semana(isoDe(a.dataDisp)),dx+dw/2,dy+112,F(700,15),'#4A423B','center');
@@ -553,7 +554,7 @@ function imagemDisp(a,op){
   tx(g,fg[1]+' · '+a.pctD+'%',dx+44,dy+178,F(800,17),'#fff');
   y+=280+24;cortes.push(y);
   // números
-  var ks=[['FROTA TOTAL',a.total,'veículos cadastrados','',false],['DISPONÍVEIS',a.n.D,a.pctD+'% da frota',CD.D,true]];
+  var ks=[['FROTA TOTAL',a.total,'veículos cadastrados','',false],['DISPONÍVEIS',a.apt,a.pctD+'% da frota',CD.D,true]];if(a.n.P)ks.push(['LIVRES',a.n.D,'sem carga ainda',CD.D,false]);
   if(a.n.P)ks.push(['JÁ PROGRAMADOS',a.n.P,pct(a.n.P,a.total)+'% da frota',CD.P,false]);
   ks.push(['INDISPONÍVEIS',a.n.I,pct(a.n.I,a.total)+'% da frota',CD.I,false]);
   var kw=(IW-(ks.length-1)*14)/ks.length;
@@ -564,18 +565,18 @@ function imagemDisp(a,op){
   y+=140+24;cortes.push(y);
   // perfis com farol
   tx(g,'Disponibilidade por perfil',M,y+28,F(800,22),'#1C1712');
-  tx(g,'Farol: verde ≥ '+FAROL_V+'% · amarelo '+FAROL_A+'–'+(FAROL_V-1)+'% · vermelho < '+FAROL_A+'% da frota do perfil disponível',M,y+52,F(500,14),'#8A8079');y+=70;
-  var tw=(IW-(porLinha-1)*14)/porLinha,th=206;
+  tx(g,'Farol: verde ≥ '+FAROL_V+'% · amarelo '+FAROL_A+'–'+(FAROL_V-1)+'% · vermelho < '+FAROL_A+'% da frota do perfil · disponível = livre + já programado',M,y+52,F(500,14),'#8A8079');y+=70;
+  var tw=(IW-(porLinha-1)*14)/porLinha,th=228;
   a.ordem.forEach(function(p,i){var x=a.perf[p],f=FAROL[x.f],bx=M+(i%porLinha)*(tw+14),by=y+Math.floor(i/porLinha)*(th+14);
     card(bx,by,tw,th);rr(g,bx,by,8,th,4);g.save();rr(g,bx,by,tw,th,26);g.clip();g.fillStyle=f[0];g.fillRect(bx,by,7,th);g.restore();
     g.font=F(800,19);tx(g,corta(g,p,tw-90),bx+24,by+38,F(800,19),'#1C1712');
     farol(bx+tw-50,by+18,x.f,1);
-    tx(g,String(x.D),bx+24,by+124,'800 64px Sora','#1C1712');g.font='800 64px Sora';var nw=g.measureText(String(x.D)).width;
-    tx(g,'de '+x.t,bx+32+nw,by+100,F(700,16),'#4A423B');tx(g,'disponíve'+(x.D===1?'l':'is'),bx+32+nw,by+122,F(600,14),'#8A8079');
+    tx(g,String(x.A),bx+24,by+124,'800 64px Sora','#1C1712');g.font='800 64px Sora';var nw=g.measureText(String(x.A)).width;
+    tx(g,'de '+x.t,bx+32+nw,by+100,F(700,16),'#4A423B');tx(g,'disponíve'+(x.A===1?'l':'is'),bx+32+nw,by+122,F(600,14),'#8A8079');
     var bw=tw-48;g.save();rr(g,bx+24,by+142,bw,14,7);g.clip();g.fillStyle='#F4EEE8';g.fillRect(bx+24,by+142,bw,14);var xx=bx+24;
     ['D','P','I'].forEach(function(k){if(!x[k])return;var w=bw*x[k]/x.t;g.fillStyle=CD[k];g.fillRect(xx,by+142,w-2,14);xx+=w;});g.restore();
-    tx(g,'● '+f[1]+' · '+pct(x.D,x.t)+'%',bx+24,by+184,F(800,14),f[0]);
-    var ex=[x.P?x.P+' prog.':'',x.I?x.I+' indisp.':''].filter(Boolean).join(' · ');tx(g,ex,bx+tw-24,by+184,F(600,13),'#8A8079','right');});
+    tx(g,'● '+f[1]+' · '+pct(x.A,x.t)+'%',bx+24,by+184,F(800,14),f[0]);
+    var ex=[x.P?x.D+' livre'+(x.D===1?'':'s'):'',x.P?x.P+' prog.':'',x.I?x.I+' indisp.':''].filter(Boolean).join(' · ');tx(g,ex,bx+24,by+208,F(600,13),'#8A8079');});
   y+=Math.ceil(nT/porLinha)*(th+14)+12;cortes.push(y);
   // lista por perfil
   tx(g,'Veículos por perfil',M,y+28,F(800,22),'#1C1712');
@@ -585,7 +586,7 @@ function imagemDisp(a,op){
     card(M,y,IW,hg);
     g.beginPath();g.arc(M+30,y+31,8,0,Math.PI*2);g.fillStyle=f[0];g.fill();
     tx(g,p,M+48,y+38,F(800,18),'#1C1712');g.font=F(800,18);var pw=g.measureText(p).width;
-    tx(g,x.D+' de '+x.t+' disponíve'+(x.D===1?'l':'is'),M+60+pw,y+37,F(600,14),'#8A8079');
+    tx(g,x.A+' de '+x.t+' disponíve'+(x.A===1?'l':'is')+(x.P?' · '+x.D+' livre'+(x.D===1?'':'s'):''),M+60+pw,y+37,F(600,14),'#8A8079');
     var cw=(IW-24*2-12)/2;
     lst.forEach(function(v,i){var bx=M+24+(i%2)*(cw+12),by=y+56+Math.floor(i/2)*66;rr(g,bx,by,cw,56,14);g.fillStyle=v.st==='D'?'#F0FDF4':v.st==='P'?'#FFF4EA':'#F7F4F1';g.fill();
       rr(g,bx,by,6,56,3);g.save();rr(g,bx,by,cw,56,14);g.clip();g.fillStyle=CD[v.st];g.fillRect(bx,by,6,56);g.restore();
@@ -667,7 +668,7 @@ function linhaUtil(serie,mes){
   var s='<svg class="lc" viewBox="0 0 '+W2+' '+H2+'">';
   [0,25,50,75,100].forEach(function(v){s+='<line x1="'+pl+'" x2="'+(W2-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#F1EAE3" stroke-width="1"/><text x="'+(pl-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="10.5" font-weight="700" fill="#8A8079" font-family="Plus Jakarta Sans">'+v+'%</text>';});
   for(var d=1;d<=nd;d+=(nd>20?3:1))s+='<text x="'+X(d)+'" y="'+(H2-12)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8A8079" font-family="Plus Jakarta Sans">'+('0'+d).slice(-2)+'</text>';
-  var cores={AGUDOS:'#FF6B00',SUMARE:'#1C1712'};
+  var cores=COR_OP;
   OPS.forEach(function(o){
     var pts=serie.map(function(x){var r=x[1].por&&x[1].por[o[0]];return r&&r.d?[+x[0].slice(8),r.p*100/r.d]:null;}).filter(Boolean);
     if(!pts.length)return;
@@ -717,7 +718,7 @@ function telaExec(){
     kpi('Indisponibilidade',(t.f?Math.round(t.i*100/t.f):0)+'%'+delta(t.f?t.i*100/t.f:0,ant.f?ant.i*100/ant.f:null,' pp',true),fmt(t.i)+' veículo-dias',COR.IND)+'</div>';
   h+='<div class="grid fade">';
   h+='<div class="card c12"><h3>Utilização por dia <span class="tag">programados ÷ disponíveis</span></h3><p class="sub">Cada ponto é a foto do dia (última leitura). Passe o dedo/mouse sobre o ponto para ver o valor.</p>'+
-    '<div class="leg">'+OPS.map(function(o){return '<span><i style="background:'+(o[0]==='AGUDOS'?'#FF6B00':'#1C1712')+'"></i>'+o[1]+'</span>';}).join('')+'</div>'+linhaUtil(t.serie.map(function(x){return [x[0],{por:S.opx==='TODAS'?x[1].por:(function(){var o={};o[S.opx]=x[1].por[S.opx];return o;})()}];}),S.mes)+'</div>';
+    '<div class="leg">'+OPS.map(function(o){return '<span><i style="background:'+(COR_OP[o[0]]||'#8A8079')+'"></i>'+o[1]+'</span>';}).join('')+'</div>'+linhaUtil(t.serie.map(function(x){return [x[0],{por:S.opx==='TODAS'?x[1].por:(function(){var o={};o[S.opx]=x[1].por[S.opx];return o;})()}];}),S.mes)+'</div>';
   h+='<div class="card c8"><h3>Frota por dia</h3><p class="sub">Programados, sem programação e indisponíveis em cada dia</p><div class="leg">'+['PROG','LIVRE','IND'].map(function(k){return '<span><i style="background:'+COR[k]+'"></i>'+NOME_ST[k]+'</span>';}).join('')+'</div>'+barrasDia(t.serie,S.mes)+'</div>';
   var perfis=Object.keys(t.pf).sort(function(a,b){var s=function(p){return t.pf[p][0]+t.pf[p][1]+t.pf[p][2];};return s(b)-s(a);});
   h+='<div class="card c4"><h3>Utilização por perfil</h3><p class="sub">Soma do mês · % = programados ÷ disponíveis</p><div class="bars">'+
