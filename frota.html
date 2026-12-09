@@ -68,6 +68,33 @@ button{font:inherit;cursor:pointer}
 .rk div:first-child i{background:var(--or);color:#fff}
 .rk span small{display:block;color:var(--mut);font-size:11.5px;font-weight:500}
 .rk b{font:700 14px 'Sora'}
+/* confirmação do carregamento */
+.mk{display:inline-block;font-size:11.5px;font-weight:800;border-radius:20px;padding:3px 9px;white-space:nowrap}
+.mk.mC{background:#DCFCE7;color:#15803D}.mk.mI{background:#FEE2E2;color:#B91C1C}.mk.mA{background:#FEF9C3;color:#854D0E}
+.mot{display:block;color:#B91C1C!important;font-weight:700;max-width:220px;white-space:normal}
+.mkb{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.mkb button{border:1px solid var(--ln);background:#fff;border-radius:10px;padding:5px 10px;font-size:12px;font-weight:800;cursor:pointer;color:var(--ink2)}
+.mkb .b-c{border-color:#86EFAC;color:#15803D}.mkb .b-c:hover{background:#F0FDF4}
+.mkb .b-i{border-color:#FCA5A5;color:#B91C1C}.mkb .b-i:hover{background:#FEF2F2}
+.mkb .b-x{color:var(--mut)}
+.tb td.cr{min-width:190px}
+.cfk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 14px}
+.cf{border-radius:18px;padding:14px 16px;border:1px solid var(--ln)}
+.cf small{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.cf b{display:block;font:800 34px/1.15 'Sora';margin:4px 0}.cf span{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.cf.cC{background:#F0FDF4;border-color:#BBF7D0}.cf.cC b{color:#15803D}.cf.cI{background:#FEF2F2;border-color:#FECACA}.cf.cI b{color:#B91C1C}.cf.cA{background:#FEFCE8;border-color:#FEF08A}.cf.cA b{color:#854D0E}
+.imt{margin:6px 0 10px;font-size:15px;font-weight:800}
+.iml{display:grid;gap:8px}
+.im{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:#FEF2F2;border:1px solid #FECACA;border-radius:14px;padding:10px 14px}
+.im b{font-size:13.5px}.im span{font-size:13px;color:var(--ink2)}.im em{font-style:normal;font-weight:800;color:#B91C1C;font-size:13px;text-align:right}
+.btn.fin{background:#0F5132;color:#fff;border-color:#0F5132}
+.modal{position:fixed;inset:0;background:rgba(28,23,18,.55);z-index:200;display:flex;align-items:center;justify-content:center;padding:18px}
+.mbox{background:#fff;border-radius:24px;padding:24px;width:100%;max-width:440px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.mbox h3{margin:0 0 4px;font:800 20px 'Sora'}.mbox p{margin:0 0 14px;color:var(--ink2);font-size:13.5px}
+.mbox label{display:block;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:12px 0 6px}
+.mbox select,.mbox input{width:100%;font:600 15px 'Plus Jakarta Sans';border:1px solid var(--ln);border-radius:12px;padding:11px 12px;background:#fff}
+.mbt{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}.mbox .e{color:#B91C1C;font-size:13px;font-weight:700;margin-top:8px}
+@media (max-width:700px){.cfk{grid-template-columns:1fr}.im{grid-template-columns:1fr}.im em{text-align:left}}
 /* disponibilidade */
 .dhero{position:relative;overflow:hidden;border-radius:28px;padding:26px 28px;color:#fff;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;
   background:radial-gradient(120% 140% at 100% 0%,#FFB067 0%,rgba(255,176,103,0) 45%),linear-gradient(125deg,#FF5A00 0%,#FF7A12 55%,#FF9A3D 100%);box-shadow:0 30px 60px -30px rgba(255,107,0,.75)}
@@ -347,7 +374,7 @@ function ler(){
   fonte.then(function(j){
     clearTimeout(t);S.lendo=false;
     if(!j.ok){if(j._st===401){S.senha='';guardar({senha:''});S.erroLogin='Senha incorreta.';}S.erro=j.erro||'não foi possível ler';tela();return;}
-    S.dados=j.ops;S.lidoEm=j.lidoEm||new Date().toISOString();tela();
+    S.dados=j.ops;S.marcas=j.marcas||S.marcas||{};S.lidoEm=j.lidoEm||new Date().toISOString();tela();
   },function(e){clearTimeout(t);S.lendo=false;S.erro=(e&&e.name==='AbortError')?'a leitura passou de 2 minutos':'sem conexão com o servidor';tela();});
 }
 
@@ -396,7 +423,7 @@ function tela(){
   }else h+=painel(a,op);
   h+='</div>';
   h+='<div class="envio"><div class="in"><div class="fb" id="fb"></div>'+
-    (a?'<button class="btn" data-act="txt">'+IC.txt+'Texto</button><button class="btn wa" data-act="wa">'+IC.wa+'Enviar no WhatsApp</button>':'')+'</div></div>';
+    (a?'<button class="btn" data-act="txt">'+IC.txt+'Texto</button><button class="btn wa" data-act="wa">'+IC.wa+'Programação</button><button class="btn fin" data-act="final">'+IC.wa+'Envio final</button>':'')+'</div></div>';
   $('app').innerHTML=h;
   var b=$('busca');if(b){b.value=S.busca;b.oninput=function(){S.busca=b.value;filtrar();};filtrar();}
 }
@@ -438,13 +465,14 @@ function painel(a,op){
   h+='<div class="card c12"><h3>Indisponíveis <span class="tag">'+inds.length+'</span></h3><p class="sub">Marcados como indisponíveis na disponibilidade</p>'+
     (inds.length?'<div class="lista">'+inds.map(function(v){return vcard(v,'ind');}).join('')+'</div>':'<div class="vazio">Nenhum veículo indisponível</div>')+'</div>';
 
+  h+=cardConfirmacao(a,S.op);S._cargasK={};
   // tabela de programados
   var linhas=[];
   a.veic.forEach(function(v){if(v.st!=='PROG')return;if(!v.cargas.length)linhas.push({v:v,c:null});v.cargas.forEach(function(c){linhas.push({v:v,c:c});});});
   a.foraDisp.forEach(function(c){linhas.push({v:{motorista:c.motorista,placa:c.placa,perfil:'—'},c:c,fora:true});});
   linhas.sort(function(x,y){var f=function(l){return l.c?(l.c.dataCar||'').split('/').reverse().join('')+(l.c.horaCar||''):'~';};return f(x)<f(y)?-1:f(x)>f(y)?1:0;});
   h+='<div class="card c12"><div class="cab"><div><h3>Programados <span class="tag">'+linhas.length+'</span></h3><p class="sub">Cada linha é uma carga da aba de programação</p></div><div class="sp" style="flex:1"></div>'+
-    '<input class="busca" id="busca" placeholder="Buscar motorista, placa, cidade, OF…"></div><div class="scroll"><table class="tb" id="tbp"><thead><tr><th>Motorista</th><th>Veículo</th><th>Destino</th><th>Tipo</th><th>Carregamento</th><th class="r">Entregas</th><th class="r">Peso (kg)</th><th class="r">Valor</th></tr></thead><tbody>'+
+    '<input class="busca" id="busca" placeholder="Buscar motorista, placa, cidade, OF…"></div><div class="scroll"><table class="tb" id="tbp"><thead><tr><th>Motorista</th><th>Veículo</th><th>Destino</th><th>Tipo</th><th>Carregamento</th><th class="r">Entregas</th><th class="r">Peso (kg)</th><th class="r">Valor</th><th>Carregamento real</th></tr></thead><tbody>'+
     linhas.map(function(l){var v=l.v,c=l.c||{};
       var bus=chave([v.motorista,v.placa,c.cidade,c.destino,c.of,c.tipo,v.perfil].join(' '));
       return '<tr data-b="'+esc(bus)+'"><td><b>'+esc(titulo(v.motorista))+'</b><small>'+(l.fora?'fora da disponibilidade':(c.of?'OF '+esc(c.of):'marcado programado, sem carga na aba'))+'</small></td>'+
@@ -452,7 +480,8 @@ function painel(a,op){
         '<td><b>'+esc(titulo(c.cidade||''))+'</b><small>'+esc(c.destino||'')+'</small></td>'+
         '<td><span class="pill">'+esc(c.tipo||'—')+'</span><small>carga '+esc(c.perfil||'')+'</small></td>'+
         '<td><b>'+esc(dataCurta(c.dataCar))+'</b><small>'+esc((c.horaCar||'').slice(0,5))+'</small></td>'+
-        '<td class="r">'+(c.entN?fmt(c.entN):'—')+'</td><td class="r">'+(c.pesoN?fmt(c.pesoN):'—')+'</td><td class="r">'+(c.valorN?'R$ '+fmt(c.valorN):'—')+'</td></tr>';}).join('')+
+        '<td class="r">'+(c.entN?fmt(c.entN):'—')+'</td><td class="r">'+(c.pesoN?fmt(c.pesoN):'—')+'</td><td class="r">'+(c.valorN?'R$ '+fmt(c.valorN):'—')+'</td>'+
+        (l.c?(function(){var mk=marcaDe(S.op,l.c),s=mk?mk.s:'A';S._cargasK[chaveCarga(l.c)]=l.c;return '<td class="cr">'+chipMarca(s,mk)+botoesMarca(l.c,s)+'</td>';})():'<td><small>sem carga</small></td>')+'</tr>';}).join('')+
     '</tbody></table></div></div>';
   h+='</div>';
   return h;
@@ -609,6 +638,157 @@ function enviarDisp(){
     pags.forEach(function(p,i){p.toBlob(function(b){files[i]=new File([b],base+(pags.length>1?'-'+(i+1)+'de'+pags.length:'')+'.png',{type:'image/png'});
       if(--faltam)return;
       var txt=textoDisp(a,op).split('\n').slice(0,4).join('\n');
+      if(navigator.share&&navigator.canShare&&navigator.canShare({files:files})){
+        navigator.share({files:files,text:txt}).then(function(){aviso('Compartilhado. Confira no WhatsApp se a mensagem saiu.');},function(e){if(e&&e.name==='AbortError')aviso('Envio cancelado.');else semShare(files);});
+      }else semShare(files);
+    },'image/png');});
+  });
+}
+
+/* =====================================================================
+ * CONFIRMAÇÃO DO CARREGAMENTO · programado não quer dizer carregado (pode mudar de madrugada).
+ * Cada carga da programação recebe no painel: Carregou (C) ou Impactado (I) + motivo. Sem marca = aguardando confirmação.
+ * Guardado no Worker (KV "fc:OP:aaaa-mm-dd", dia = data da disponibilidade). Nada é gravado nas planilhas.
+ * ===================================================================== */
+var MOTIVOS=[
+  ['Veículo / motorista',['Veículo quebrado / manutenção','Motorista faltou','Motorista atrasou']],
+  ['Cliente / CD',['Corte / falta de mercadoria','Plano cancelado pelo cliente','Plano alterado pelo cliente','Atraso no CD']],
+  ['Carga',['Excesso de peso / volume','Troca de perfil','Reprogramado para outro dia']],
+  ['Documentação',['NF não emitida / problema fiscal','Problema de agendamento']],
+  ['Outro',['Outro']]];
+var CM={C:'#16A34A',I:'#DC2626',A:'#EAB308'},NM={C:'Carregou',I:'Impactado',A:'Aguardando'};
+function chaveCarga(c){return String(c.of||('P:'+placaK(c.placa))).replace(/[^\w:.\-\/ ]/g,'').slice(0,40);}
+function diaMarcas(op,a){var x=S.marcas&&S.marcas[op];return (x&&x.dia)||isoDe(a.dataDisp);}
+function marcaDe(op,c){var x=S.marcas&&S.marcas[op];return (x&&x.m&&x.m[chaveCarga(c)])||null;}
+/* linhas de carga (só cargas de verdade) com a situação de confirmação */
+function confirmacao(a,op){
+  var ls=[];
+  a.veic.forEach(function(v){v.cargas.forEach(function(c){ls.push({v:v,c:c});});});
+  a.foraDisp.forEach(function(c){ls.push({v:{motorista:c.motorista,placa:c.placa,perfil:'—'},c:c,fora:true});});
+  ls.forEach(function(l){var m=marcaDe(op,l.c);l.s=m?m.s:'A';l.mk=m;});
+  var n={C:0,I:0,A:0},val={C:0,I:0,A:0},ent={C:0,I:0,A:0},kg={C:0,I:0,A:0};
+  ls.forEach(function(l){n[l.s]++;val[l.s]+=l.c.valorN||0;ent[l.s]+=l.c.entN||0;kg[l.s]+=l.c.pesoN||0;});
+  var ord={I:0,A:1,C:2};
+  ls.sort(function(x,y){return ord[x.s]-ord[y.s]||chave(x.v.motorista).localeCompare(chave(y.v.motorista));});
+  return {ls:ls,n:n,val:val,ent:ent,kg:kg,total:ls.length};
+}
+function chipMarca(s,mk){return '<span class="mk m'+s+'">'+(s==='C'?'✓ ':s==='I'?'✕ ':'… ')+NM[s]+'</span>'+(s==='I'&&mk&&mk.m?'<small class="mot">'+esc(mk.m)+(mk.t?' · '+esc(mk.t):'')+'</small>':'');}
+function botoesMarca(c,s){var k=esc(chaveCarga(c));
+  return '<div class="mkb">'+(s!=='C'?'<button class="b-c" data-act="mk" data-k="'+k+'" data-s="C">Carregou</button>':'')+
+    (s!=='I'?'<button class="b-i" data-act="mkI" data-k="'+k+'">Impactado</button>':'')+
+    (s!=='A'?'<button class="b-x" data-act="mk" data-k="'+k+'" data-s="">Desfazer</button>':'')+'</div>';}
+/* quadro "Confirmação do carregamento" no Dia */
+function cardConfirmacao(a,op){
+  var f=confirmacao(a,op),imp=f.ls.filter(function(l){return l.s==='I';});
+  var h='<div class="card c12 conf"><div class="cab"><div><h3>Confirmação do carregamento <span class="tag">'+f.total+' cargas</span></h3><p class="sub">Programado não quer dizer carregado: marque cada carga na tabela abaixo (Carregou ou Impactado + motivo). Sem marca = aguardando.</p></div></div>'+
+    '<div class="cfk">'+['C','I','A'].map(function(k){return '<div class="cf c'+k+'"><small>'+(k==='C'?'Carregadas':k==='I'?'Impactadas':'Aguardando confirmação')+'</small><b class="num">'+f.n[k]+'</b><span>'+(f.val[k]?'R$ '+fmt(f.val[k]):'—')+'</span></div>';}).join('')+'</div>';
+  h+='<h4 class="imt">Planos impactados e motivo <span class="tag">'+imp.length+'</span></h4>'+
+    (imp.length?'<div class="iml">'+imp.map(function(l){var c=l.c;return '<div class="im"><b>OF '+esc(c.of||'—')+'</b><span>'+esc(titulo(l.v.motorista))+' · '+esc(l.v.placa||c.placa||'')+' · '+esc(titulo(c.cidade||''))+'</span><em>'+esc(l.mk.m||'sem motivo')+(l.mk.t?' · '+esc(l.mk.t):'')+'</em></div>';}).join('')+'</div>':'<div class="vazio">Nenhum plano impactado até agora</div>');
+  return h+'</div>';
+}
+/* janela de motivo */
+function abrirMotivo(k){
+  var c=(S._cargasK||{})[k];if(!c)return;
+  var o=document.createElement('div');o.className='modal';o.id='modal';
+  o.innerHTML='<form class="mbox fade" id="fmot"><h3>Plano impactado</h3><p>OF <b>'+esc(c.of||'—')+'</b> · '+esc(titulo(c.motorista||''))+' · '+esc(titulo(c.cidade||''))+'</p>'+
+    '<label>Motivo</label><select id="mot" required><option value="">Escolha o motivo…</option>'+MOTIVOS.map(function(g){return '<optgroup label="'+esc(g[0])+'">'+g[1].map(function(m){return '<option>'+esc(m)+'</option>';}).join('')+'</optgroup>';}).join('')+'</select>'+
+    '<label>Detalhe (opcional)</label><input id="motx" maxlength="140" placeholder="Ex.: troca de placa, plano foi para amanhã…">'+
+    '<div class="mbt"><button type="button" class="btn" data-act="fechaModal">Cancelar</button><button class="btn pri" type="submit">Salvar impactado</button></div><div class="e" id="mote"></div></form>';
+  document.body.appendChild(o);
+  $('fmot').onsubmit=function(e){e.preventDefault();var m=$('mot').value;if(!m){$('mote').textContent='Escolha o motivo.';return;}
+    if(m==='Outro'&&!$('motx').value.trim()){$('mote').textContent='Em "Outro", escreva o detalhe.';return;}
+    marcar(k,'I',m,$('motx').value);};
+  setTimeout(function(){$('mot').focus();},30);
+}
+function fecharModal(){var m=$('modal');if(m)m.remove();}
+function marcar(k,s,motivo,texto){
+  var a=analisar(S.dados[S.op]),op=S.op,dia=diaMarcas(op,a);
+  var aplica=function(m){S.marcas=S.marcas||{};S.marcas[op]={dia:dia,m:m||{}};fecharModal();var y=window.scrollY;tela();window.scrollTo(0,y);
+    aviso(s==='C'?'Marcado como carregado.':s==='I'?'Marcado como impactado.':'Marcação desfeita.');};
+  if(window.DADOS_TESTE){var mm=Object.assign({},(S.marcas&&S.marcas[op]&&S.marcas[op].m)||{});if(!s)delete mm[k];else mm[k]={s:s,m:s==='I'?motivo:'',t:s==='I'?(texto||'').trim():'',em:new Date().toISOString()};aplica(mm);return;}
+  aviso('Salvando…');
+  fetch(WORKER_URL+'/frota',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha:S.senha,acao:'marcar',op:op,dia:dia,chave:k,s:s,motivo:motivo||'',texto:texto||''})})
+    .then(function(r){return r.json();}).then(function(j){if(!j.ok){aviso('Não salvou: '+(j.erro||'erro'));var e=$('mote');if(e)e.textContent=j.erro||'erro';return;}aplica(j.m);},
+      function(){aviso('Sem conexão: não salvou.');});
+}
+/* ---------- ENVIO FINAL: imagem das cargas que de fato carregaram ---------- */
+function imagemFinal(a,op){
+  var f=confirmacao(a,op[0]),grupos=[['I','Impactadas · plano e motivo'],['C','Carregadas'],['A','Aguardando confirmação']];
+  var HMAX=330+190+120+f.total*60+grupos.length*130+200;
+  var c=document.createElement('canvas');c.width=W*ESC;c.height=HMAX*ESC;var g=c.getContext('2d');g.scale(ESC,ESC);
+  g.fillStyle='#FBF8F5';g.fillRect(0,0,W,HMAX);
+  var M=48,IW=W-2*M,y=40,cortes=[],F=function(p,s){return p+' '+s+'px "Plus Jakarta Sans"';};
+  // topo
+  var gr=g.createLinearGradient(M,y,W-M,y+290);gr.addColorStop(0,'#FF5A00');gr.addColorStop(.6,'#FF7A12');gr.addColorStop(1,'#FF9A3D');
+  rr(g,M,y,IW,290,36);g.fillStyle=gr;g.fill();
+  g.save();rr(g,M,y,IW,290,36);g.clip();g.strokeStyle='rgba(255,255,255,.09)';g.lineWidth=60;g.beginPath();g.arc(W-M-40,y+330,190,0,Math.PI*2);g.stroke();g.restore();
+  rr(g,M+28,y+28,250,100,22);g.fillStyle='#fff';g.fill();
+  var li=logoImg();if(li.complete&&li.naturalWidth){var lw=210,lh=lw*li.naturalHeight/li.naturalWidth;g.drawImage(li,M+48,y+28+(100-lh)/2,lw,lh);}
+  tx(g,'ENVIO FINAL · CARGAS CARREGADAS',M+30,y+172,F(800,16),'rgba(255,255,255,.9)');
+  g.font='800 40px Sora';tx(g,corta(g,op[1],W-M-250-M-30),M+30,y+216,'800 40px Sora','#fff');
+  tx(g,f.n.C+' de '+f.total+' cargas programadas carregaram'+(f.n.I?' · '+f.n.I+' impactada'+(f.n.I>1?'s':''):'')+(f.n.A?' · '+f.n.A+' sem confirmação':''),M+30,y+254,F(600,18),'rgba(255,255,255,.95)');
+  var dw=200,dx=W-M-28-dw,dy=y+28;rr(g,dx,dy,dw,128,24);g.fillStyle='#fff';g.fill();
+  tx(g,'DATA',dx+dw/2,dy+28,F(800,13),'#FF6B00','center');tx(g,a.dataDisp||'--/--',dx+dw/2,dy+86,'800 56px Sora','#1C1712','center');
+  tx(g,semana(isoDe(a.dataDisp)),dx+dw/2,dy+112,F(700,15),'#4A423B','center');
+  var pc=f.total?Math.round(f.n.C*100/f.total):0;rr(g,dx,dy+146,dw,52,18);g.fillStyle='#1C1712';g.fill();
+  g.beginPath();g.arc(dx+26,dy+172,9,0,Math.PI*2);g.fillStyle=pc>=90?CM.C:pc>=70?CM.A:CM.I;g.fill();tx(g,pc+'% carregado',dx+44,dy+178,F(800,17),'#fff');
+  y+=290+24;cortes.push(y);
+  // números
+  var ks=[['PROGRAMADAS',f.total,'cargas na programação','#fff',''],['CARREGADAS',f.n.C,'R$ '+fmt(f.val.C),'#0F5132',CM.C],['IMPACTADAS',f.n.I,f.val.I?'R$ '+fmt(f.val.I):'nenhuma','#fff',CM.I],['AGUARDANDO',f.n.A,f.n.A?'sem confirmação':'tudo confirmado','#fff',CM.A]];
+  var kw=(IW-3*14)/4;
+  ks.forEach(function(k,i){var bx=M+i*(kw+14),dk=k[3]!=='#fff';rr(g,bx,y,kw,140,24);g.fillStyle=k[3];g.fill();if(!dk){g.strokeStyle='#EFE7E0';g.lineWidth=2;g.stroke();}
+    if(k[4]){rr(g,bx+22,y+26,12,12,3);g.fillStyle=dk?'#4ADE80':k[4];g.fill();}
+    tx(g,k[0],bx+(k[4]?42:22),y+37,F(800,13),dk?'#BBF7D0':'#8A8079');tx(g,String(k[1]),bx+22,y+100,'700 54px Sora',dk?'#fff':'#1C1712');
+    tx(g,k[2],bx+22,y+126,F(600,13),dk?'#BBF7D0':'#8A8079');});
+  y+=140+16;
+  tx(g,'Carregado: '+fmt(f.ent.C)+' entregas · '+fmt(f.kg.C/1000,1)+' t · R$ '+fmt(f.val.C),M+4,y+22,F(700,15),'#4A423B');y+=44;cortes.push(y);
+  // listas por situação
+  grupos.forEach(function(gp){var s=gp[0],ls=f.ls.filter(function(l){return l.s===s;});
+    if(!ls.length&&s!=='C')return;
+    g.beginPath();g.arc(M+9,y+21,8,0,Math.PI*2);g.fillStyle=CM[s];g.fill();
+    tx(g,gp[1]+' ('+ls.length+')',M+26,y+28,F(800,21),'#1C1712');y+=44;
+    if(!ls.length){rr(g,M,y,IW,56,16);g.fillStyle='#F7F4F1';g.fill();tx(g,'Nenhuma carga confirmada como carregada ainda',W/2,y+35,F(700,15),'#8A8079','center');y+=56+22;cortes.push(y);return;}
+    var hT=ls.length*60+12;rr(g,M,y,IW,hT,22);g.fillStyle='#fff';g.fill();g.strokeStyle=s==='I'?'#FECACA':'#EFE7E0';g.lineWidth=2;g.stroke();
+    var yy=y+6;
+    ls.forEach(function(l,i){var cg=l.c,v=l.v;if(i%2){g.fillStyle=s==='I'?'#FEF7F7':'#FFFBF7';g.fillRect(M+2,yy,IW-4,60);}
+      rr(g,M+18,yy+14,6,32,3);g.fillStyle=CM[s];g.fill();
+      g.font=F(700,15);tx(g,corta(g,titulo(v.motorista),250),M+36,yy+27,F(700,15),'#1C1712');
+      g.font=F(500,12.5);tx(g,corta(g,'OF '+(cg.of||'—')+' · '+(v.placa||cg.placa||'')+' · '+(v.perfil||''),250),M+36,yy+46,F(500,12.5),'#8A8079');
+      var x2=M+300;
+      if(s==='I'){g.font=F(800,14);tx(g,corta(g,(l.mk&&l.mk.m)||'sem motivo',IW-300-190),x2,yy+27,F(800,14),'#B91C1C');
+        g.font=F(500,12.5);tx(g,corta(g,[(l.mk&&l.mk.t)||'',titulo(cg.cidade||''),cg.destino||''].filter(Boolean).join(' · '),IW-300-190),x2,yy+46,F(500,12.5),'#8A8079');}
+      else{g.font=F(700,14);tx(g,corta(g,titulo(cg.cidade||''),IW-300-190),x2,yy+27,F(700,14),'#1C1712');
+        g.font=F(500,12.5);tx(g,corta(g,[cg.tipo,cg.destino].filter(Boolean).join(' · '),IW-300-190),x2,yy+46,F(500,12.5),'#8A8079');}
+      tx(g,cg.valorN?'R$ '+fmt(cg.valorN):'—',W-M-20,yy+27,'600 14px Sora','#1C1712','right');
+      tx(g,(cg.entN?fmt(cg.entN)+' entr. · ':'')+(cg.pesoN?fmt(cg.pesoN)+' kg':''),W-M-20,yy+46,F(500,12.5),'#8A8079','right');
+      yy+=60;if((i+1)%8===0)cortes.push(yy);});
+    y+=hT+22;cortes.push(y);});
+  tx(g,'Mandalog Operações Logísticas · '+op[1]+' · gerado em '+new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),W/2,y+26,F(600,14),'#8A8079','center');y+=56;
+  var out=document.createElement('canvas');out.width=W*ESC;out.height=Math.ceil(y*ESC);out.getContext('2d').drawImage(c,0,0);out.cortes=cortes;out.alt=y;
+  return out;
+}
+function textoFinal(a,op){
+  var f=confirmacao(a,op[0]),L=[];
+  L.push('*MANDALOG · ENVIO FINAL DO CARREGAMENTO*');
+  L.push('*'+op[2]+'* · '+(a.dataDisp||''));
+  L.push('');
+  L.push('✅ Carregadas: *'+f.n.C+'* de '+f.total+(f.val.C?' (R$ '+fmt(f.val.C)+')':''));
+  L.push('❌ Impactadas: *'+f.n.I+'*');
+  if(f.n.A)L.push('⏳ Sem confirmação: '+f.n.A);
+  var imp=f.ls.filter(function(l){return l.s==='I';});
+  if(imp.length){L.push('');L.push('*Planos impactados e motivo*');imp.forEach(function(l){L.push('• OF '+(l.c.of||'—')+' · '+titulo(l.v.motorista)+': '+((l.mk&&l.mk.m)||'sem motivo')+(l.mk&&l.mk.t?' ('+l.mk.t+')':''));});}
+  return L.join('\n');
+}
+function enviarFinal(){
+  var a=analisar(S.dados[S.op]),op=nomeOp(S.op),f=confirmacao(a,S.op),base='Envio-final-'+S.op+'-'+(a.dataDisp||'').replace('/','-');
+  if(f.n.A&&!confirm(f.n.A+' carga(s) ainda sem confirmação. Enviar mesmo assim? Elas vão como "aguardando confirmação".'))return;
+  aviso('Montando a imagem…');
+  var li=logoImg();
+  Promise.all([document.fonts.ready,new Promise(function(r){if(li.complete)r();else{li.onload=r;li.onerror=r;}})]).then(function(){
+    var pags=paginasImg(imagemFinal(a,op)),files=[],faltam=pags.length;
+    pags.forEach(function(p,i){p.toBlob(function(b){files[i]=new File([b],base+(pags.length>1?'-'+(i+1)+'de'+pags.length:'')+'.png',{type:'image/png'});
+      if(--faltam)return;
+      var txt=textoFinal(a,op);
       if(navigator.share&&navigator.canShare&&navigator.canShare({files:files})){
         navigator.share({files:files,text:txt}).then(function(){aviso('Compartilhado. Confira no WhatsApp se a mensagem saiu.');},function(e){if(e&&e.name==='AbortError')aviso('Envio cancelado.');else semShare(files);});
       }else semShare(files);
@@ -803,7 +983,7 @@ function imagem(a,op){
   a.veic.forEach(function(v){if(v.st!=='PROG')return;if(!v.cargas.length)linhas.push({v:v,c:null});v.cargas.forEach(function(c){linhas.push({v:v,c:c});});});
   a.foraDisp.forEach(function(c){linhas.push({v:{motorista:c.motorista,placa:c.placa,perfil:'—'},c:c,fora:true});});
   linhas.sort(function(x,y){var f=function(l){return l.c?(l.c.dataCar||'').split('/').reverse().join('')+(l.c.horaCar||''):'~';};return f(x)<f(y)?-1:f(x)>f(y)?1:0;});
-  var HMAX=330+180+a.avisos.length*60+520+Math.max(tipos.length*44,260)+200+(Math.ceil(livres.length/2)+Math.ceil(inds.length/2))*80+300+linhas.length*58+400;
+  var HMAX=330+180+a.avisos.length*60+a.cargas.length*60+120+520+Math.max(tipos.length*44,260)+200+(Math.ceil(livres.length/2)+Math.ceil(inds.length/2))*80+300+linhas.length*58+400;
   var c=document.createElement('canvas');c.width=W*ESC;c.height=HMAX*ESC;var g=c.getContext('2d');g.scale(ESC,ESC);
   g.fillStyle='#FBF8F5';g.fillRect(0,0,W,HMAX);
   var M=48,IW=W-2*M,y=40,cortes=[];
@@ -852,6 +1032,15 @@ function imagem(a,op){
       tx(g,'⚠',M+22,y+31,F(800,17),'#C2410C');g.font=F(600,15);tx(g,corta(g,t,IW-80),M+50,y+30,F(600,15),'#9A3412');y+=56;});
     y+=10;cortes.push(y);
   }
+
+  // ---- planos impactados e motivo (marcados no painel)
+  var cfi=confirmacao(a,S.op),imps=cfi.ls.filter(function(l){return l.s==='I';});
+  if(imps.length){tx(g,'Planos impactados e motivo ('+imps.length+')',M,y+28,F(800,21),'#B91C1C');y+=42;
+    imps.forEach(function(l){rr(g,M,y,IW,52,14);g.fillStyle='#FEF2F2';g.fill();g.strokeStyle='#FECACA';g.lineWidth=2;g.stroke();
+      g.font=F(800,15);tx(g,corta(g,'OF '+(l.c.of||'—')+' · '+titulo(l.v.motorista),420),M+20,y+32,F(800,15),'#1C1712');
+      g.font=F(700,14);tx(g,corta(g,(l.mk.m||'sem motivo')+(l.mk.t?' · '+l.mk.t:''),IW-470),M+450,y+32,F(700,14),'#B91C1C');y+=60;});
+    y+=10;cortes.push(y);}
+  if(cfi.n.C||cfi.n.I){tx(g,'Confirmação: '+cfi.n.C+' carregada'+(cfi.n.C===1?'':'s')+' · '+cfi.n.I+' impactada'+(cfi.n.I===1?'':'s')+' · '+cfi.n.A+' aguardando',M+4,y+20,F(700,15),'#4A423B');y+=40;cortes.push(y);}
 
   // ---- situação da frota + perfis
   var lw=360,rw=IW-lw-20,hA=Math.max(380,96+perfis.length*58+46);
@@ -912,8 +1101,8 @@ function imagem(a,op){
   linhas.forEach(function(l,i){var v=l.v,cg=l.c||{},cel=function(j,t1,t2,f1){g.font=f1||F(700,14);var x=cxs[j],w=cols[j][1]-10;
       if(cols[j][2]==='r'){tx(g,t1,x+cols[j][1],yy+34,'600 14px Sora','#1C1712','right');return;}
       tx(g,corta(g,t1,w),x,yy+26,g.font,'#1C1712');if(t2){g.font=F(500,12);tx(g,corta(g,t2,w),x,yy+44,F(500,12),'#8A8079');}};
-    if(i%2){g.fillStyle='#FFFBF7';g.fillRect(M+2,yy,IW-4,58);}
-    cel(0,titulo(v.motorista),l.fora?'fora da disponibilidade':(cg.of?'OF '+cg.of:'marcado programado, sem carga'));
+    var mkx=l.c?marcaDe(S.op,l.c):null;if(mkx&&mkx.s==='I'){g.fillStyle='#FEF2F2';g.fillRect(M+2,yy,IW-4,58);}else if(i%2){g.fillStyle='#FFFBF7';g.fillRect(M+2,yy,IW-4,58);}
+    cel(0,titulo(v.motorista),(l.fora?'fora da disponibilidade':(cg.of?'OF '+cg.of:'marcado programado, sem carga'))+(mkx?(mkx.s==='I'?' · IMPACTADO':' · carregou'):''));
     pill(v.perfil||'—',cxs[1],yy+9,'#FFF4EA','#FF6B00','l');g.font=F(500,12);tx(g,v.placa||cg.placa||'',cxs[1],yy+48,F(500,12),'#8A8079');
     cel(2,titulo(cg.cidade||''),cg.destino||'');
     cel(3,cg.tipo||'—',cg.perfil?'carga '+cg.perfil:'',F(700,13));
@@ -975,6 +1164,10 @@ document.addEventListener('click',function(ev){var b=ev.target.closest('button')
   else if(b.hasAttribute('data-opx')){S.opx=b.getAttribute('data-opx');tela();}
   else if(ac==='lerh'){S.erroH='';delete S.hist[S.mes];lerHist(S.mes);}
   else if(ac==='csv')csvExec();
+  else if(ac==='mk')marcar(b.getAttribute('data-k'),b.getAttribute('data-s'));
+  else if(ac==='mkI')abrirMotivo(b.getAttribute('data-k'));
+  else if(ac==='fechaModal')fecharModal();
+  else if(ac==='final')enviarFinal();
   else if(ac==='nomes'){S.nomes=!S.nomes;guardar({nomes:S.nomes});tela();}
   else if(ac==='dwa')enviarDisp();
   else if(ac==='dtxt')window.open('https://wa.me/?text='+encodeURIComponent(textoDisp(analisarDisp(S.dados[S.op]),nomeOp(S.op))),'_blank','noopener');
