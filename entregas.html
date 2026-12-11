@@ -144,7 +144,7 @@ td.tl{text-align:left;white-space:normal;min-width:90px}td.bom{color:#4ade80;fon
 'use strict';
 var WORKER_URL='https://mandalog-painel.carlos-eduardo-c87.workers.dev';
 var LOGO='https://mandalogcel-wq.github.io/mandalog-torre/assets/mandalog.png';
-var LS='mandalog-programacao-v1',CADA=120000,META=97,W=1080,LIMITE_PARADO=40,TETO_PARADO=480;
+var LS='mandalog-programacao-v1',CADA=60000,META=97,W=1080,LIMITE_PARADO=40,TETO_PARADO=480;
 var NAVY='#14284b',OR='#f07c1e',OK='#15a05a',PEN='#e08600',DEV='#d6343b',RE='#7c3aed',CINZA='#5b6783',FUNDO='#f2f4f8',LINHA='#e1e6ef';
 var FONTE='"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif';
 var OPS=[['GRU','Café GRU'],['SJC','Café SJC'],['SUMARE','Café Sumaré'],['AGUDOS','Café Agudos']];
@@ -542,15 +542,16 @@ function ler(automatica){
   var corta=window.AbortController?new AbortController():null,limite=setTimeout(function(){if(corta)corta.abort();},240000);
   if(S.dados&&S.dados.data!==data){S.dados=null;tela();}
   situacao('Lendo a planilha e o GM7… pode levar até 2 minutos.');
-  fetch(WORKER_URL+'/entregas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha:senha,data:data}),signal:corta?corta.signal:undefined})
+  fetch(WORKER_URL+'/entregas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha:senha,data:data,forcar:!automatica}),signal:corta?corta.signal:undefined})
     .then(function(r){return r.json().then(function(j){if(!j.ok)throw new Error(j.erro||('HTTP '+r.status));return j;});})
     .then(function(j){clearTimeout(limite);if(n!==S.pedido)return;travar(false);S.dados=j;
-      situacao('Atualizado em '+quando(j.lidoEm)+'. Atualiza sozinho a cada 2 minutos com a tela aberta.');tela();})
+      situacao('Atualizado em '+quando(j.lidoEm)+'. Atualiza sozinho a cada 1 minuto com a tela aberta.');tela();})
     .catch(function(e){clearTimeout(limite);if(n!==S.pedido)return;travar(false);
       var m=e.name==='AbortError'?'a leitura demorou demais':/fetch|network|JSON/i.test(String(e.message))?'não consegui falar com a Cloudflare':e.message;
       situacao('Não atualizou: '+m+(S.dados?'. Mostrando a leitura de '+quando(S.dados.lidoEm)+'.':'.'),true);});
 }
 setInterval(function(){if(S.dados&&!document.hidden&&!digitando()&&Date.now()-S.ultima>=CADA)ler(true);},5000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&S.dados&&!digitando()&&Date.now()-S.ultima>=CADA)ler(true);});
 
 /* ---------- envio ---------- */
 function blob(c){var b=atob(c.toDataURL('image/png').split(',')[1]),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Blob([u],{type:'image/png'});}
