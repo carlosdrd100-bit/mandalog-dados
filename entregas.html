@@ -204,6 +204,7 @@ function topo(titulo,linha,etiqueta){
   if(logo){var lh=76,lw=logo.width*lh/logo.height;if(lw>206){lw=206;lh=logo.height*lw/logo.width;}g.drawImage(logo,40+(236-lw)/2,42+(96-lh)/2,lw,lh);}
   else txt('MANDALOG',158,100,32,T1,800,'center');
   if(etiqueta)selo(etiqueta[0],W-40,44,etiqueta[1],'#fff',17,'right');
+  linha=linha.replace(/\s*·\s*Saídas? (?:de )?\d\d\/\d\d\/\d{4}/,'');if(S.dados){txt('SAÍDAS DE',304,64,15,'#FFB070',800);txt(dmy(S.dados.data),304,118,54,'#fff',800);}
   txt(titulo,40,200,46,'#fff',800);txt(linha,40,240,22,'#C9D2FF',600);
   txt('Atualizado em '+quando(S.dados.lidoEm),W-40,240,18,'#C9D2FF',400,'right');
 }
@@ -511,6 +512,7 @@ function cartoesRotas(){
       return '<div class="card" id="c-'+esc(r.op+'-'+r.plano)+'"><b class="pl">'+esc(r.plano)+'</b> '+copia(r.plano)+'<p><span class="perfil">'+esc(r.perfil||'PERFIL NÃO INFORMADO')+'</span></p><p class="m">'+esc(r.motorista||'Motorista não informado')+(r.placa?' · '+esc(r.placa):'')+'</p><p class="i">'+s.ok+' realizadas · '+s.pen+' pendentes · '+s.dev+' devolvidas · '+s.re+' reentregas<br>Apontamento '+pc(s.pApont)+' · Assinatura '+pc(s.pAssin)+(r.gm.achado?(r.gm.inicio?'':' · rota não iniciada'):' · sem rota no GM7')+(dv?' · '+dv+' divergência(s)':'')+'</p>'+acoes(r.op+'-'+r.plano)+'</div>';}).join('');}).join('');
 }
 function tela(){
+  clearTimeout(S.pt);S.pt=setTimeout(prefetch,600);
   $('ver').innerHTML='';$('conteudo').innerHTML='';$('topo').innerHTML='';
   $('cal').innerHTML='';
   if(!S.dados&&S.aba!=='historico'){$('abas').innerHTML='';$('ops').innerHTML='';$('busca').innerHTML='';return;}
@@ -938,18 +940,30 @@ function semShare(files){
   var cop;try{cop=navigator.clipboard.write([new ClipboardItem({'image/png':files[0]})]);}catch(e){cop=Promise.reject(e);}
   cop.then(function(){fb.textContent='Imagem copiada. Abra o grupo no WhatsApp, cole com Ctrl+V e envie.';},baixa);
 }
+/* imagens prontas ANTES do clique: o compartilhamento precisa acontecer logo apos o clique (o navegador exige) */
+var CACHE={};
+function chaveArq(id){return [id,S.op,S.tipo,S.dados.data,S.dados.lidoEm,JSON.stringify(marcas()),envios().length,id==='cliente'?horaAgora():''].join('|');}
+function montarArq(id){
+  if(id!=='cliente')return arquivos(id);
+  var ant=envios();gravarEnvios(ant.concat([{t:S.tipo,d:hojeCurto(),h:horaAgora()}]).slice(-20));
+  try{return arquivos(id);}finally{gravarEnvios(ant);}
+}
+function arqPronto(id){var k=chaveArq(id),c=CACHE[id];if(c&&c.k===k)return c.f;var f=montarArq(id);CACHE[id]={k:k,f:f};return f;}
+function prefetch(){if(!S.dados||document.hidden)return;
+  var ids=S.aba==='cliente'?['cliente']:S.aba==='pend'?['pend','pendall']:S.aba==='interno'?['interno']:[];
+  ids.forEach(function(id,i){setTimeout(function(){try{arqPronto(id);}catch(e){}},300+i*400);});}
+setInterval(prefetch,20000);
 function whats(id){
   if(semNada(id))return;
+  var files=arqPronto(id),fb=$('fb');
   if(id==='cliente')registrarEnvio();
-  var files=arquivos(id),fb=$('fb');
   if(navigator.share&&navigator.canShare&&navigator.canShare({files:files})){
     navigator.share({files:files}).then(function(){fb.textContent='Compartilhado. Confira no grupo se a mensagem saiu.';},function(e){
       if(e&&e.name==='AbortError'){if(id==='cliente'){gravarEnvios(envios().slice(0,-1));tela();}fb.textContent='Compartilhamento cancelado: nada foi registrado.';}
-      else semShare(files);});
+      else{fb.textContent='O compartilhamento direto falhou ('+(e&&e.name||'erro')+'). Usando cópia/baixar.';semShare(files);}});
   }else semShare(files);
   if(id==='cliente')tela();
-}
-document.querySelector('main').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;
+}document.querySelector('main').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;
   $('fb').textContent='';
   if(b.getAttribute('data-act')==='ler')ler(false);
   else if(b.hasAttribute('data-aba')){S.aba=b.getAttribute('data-aba');tela();}
