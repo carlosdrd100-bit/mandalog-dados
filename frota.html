@@ -108,6 +108,13 @@ button{font:inherit;cursor:pointer}
 .dcol .dvs{grid-template-columns:1fr}.dcol.inc .dv{background:#F4F1EE}.dv.sP{background:#ECFDF3}.dv.sP u{color:#15803D}
 @media (max-width:900px){.kpis.dk3{grid-template-columns:1fr 1fr 1fr}.dcols{grid-template-columns:1fr}}
 @media (max-width:520px){.kpis.dk3{grid-template-columns:1fr}}
+.pbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#1E2A44;color:#fff;border-radius:18px;padding:14px 18px;margin:0 0 16px;box-shadow:0 14px 30px -18px rgba(30,42,68,.9)}
+.pbar>i{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none}.pbar>i svg{width:20px;height:20px}
+.pbar>div{flex:1;min-width:220px}.pbar b{display:block;font:800 16px 'Sora'}.pbar span{font-size:12.5px;opacity:.85}
+.pbar .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}.pbar .btn.pri{background:var(--or);border-color:var(--or)}
+.pbar.ld{background:#F4EEE8;color:var(--ink);box-shadow:none}.pbar.ld>i{background:#fff}
+.dnav{margin:18px 0}.dnav .ops{margin:0}
+.cal .cd{position:relative}.cal .cd .fxd,.leg .fxl{position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:#2F4A7A}.leg .fxl{position:static;display:inline-block}
 /* executivo v2 (BI) */
 .calb{margin-left:auto;background:var(--ink);color:#fff;border-color:var(--ink)}.calb:hover{color:#fff;border-color:var(--or);background:#2A231D}
 .calb svg,.diabox .btn svg{vertical-align:-3px;margin-right:6px}
@@ -408,7 +415,7 @@ var OPS=[['AGUDOS','Café Agudos (Bauru)','CAFÉ AGUDOS (BAURU)'],['SUMARE','Caf
 var COR_OP={AGUDOS:'#FF6B00',SUMARE:'#1C1712',GRU:'#2F4A7A'};
 var COR={PROG:'#FF6B00',LIVRE:'#1C1712',IND:'#D9D0C8'};
 var NOME_ST={PROG:'Programados',LIVRE:'Sem programação',IND:'Indisponíveis'};
-var S={senha:'',dados:null,lidoEm:null,op:'AGUDOS',lendo:false,erro:'',busca:'',vis:'hoje',mes:'',opx:'TODAS',hist:{},lendoH:false,erroH:'',mm:{},lendoM:{},md:{},lendoD:{},cal:null,diaSel:null};
+var S={senha:'',dados:null,lidoEm:null,op:'AGUDOS',lendo:false,erro:'',busca:'',vis:'hoje',mes:'',opx:'TODAS',hist:{},lendoH:false,erroH:'',mm:{},lendoM:{},md:{},lendoD:{},cal:null,diaSel:null,passado:null,vivo:null,abrindoDia:null,soResumo:false};
 var $=function(id){return document.getElementById(id);};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
 var chave=function(s){return String(s==null?'':s).normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/\s+/g,' ').trim();};
@@ -483,6 +490,7 @@ function ler(){
   fonte.then(function(j){
     clearTimeout(t);S.lendo=false;
     if(!j.ok){if(j._st===401){S.senha='';guardar({senha:''});S.erroLogin='Senha incorreta.';}S.erro=j.erro||'não foi possível ler';tela();return;}
+    if(S.passado){S.vivo={dados:j.ops,marcas:j.marcas||{},lidoEm:j.lidoEm||new Date().toISOString()};tela();return;}   // vendo um dia anterior: guarda o de hoje para o 'Voltar para hoje'
     S.dados=j.ops;S.marcas=j.marcas||S.marcas||{};S.lidoEm=j.lidoEm||new Date().toISOString();tela();
   },function(e){clearTimeout(t);S.lendo=false;S.erro=(e&&e.name==='AbortError')?'a leitura passou de 2 minutos':'sem conexão com o servidor';tela();});
 }
@@ -517,20 +525,20 @@ function tela(){
   if(!S.senha&&!window.DADOS_TESTE){telaLogin();return;}
   var op=nomeOp(S.op),bruto=S.dados&&S.dados[S.op],a=bruto&&bruto.ok?analisar(bruto):null;
   var h='<header class="top"><div class="in"><div class="logo">M</div><div class="brand"><b>Frota x Programação</b><span>Mandalog · visão da gestão</span></div><div class="sp"></div>'+
-    '<div class="lido">'+(S.lidoEm?'Atualizado às <b>'+hhmm(S.lidoEm)+'</b>':'')+(a&&a.dataDisp?'<br>Disponibilidade de <b>'+a.dataDisp+'</b>':'')+'</div>'+
+    '<div class="lido">'+(S.lidoEm?(S.passado?'Foto de '+ddmm(S.passado.dia)+' salva às ':'Atualizado às ')+'<b>'+hhmm(S.lidoEm)+'</b>':'')+(a&&a.dataDisp?'<br>Disponibilidade de <b>'+a.dataDisp+'</b>':'')+'</div>'+
     '<button class="btn '+(S.lendo?'gira':'')+'" data-act="ler" '+(S.lendo?'disabled':'')+'>'+IC.ref+'<span class="tx">'+(S.lendo?'Lendo…':'Atualizar')+'</span></button>'+
     '<button class="btn" data-act="sair" title="Sair">'+IC.out+'</button></div></header><div class="wrap">';
   h+='<div class="vis"><button data-vis="hoje" class="'+(S.vis==='hoje'?'on':'')+'">Dia</button><button data-vis="disp" class="'+(S.vis==='disp'?'on':'')+'">Disponibilidade</button><button data-vis="exec" class="'+(S.vis==='exec'?'on':'')+'">Executivo · mês</button></div>';
   if(S.vis==='exec'){h+=telaExec()+'</div>';$('app').innerHTML=h;return;}
   if(S.vis==='disp'){h+=telaDisp()+'</div>';$('app').innerHTML=h;return;}
-  h+='<nav class="ops">'+OPS.map(function(o){return '<button data-op="'+o[0]+'" class="'+(o[0]===S.op?'on':'')+'"><span class="d"></span>'+o[1]+'</button>';}).join('')+'</nav>';
+  h+=navOps()+bannerPassado();
   if(S.erro)h+='<div class="av1 erro">'+IC.al+'<div>Não consegui ler: '+esc(S.erro)+'. Toque em Atualizar para tentar de novo.</div></div>';
   if(!S.dados){
     h+='<div class="sk" style="height:236px;border-radius:28px"></div><div class="kpis">'+'<div class="sk" style="height:110px"></div>'.repeat(5)+'</div><div class="grid"><div class="sk c4" style="height:280px"></div><div class="sk c8" style="height:280px"></div></div>';
   }else if(!a){
     h+='<div class="av1 erro">'+IC.al+'<div>'+esc(op[1])+': '+esc((bruto&&bruto.erro)||'operação não lida')+'</div></div>';
   }else h+=painel(a,op);
-  h+='</div>';
+  h+=modaisExec()+'</div>';
   h+='<div class="envio"><div class="in"><div class="fb" id="fb"></div>'+
     (a?'<button class="btn" data-act="txt">'+IC.txt+'Texto</button><button class="btn wa" data-act="wa">'+IC.wa+'Programação</button><button class="btn fin" data-act="final">'+IC.wa+'Envio final</button>':'')+'</div></div>';
   $('app').innerHTML=h;
@@ -620,7 +628,7 @@ function analisarDisp(o){
 }
 function farolHtml(f,grande){return '<div class="farol'+(grande?' g':'')+'">'+['r','a','v'].map(function(k){return '<i class="'+k+(k===f?' on':'')+'"></i>';}).join('')+'</div>';}
 function telaDisp(){
-  var h='<nav class="ops">'+OPS.map(function(o){return '<button data-op="'+o[0]+'" class="'+(o[0]===S.op?'on':'')+'"><span class="d"></span>'+o[1]+'</button>';}).join('')+'</nav>';
+  var h=navOps()+bannerPassado()+modaisExec();
   if(S.erro)h+='<div class="av1 erro">'+IC.al+'<div>Não consegui ler: '+esc(S.erro)+'. Toque em Atualizar para tentar de novo.</div></div>';
   var bruto=S.dados&&S.dados[S.op],op=nomeOp(S.op);
   if(!S.dados)return h+'<div class="sk" style="height:236px;border-radius:28px"></div><div class="kpis">'+'<div class="sk" style="height:110px"></div>'.repeat(3)+'</div>';
@@ -1076,7 +1084,7 @@ function calHeat(H,mes,opx,mini){
   var s='<div class="cal'+(mini?' mini':'')+'">'+['S','T','Q','Q','S','S','D'].map(function(x){return '<i>'+x+'</i>';}).join('');
   for(var k=0;k<ini;k++)s+='<span class="vz"></span>';
   for(var d=1;d<=nd;d++){var iso=mes+'-'+('0'+d).slice(-2),z=H&&H.dias[iso]?somaDia(H.dias[iso],opx):null,u=utilDia(z),fut=iso>hojeIso;
-    s+=z?'<button class="cd'+(S.diaSel===iso?' sel':'')+'" data-dia="'+iso+'" style="background:'+fundoUtil(u)+';border-color:'+corUtil(u)+'" title="'+DSC[dsem(iso)]+' '+ddmm(iso)+' · utilização '+(u==null?'—':Math.round(u)+'%')+' · '+z.c+' cargas"><b>'+d+'</b><em style="color:'+corUtil(u)+'">'+(u==null?'—':Math.round(u)+'%')+'</em></button>'
+    s+=z?'<button class="cd'+(S.diaSel===iso?' sel':'')+'" data-dia="'+iso+'" style="background:'+fundoUtil(u)+';border-color:'+corUtil(u)+'" title="'+DSC[dsem(iso)]+' '+ddmm(iso)+' · utilização '+(u==null?'—':Math.round(u)+'%')+' · '+z.c+' cargas"><b>'+d+'</b><em style="color:'+corUtil(u)+'">'+(u==null?'—':Math.round(u)+'%')+'</em>'+(OPS.some(function(o){return H.dias[iso][o[0]]&&H.dias[iso][o[0]].x;})?'<i class="fxd"></i>':'')+'</button>'
       :'<span class="cd '+(fut?'fut':'sem')+'" title="'+(fut?'':'sem foto salva')+'"><b>'+d+'</b><em>'+(fut?'':'·')+'</em></span>';}
   return s+'</div>';
 }
@@ -1192,8 +1200,8 @@ function modaisExec(){
   var h='';
   if(S.cal){var Hc=S.hist[S.cal];if(!Hc&&!S.lendoH)setTimeout(function(){lerHist(S.cal);},0);
     h+='<div class="modal" data-fecha="cal"><div class="mbox calbox"><div class="mh"><button class="nv" data-calm="-1">‹</button><b>'+mesNome(S.cal)+'</b><button class="nv" data-calm="1" '+(S.cal>=mesAtual()?'disabled':'')+'>›</button><button class="x" data-act="fechaCal">×</button></div>'+
-      '<p class="sub">Dias com foto salva ficam coloridos pela utilização'+(S.opx!=='TODAS'?' de '+esc(nomeOp(S.opx)[1]):'')+'. Toque para abrir.</p>'+(Hc?calHeat(Hc,S.cal,S.opx):'<div class="sk" style="height:260px"></div>')+
-      '<div class="leg cl"><span><i style="background:#16A34A"></i>≥ '+META_UTIL+'%</span><span><i style="background:#F59E0B"></i>'+(META_UTIL-15)+'–'+(META_UTIL-1)+'%</span><span><i style="background:#DC2626"></i>&lt; '+(META_UTIL-15)+'%</span><span><i style="background:#EFE7E0"></i>sem foto</span></div></div></div>';}
+      '<p class="sub">Dias com foto salva ficam coloridos pela utilização'+(S.opx!=='TODAS'?' de '+esc(nomeOp(S.opx)[1]):'')+'. '+(S.vis==='exec'?'Toque para abrir o resumo do dia.':'Toque para abrir o Dia e a Disponibilidade daquele dia.')+'</p>'+(Hc?calHeat(Hc,S.cal,S.opx):'<div class="sk" style="height:260px"></div>')+
+      '<div class="leg cl"><span><i style="background:#16A34A"></i>≥ '+META_UTIL+'%</span><span><i style="background:#F59E0B"></i>'+(META_UTIL-15)+'–'+(META_UTIL-1)+'%</span><span><i style="background:#DC2626"></i>&lt; '+(META_UTIL-15)+'%</span><span><i style="background:#EFE7E0"></i>sem foto</span><span><i class="fxl"></i>detalhe completo</span></div></div></div>';}
   if(S.diaSel)h+=telaDia(S.diaSel);
   return h;
 }
@@ -1209,6 +1217,7 @@ function telaDia(iso){
   var ds=diasSalvos(),i=ds.indexOf(iso),pv=i>0?ds[i-1]:'',nx=i>=0&&i<ds.length-1?ds[i+1]:'';
   var h='<div class="modal dmod" data-fecha="dia"><div class="mbox diabox"><div class="mh"><button class="nv" '+(pv?'data-dia="'+pv+'"':'disabled')+' title="Dia anterior">‹</button><div class="dt"><small>'+esc(semana(iso))+'</small><b>'+ddmm(iso)+'/'+iso.slice(0,4)+'</b></div><button class="nv" '+(nx?'data-dia="'+nx+'"':'disabled')+' title="Próximo dia">›</button>'+
     '<button class="btn" data-act="cal">'+IC_CAL+'Outro dia</button><button class="x" data-act="fechaDia">×</button></div>';
+  if(S.soResumo&&S.vis!=='exec')h+='<div class="av1"><div>Este dia foi salvo antes de o painel guardar o detalhe completo (disponibilidade e programação). Aqui está o resumo que ficou salvo.</div></div>';
   h+='<nav class="ops sm">'+OPX.map(function(o){return '<button data-opx="'+o[0]+'" class="'+(o[0]===S.opx?'on':'')+'"><span class="d"></span>'+o[1]+'</button>';}).join('')+'</nav>';
   var z=dia?somaDia(dia,S.opx):null;
   if(!H)return h+'<div class="sk" style="height:300px"></div></div></div>';
@@ -1487,7 +1496,45 @@ function aviso(s){var f=$('fb');if(!f)return;f.textContent=s;f.className='fb on'
 function enviarTexto(){var a=analisar(S.dados[S.op]);window.open('https://wa.me/?text='+encodeURIComponent(textoZap(a,nomeOp(S.op))),'_blank','noopener');}
 
 /* ---------- eventos ---------- */
-function abrirDia(iso){S.diaSel=iso;S.cal=null;var m=iso.slice(0,7);if(m!==S.mes){S.mes=m;S.erroH='';}tela();}
+/* =====================================================================
+ * DIAS ANTERIORES nas abas Dia e Disponibilidade
+ * O Worker guarda a foto completa de cada dia (KV fd:OP:dia). Ao escolher um dia no calendário,
+ * o painel troca os dados de hoje pela foto daquele dia (e guarda os de hoje em S.vivo) até "Voltar para hoje".
+ * Dias salvos antes dessa foto existir abrem o resumo do dia (o mesmo do Executivo).
+ * ===================================================================== */
+function navOps(){return '<div class="exbar dnav"><nav class="ops">'+OPS.map(function(o){return '<button data-op="'+o[0]+'" class="'+(o[0]===S.op?'on':'')+'"><span class="d"></span>'+o[1]+'</button>';}).join('')+'</nav>'+
+  '<button class="btn calb" data-act="cal">'+IC_CAL+(S.passado?'Outro dia':'Dias anteriores')+'</button></div>';}
+function bannerPassado(){
+  if(S.abrindoDia)return '<div class="pbar ld"><i>'+IC_CAL+'</i><div><b>Abrindo '+ddmm(S.abrindoDia)+'…</b><span>Buscando a foto salva deste dia</span></div></div>';
+  if(!S.passado)return '';
+  var iso=S.passado.dia;
+  return '<div class="pbar"><i>'+IC_CAL+'</i><div><b>Você está vendo '+esc(semana(iso).toLowerCase())+', '+ddmm(iso)+'/'+iso.slice(0,4)+'</b><span>Foto salva'+(S.lidoEm?' às '+hhmm(S.lidoEm):'')+'. Envios saem com os dados deste dia; marcar Carregou/Impactado aqui vale para este dia.</span></div>'+
+    '<button class="btn" data-act="cal">Outro dia</button><button class="btn pri" data-act="hoje">Voltar para hoje</button></div>';
+}
+function diaAoVivo(){var d=S.passado?(S.vivo&&S.vivo.dados):S.dados,b=d&&d[S.op];if(!b||!b.ok)return '';var a=analisarDisp(b);return isoDe(a.dataDisp);}
+function abrirPassado(iso){
+  S.cal=null;S.diaSel=null;
+  if(iso===diaAoVivo()){voltarHoje();return;}
+  S.abrindoDia=iso;tela();
+  var ops=OPS.map(function(o){return o[0];});
+  var fonte=window.DIA_TESTE?Promise.resolve(window.DIA_TESTE(iso)):
+    fetch(WORKER_URL+'/frota',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha:S.senha,acao:'dia',dia:iso,ops:ops})}).then(function(r){return r.json();});
+  fonte.then(function(j){
+    S.abrindoDia=null;
+    var tem=j&&j.ok&&j.ops&&Object.keys(j.ops).length;
+    if(!tem){S.mes=iso.slice(0,7);S.diaSel=iso;S.soResumo=true;tela();return;}   // dia sem foto completa: mostra o resumo salvo
+    if(!S.passado)S.vivo={dados:S.dados,marcas:S.marcas,lidoEm:S.lidoEm};
+    var d={};ops.forEach(function(k){d[k]=j.ops[k]||{ok:false,erro:'sem foto salva deste dia'};});
+    S.passado={dia:iso};S.dados=d;S.marcas=j.marcas||{};S.lidoEm=j.lidoEm||'';S.busca='';
+    tela();window.scrollTo({top:0});
+  },function(){S.abrindoDia=null;tela();aviso('Sem conexão: não consegui abrir '+ddmm(iso)+'.');});
+}
+function voltarHoje(){
+  if(S.passado&&S.vivo){S.dados=S.vivo.dados;S.marcas=S.vivo.marcas;S.lidoEm=S.vivo.lidoEm;}
+  S.passado=null;S.vivo=null;S.diaSel=null;S.cal=null;S.soResumo=false;tela();window.scrollTo({top:0});
+  if(!S.dados||(S.lidoEm&&Date.now()-new Date(S.lidoEm)>10*60000))ler();
+}
+function abrirDia(iso){if(S.vis!=='exec'){abrirPassado(iso);return;}S.diaSel=iso;S.cal=null;var m=iso.slice(0,7);if(m!==S.mes){S.mes=m;S.erroH='';}tela();}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&(S.cal||S.diaSel)){if(S.cal)S.cal=null;else S.diaSel=null;tela();}});
 document.addEventListener('click',function(ev){
   var mo=ev.target.closest('.modal[data-fecha]');if(mo&&ev.target===mo){if(mo.getAttribute('data-fecha')==='cal')S.cal=null;else S.diaSel=null;tela();return;}
@@ -1498,9 +1545,10 @@ document.addEventListener('click',function(ev){
   else if(b.hasAttribute('data-vis')){S.vis=b.getAttribute('data-vis');guardar({vis:S.vis});tela();window.scrollTo({top:0});}
   else if(b.hasAttribute('data-mes')){S.mes=mesMais(S.mes,+b.getAttribute('data-mes'));S.erroH='';S.diaSel=null;tela();}
   else if(b.hasAttribute('data-calm')){S.cal=mesMais(S.cal,+b.getAttribute('data-calm'));tela();}
-  else if(ac==='cal'){S.cal=S.diaSel?S.diaSel.slice(0,7):S.mes;tela();}
+  else if(ac==='cal'){S.cal=S.diaSel?S.diaSel.slice(0,7):S.passado?S.passado.dia.slice(0,7):(S.mes||mesAtual());tela();}
+  else if(ac==='hoje')voltarHoje();
   else if(ac==='fechaCal'){S.cal=null;tela();}
-  else if(ac==='fechaDia'){S.diaSel=null;tela();}
+  else if(ac==='fechaDia'){S.diaSel=null;S.soResumo=false;tela();}
   else if(ac==='watdia')window.open('https://wa.me/?text='+encodeURIComponent(textoDia(S.diaSel)),'_blank','noopener');
   else if(b.hasAttribute('data-opx')){S.opx=b.getAttribute('data-opx');tela();}
   else if(ac==='lerh'){S.erroH='';delete S.hist[S.mes];lerHist(S.mes);}
