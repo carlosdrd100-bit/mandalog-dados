@@ -772,7 +772,7 @@ function aderHtml(per,iop,iv,met){
   var gerado=A&&A.gerado,aat=S.aatu&&S.aatu.msg?' · <span class="upd"><span class="'+(S.aatu.cls||'')+'">'+esc(S.aatu.msg)+'</span></span>':'';
   var topo='<div class="pb-upd">'+(gerado?'Aderência lida em <b>'+esc(String(gerado).slice(8,10)+'/'+String(gerado).slice(5,7)+' '+String(gerado).slice(11,16))+'</b> ('+txtIdade(gerado)+')':'Aderência ainda não carregada')+aat+
     '<button type="button" class="btn ghost" data-act="aderatu"'+(S.aatu&&S.aatu.busy?' disabled':'')+'>↻ Atualizar aderência</button></div>';
-  if(!A||!A.rotas)return {topo:topo,corpo:'<section class="pb-card"><h3>Aderência ao GM7Driver</h3><p class="sub">Utilização da ferramenta e assinaturas, por dia e por semana.</p><div class="empty">Os dados de aderência ainda não foram carregados. O robô lê o GM7 toda noite (23h30); para ver agora, toque em <b>↻ Atualizar aderência</b>.</div></section>'};
+  if(!A||!A.rotas)return {topo:topo,corpo:'<section class="pb-card"><h3>Aderência ao GM7Driver</h3><p class="sub">Utilização da ferramenta e assinaturas, por dia e por semana.</p><div class="empty">Os dados de aderência ainda não foram carregados. O robô lê o GM7 toda sexta-feira à noite (23h30); para ver agora, toque em <b>↻ Atualizar aderência</b>.</div></section>'};
   var hoje=hojeISO(),ini=isoMais(hoje,-(per-1)),ini0=isoMais(ini,-per),todas=Object.keys(A.rotas).map(function(k){return A.rotas[k];});
   var sel=function(r){return iop==='TODAS'||r.operacao===iop;};
   var recs=todas.filter(function(r){return r.data>=ini&&r.data<=hoje&&sel(r);}),ant=todas.filter(function(r){return r.data>=ini0&&r.data<ini&&sel(r);});
