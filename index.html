@@ -275,6 +275,14 @@ body.cc .chip.on b{color:#0A0A0A;background:transparent}
 body.cc .chip.red:not(.on) b{color:var(--bad)}
 @media (prefers-reduced-motion:reduce){.gira{animation:none}}
 .modal-box.rel{border-color:var(--or)}.modal-box.rel h2{color:var(--or)}
+.modal-box.cons{border-color:var(--or);max-width:920px}.modal-box.cons h2{color:var(--or)}
+.cons-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 6px}
+.cons-kpi{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.cons-kpi b{display:block;font-family:var(--f-display);font-size:30px;line-height:1.05;color:var(--or)}
+.cons-kpi span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.cons-scroll{max-height:42vh;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+.cons-scroll .cf-tab{margin:0}
+@media (max-width:520px){.cons-kpis{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){.ix-rk{grid-template-columns:1fr}.ixk b{font-size:48px}.ix-nota{margin-left:0}}
 @media (max-width:900px){.cc-main{grid-template-columns:1fr;height:auto}.cc-map{height:58vh;flex:none}.cc-list{max-height:none}.cc-kpis{grid-template-columns:repeat(2,1fr)}}
 footer{font-size:12px;color:var(--ink-2)}
@@ -450,6 +458,7 @@ function pendencias(){
   return '<div class="cc-main"><section class="cc-left">'+
     '<div class="cc-bar"><div class="chips" role="tablist" aria-label="Operação">'+chipsOp+'</div><div class="chips" role="tablist" aria-label="Situação">'+chipsSit+'</div>'+
       '<div class="cc-acoes"><button type="button" class="btn ghost atu-btn" data-act="atualizar"'+(S.atu&&S.atu.busy?' disabled':'')+' title="Recarrega a tela e pede ao robô uma leitura nova do GM7">'+(S.atu&&S.atu.busy?'<span class="gira">↻</span> Atualizando…':'↻ Atualizar')+'</button>'+
+        '<button type="button" class="btn rel-btn" data-act="consabre" title="Consultar no GM7Driver as rotas que não iniciaram ou não finalizaram, por dia ou por semana, e gerar o PDF">🔎 Consultar GM7</button>'+
         '<button type="button" class="btn rel-btn" data-act="relabre" title="Gerar relatório em PDF ou Excel">⬇ Relatório</button></div>'+updHtml()+'</div>'+
     '<div class="cc-kpis"><div class="cc-kpi k1"><b>'+r.estouradas+'</b><span>Fora do prazo (&gt; '+lim+' h)</span></div><div class="cc-kpi k2"><b>'+r.alerta+'</b><span>Em alerta</span></div>'+
     '<div class="cc-kpi k3"><b>'+r.prazo+'</b><span>No prazo</span></div><div class="cc-kpi k4"><b>'+r.semMov+'</b><span>Sem movimento</span></div>'+
@@ -825,6 +834,148 @@ function relGerar(tipo){
   (tipo==='pdf'?gerarPdf(d):gerarXlsx(d)).then(function(){R.busy=false;R.ok=true;R.msg='Arquivo gerado: '+nomeArq(d,tipo==='pdf'?'.pdf':'.xlsx')+'. Veja a pasta de downloads.';render();},
     function(e){R.busy=false;R.ok=false;R.msg=(e&&e.message)||'Não consegui gerar o arquivo.';render();});
 }
+/* ---------- consulta ao GM7 por periodo (aba Pendencias): rotas que NAO INICIARAM e que NAO FINALIZARAM, por dia ou semana, em PDF ----------
+   O robo le o GM7 (so leitura), grava consulta.enc.json criptografado e o painel mostra e gera o PDF aqui no navegador. */
+var CONS_URL='consulta.enc.json';
+var FROT_NI={estourada:'Atraso crítico (6 h ou mais)',alerta:'Atrasada (2 h ou mais)',prazo:'Atraso pequeno',aguardando:'Aguardando o horário previsto'};
+function consNovo(){return {modo:'dia',data:hojeISO(),op:'TODAS',msg:'',ok:false,busy:false,id:'',res:null,timer:null,t0:0};}
+function consLeCampos(){var C=S.cons,e=document.getElementById('consData');if(C&&e&&/^\d{4}-\d{2}-\d{2}$/.test(e.value))C.data=e.value;}
+/* um dia, ou a semana (segunda a domingo) que contem a data escolhida, sem passar de hoje */
+function consPeriodo(C){
+  if(C.modo!=='semana')return [C.data,C.data];
+  var dow=(new Date(C.data+'T12:00:00').getDay()+6)%7,seg=isoMais(C.data,-dow),dom=isoMais(seg,6),hj=hojeISO();
+  return [seg,dom>hj?hj:dom];
+}
+function consRotPer(per){return per[0]===per[1]?fmtDMA(per[0]):fmtDMA(per[0])+' a '+fmtDMA(per[1]);}
+function consPararTimer(){var C=S.cons;if(C&&C.timer){clearInterval(C.timer);C.timer=null;}}
+function consItens(C){var r=C&&C.res;if(!r||!r.itens)return [];return r.itens.filter(function(i){return C.op==='TODAS'||opDe(i)===C.op;});}
+function consSit(i){
+  if(i.tipo==='finalizar')return 'Não finalizada · '+(FROT[i.faixa]||'')+(i.sem_movimento?' · Sem movimento':'');
+  return 'Não iniciada · '+(FROT_NI[i.faixa]||'')+(i.sem_placa?' · sem placa':'');
+}
+function consTempo(i){
+  if(i.tipo==='finalizar')return Math.round(i.horas)+' h em aberto';
+  return i.horas>=0?fmt1(i.horas)+' h de atraso':'—';
+}
+function consContagem(its){return {ni:its.filter(function(i){return i.tipo==='nao_iniciada';}).length,nf:its.filter(function(i){return i.tipo==='finalizar';}).length};}
+function consNomeArq(C){var r=C.res,pf=(r.de===r.ate?r.de:r.de+'_a_'+r.ate);return 'Pendencias-GM7-'+pf+'-'+(REL_ARQ[C.op]||C.op)+'.pdf';}
+function modalCons(){
+  var C=S.cons;if(!C)return '';
+  var hj=hojeISO(),sem=C.modo==='semana',per=consPeriodo(C),its=consItens(C),r=C.res;
+  var campos='<label>'+(sem?'Qualquer dia da semana':'Data da saída')+'<input id="consData" type="date" value="'+esc(C.data)+'" max="'+hj+'"></label>'+
+    '<div class="chips" style="margin-top:8px">'+(sem?
+      '<button type="button" class="chip sm" data-act="conspreset" data-p="semana">Esta semana</button><button type="button" class="chip sm" data-act="conspreset" data-p="semanaant">Semana anterior</button>':
+      '<button type="button" class="chip sm" data-act="conspreset" data-p="hoje">Hoje</button><button type="button" class="chip sm" data-act="conspreset" data-p="ontem">Ontem</button>')+'</div>'+
+    (sem?'<p class="hint" style="margin:6px 0 0">Semana de segunda a domingo: <b>'+esc(consRotPer(per))+'</b>'+(per[1]===hj?' (até hoje)':'')+'.</p>':'');
+  var corpo='';
+  if(r){
+    var n=consContagem(its);
+    corpo='<div class="cons-kpis"><div class="cons-kpi"><b>'+its.length+'</b><span>Rotas pendentes</span></div><div class="cons-kpi"><b>'+n.ni+'</b><span>Não iniciadas</span></div><div class="cons-kpi"><b>'+n.nf+'</b><span>Não finalizadas</span></div></div>'+
+      '<p class="hint" style="margin:0">Consulta de '+esc(consRotPer([r.de,r.ate]))+' · rotas MANDALOG lidas no GM7 às '+esc(String(r.gerado||'').slice(11,16))+'.</p>'+
+      (r.avisos&&r.avisos.length?'<p class="msg bad" role="status">'+esc(r.avisos.join(' '))+'</p>':'')+
+      (its.length?'<div class="cons-scroll"><table class="cf-tab"><thead><tr><th>Operação</th><th>Plano</th><th>Placa</th><th>Motorista</th><th>Saída</th><th>Situação</th><th>Tempo</th></tr></thead><tbody>'+
+        its.map(function(i){return '<tr><td data-r="Operação">'+esc(NOP[opDe(i)]||'')+'</td><td><span class="pn">'+esc(i.plano)+'</span> '+btnCopia(i.plano)+'</td><td data-r="Placa" class="pl">'+esc(i.placa||'—')+'</td>'+
+          '<td data-r="Motorista">'+esc(i.motorista||'—')+'</td><td data-r="Saída">'+(i.tipo==='finalizar'?'saiu ':'prevista ')+esc(fmtDH(i.ref))+'</td>'+
+          '<td><span class="badge '+(i.faixa==='estourada'?'err':'ign')+'">'+esc(consSit(i))+'</span></td><td data-r="Tempo">'+esc(consTempo(i))+'</td></tr>';}).join('')+'</tbody></table></div>':
+        '<div class="empty" style="margin-top:8px">✔ Nenhuma rota MANDALOG pendente neste período'+(C.op==='TODAS'?'':' e operação')+'.</div>');
+  }
+  return '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="csT"><div class="modal-box cons"><h2 id="csT">Consultar GM7: rotas não iniciadas e não finalizadas</h2>'+
+    '<p class="hint">O robô lê o GM7Driver agora (só leitura) e traz as rotas MANDALOG que saíram no dia ou na semana escolhida e que <b>não iniciaram</b> ou <b>não finalizaram</b>. Leva cerca de 1 a 2 minutos. Depois você baixa o PDF.</p>'+
+    '<div class="chips" role="radiogroup" aria-label="Tipo de consulta"><button type="button" class="chip sm'+(!sem?' on':'')+'" data-act="consmodo" data-m="dia" role="radio" aria-checked="'+(!sem)+'">Por dia</button><button type="button" class="chip sm'+(sem?' on':'')+'" data-act="consmodo" data-m="semana" role="radio" aria-checked="'+sem+'">Por semana</button></div>'+
+    '<div style="margin-top:10px">'+campos+'</div>'+
+    '<div class="chips" style="margin-top:12px" role="radiogroup" aria-label="Operação">'+REL_OPS.map(function(o){return '<button type="button" class="chip sm'+(C.op===o[0]?' on':'')+'" data-act="consop" data-op="'+o[0]+'" role="radio" aria-checked="'+(C.op===o[0])+'">'+o[1]+'</button>';}).join('')+'</div>'+
+    (C.msg?'<p class="msg'+(C.ok?' ok':(C.busy?'':' bad'))+'" role="status">'+(C.busy?'<span class="gira">↻</span> ':'')+esc(C.msg)+'</p>':'')+corpo+
+    '<div class="acoes"><button class="btn" data-act="consgo"'+(C.busy?' disabled':'')+'>🔎 Consultar no GM7</button>'+
+      (r?'<button class="btn" data-act="conspdf"'+(C.busy?' disabled':'')+'>⬇ Baixar PDF</button>':'')+
+      '<button class="btn ghost" data-act="consfecha">Fechar</button></div></div></div>';
+}
+function consPedir(){
+  var C=S.cons;if(!C||C.busy)return;consLeCampos();
+  var per=consPeriodo(C),hj=hojeISO();
+  function erro(m){C.msg=m;C.ok=false;render();}
+  if(C.data>hj)return erro('A data não pode ser futura.');
+  if(isoMais(C.data,60)<hj)return erro('O painel guarda 60 dias: escolha uma data mais recente.');
+  if(!S.prog.quem||!S.prog.senha)return erro('Informe seu nome e a senha de programação na aba Lançamentos e tente de novo.');
+  var id=novoId();C.id=id;C.res=null;C.busy=true;C.ok=false;C.msg='Enviando o pedido ao robô…';C.t0=Date.now();render();
+  fetch(WORKER_URL.replace(/\/$/,'')+'/acao',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:'consultar_rotas',id:id,de:per[0],ate:per[1],senha:S.prog.senha,quem:S.prog.quem})})
+    .then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});})
+    .then(function(x){
+      if(S.cons!==C)return;
+      if(!(x.j&&x.j.ok)){C.busy=false;C.msg='Não foi possível pedir ao robô: '+((x.j&&x.j.erro)||('HTTP '+x.s));render();return;}
+      C.msg='O robô está lendo o GM7 (leva cerca de 1 a 2 minutos)…';render();
+      C.timer=setInterval(function(){consVerifica(C);},7000);})
+    .catch(function(){if(S.cons!==C)return;C.busy=false;C.msg='Não consegui falar com o robô agora.';render();});
+}
+function consVerifica(C){
+  if(S.cons!==C){if(C.timer){clearInterval(C.timer);C.timer=null;}return;}
+  if(Date.now()-C.t0>7*60000){consPararTimer();C.busy=false;C.msg='O robô ainda não respondeu. Tente de novo em instantes.';render();return;}
+  fetch(CONS_URL+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.status===200?r.json():null;}).then(function(env){
+    if(!env||S.cons!==C||!C.busy)return;
+    return decrypt(env,S.pass).then(function(d){
+      if(S.cons!==C||!C.busy||!d||d.id!==C.id)return;
+      consPararTimer();C.busy=false;
+      if(!d.ok){C.msg='O robô não conseguiu consultar: '+(d.erro||'erro desconhecido');C.ok=false;render();return;}
+      C.res=d;C.ok=true;C.msg='Consulta pronta.';render();},function(){});
+  }).catch(function(){});
+}
+function consPdf(){
+  var C=S.cons;if(!C||!C.res||C.busy)return;
+  C.busy=true;C.ok=false;C.msg='Gerando o PDF…';render();
+  gerarPdfCons(C).then(function(){C.busy=false;C.ok=true;C.msg='PDF gerado: '+consNomeArq(C)+'. Veja a pasta de downloads.';render();},
+    function(e){C.busy=false;C.ok=false;C.msg=(e&&e.message)||'Não consegui gerar o PDF.';render();});
+}
+function gerarPdfCons(C){
+  return carregaLibs('pdf').then(function(){
+    var r=C.res,its=consItens(C),n=consContagem(its);
+    var J=window.jspdf.jsPDF,doc=new J({unit:'mm',format:'a4'}),W=210,M=12,y;
+    var agoraTxt=new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    var titOp=C.op==='TODAS'?'Completo (todas as operações)':(ABA_NOME[C.op]||C.op),rotPer=consRotPer([r.de,r.ate]);
+    doc.setFillColor(14,14,14);doc.rect(0,0,W,27,'F');doc.setFillColor(255,122,0);doc.rect(0,27,W,1.6,'F');
+    doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(17);doc.text('Mandalog',M,12);var wm=doc.getTextWidth('Mandalog ');doc.setTextColor(255,122,0);doc.text('Controle',M+wm,12);
+    doc.setFontSize(10);doc.text('Rotas não iniciadas e não finalizadas · '+titOp,M,19);
+    doc.setFontSize(8.5);doc.setTextColor(190,190,190);doc.setFont('helvetica','normal');doc.text('Rotas MANDALOG lidas no GM7Driver · saídas de '+rotPer,M,24);
+    doc.setFont('helvetica','bold');doc.setFontSize(r.de===r.ate?18:13);doc.setTextColor(255,255,255);doc.text(rotPer,W-M,13,{align:'right'});
+    doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(190,190,190);doc.text('Gerado em '+agoraTxt,W-M,19,{align:'right'});
+    doc.text('Leitura do GM7 às '+String(r.gerado||'').slice(11,16),W-M,24,{align:'right'});
+    y=36;
+    doc.setTextColor(20,20,20);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('Resumo',M,y);y+=4;
+    var cw=(W-2*M-8)/3,ch=19;
+    [['Rotas pendentes',its.length,[238,125,34]],['Não iniciadas',n.ni,n.ni?[180,37,37]:[20,128,63]],['Não finalizadas',n.nf,n.nf?[180,37,37]:[20,128,63]]].forEach(function(k,i){
+      var x=M+i*(cw+4);doc.setFillColor(247,247,249);doc.setDrawColor(216,220,230);doc.roundedRect(x,y,cw,ch,2,2,'FD');
+      doc.setFillColor(k[2][0],k[2][1],k[2][2]);doc.rect(x,y+1.5,1.6,ch-3,'F');
+      doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(90,96,115);doc.text(k[0].toUpperCase(),x+5,y+5.5);
+      doc.setFontSize(18);doc.setTextColor(k[2][0],k[2][1],k[2][2]);doc.text(String(k[1]),x+5,y+15);});
+    y+=ch+7;
+    var ops=['SUMARE','GRU','SJC','AGUDOS','SEM'].filter(function(o){return its.some(function(i){return opDe(i)===o;});});
+    if(C.op==='TODAS'&&ops.length){
+      doc.autoTable({startY:y,margin:{left:M,right:M},theme:'grid',head:[['Operação','Rotas pendentes','Não iniciadas','Não finalizadas']],
+        body:ops.map(function(o){var l=its.filter(function(i){return opDe(i)===o;}),c=consContagem(l);return [NOP[o]||o,l.length,c.ni,c.nf];}),
+        styles:{fontSize:8.5,cellPadding:1.8,lineColor:[216,220,230],lineWidth:.1,textColor:[30,30,30]},headStyles:{fillColor:[14,14,14],textColor:[255,122,0],fontStyle:'bold'},
+        columnStyles:{1:{halign:'right'},2:{halign:'right'},3:{halign:'right'}}});
+      y=doc.lastAutoTable.finalY+7;
+    }
+    function titulo(t,cor){if(y>262){doc.addPage();y=16;}doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(cor[0],cor[1],cor[2]);doc.text(t,M,y);y+=3;}
+    function tabela(l){
+      doc.autoTable({startY:y,margin:{left:M,right:M},theme:'grid',
+        head:[['#','Plano','Placa','Motorista','Saída','Situação','Tempo']],
+        body:l.map(function(i,k){return [k+1,i.plano,i.placa||'—',i.motorista||'—',(i.tipo==='finalizar'?'saiu ':'prev. ')+fmtDH(i.ref),consSit(i),consTempo(i)];}),
+        styles:{fontSize:7.5,cellPadding:1.5,lineColor:[216,220,230],lineWidth:.1,textColor:[30,30,30]},
+        headStyles:{fillColor:[14,14,14],textColor:[255,122,0],fontStyle:'bold'},
+        columnStyles:{0:{cellWidth:7,halign:'center'},1:{cellWidth:22,fontStyle:'bold'},2:{cellWidth:19,fontStyle:'bold'},3:{cellWidth:36},4:{cellWidth:25},5:{cellWidth:'auto'},6:{cellWidth:22,halign:'right'}},
+        didParseCell:function(h){if(h.section==='body'){var f=l[h.row.index].faixa;if(f==='estourada')h.cell.styles.fillColor=[253,230,227];else if(f==='alerta')h.cell.styles.fillColor=[255,244,214];}}});
+      y=doc.lastAutoTable.finalY+7;}
+    if(!its.length){doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(20,128,63);doc.text('Nenhuma rota MANDALOG pendente neste período'+(C.op==='TODAS'?'.':' e operação.'),M,y+2);}
+    else if(C.op==='TODAS'){ops.forEach(function(o){var l=its.filter(function(i){return opDe(i)===o;}),c=consContagem(l);
+      titulo((ABA_NOME[o]||NOP[o])+' · '+l.length+' rota'+(l.length>1?'s':'')+' · '+c.ni+' não iniciada'+(c.ni===1?'':'s')+' · '+c.nf+' não finalizada'+(c.nf===1?'':'s'),[200,90,0]);tabela(l);});}
+    else{titulo(titOp+' · '+its.length+' rota'+(its.length>1?'s':''),[200,90,0]);tabela(its);}
+    if(r.avisos&&r.avisos.length){if(y>270){doc.addPage();y=16;}doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(150,60,0);doc.text(doc.splitTextToSize('Aviso: '+r.avisos.join(' '),W-2*M),M,y);}
+    var pg=doc.getNumberOfPages();
+    for(var p=1;p<=pg;p++){doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(140,140,140);
+      doc.text('Mandalog · painel de carregamentos · dados do GM7Driver · gerado em '+agoraTxt,M,290);doc.text('Página '+p+' de '+pg,W-M,290,{align:'right'});}
+    doc.save(consNomeArq(C));
+  });
+}
+
 /* ---------- envio ---------- */
 function enviar(tipo,d,limpar){
   var K=tipo==='reentrega'?'msg3':((tipo==='roteirizar'||tipo==='impactar')?'msg2':'msg');
@@ -940,7 +1091,7 @@ function render(){
   document.body.classList.add('cc');
   if(S.anim){root.classList.add('anim');S.anim=false;}else root.classList.remove('anim');
   root.innerHTML=header(vivo()+'<button class="hbtn" data-act="sair">Sair</button>')+bannerSLA()+abas()+corpo+
-    '<footer>Os dados dos planos ficam no GM7. Este painel só envia os pedidos e mostra o resultado.</footer>'+modalConflito()+modalRel();
+    '<footer>Os dados dos planos ficam no GM7. Este painel só envia os pedidos e mostra o resultado.</footer>'+modalConflito()+modalRel()+modalCons();
   if(S.aba==='pend')atualizaMapa();
   Object.keys(keep).forEach(function(id){var e=document.getElementById(id);if(e&&keep[id]!=='')e.value=keep[id];});
   if(S.limpar){['pPlano','pMot','pPlaca','sPlano','rPlano','iPlano','ePlano','eMot','ePlaca','eNfs'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});S.limpar=false;}
@@ -950,7 +1101,15 @@ function render(){
 /* ---------- eventos ---------- */
 function guarda(){var q=document.getElementById('pQuem'),s=document.getElementById('pSenha');if(q)S.prog.quem=q.value.trim();if(s)S.prog.senha=s.value;progSet();}
 root.addEventListener('click',function(ev){var b=ev.target.closest('[data-act]');if(!b)return;var ac=b.getAttribute('data-act');
-  if(ac==='sair'){pararAtu();S.atu=null;lsSet(LS_PASS,'');S.pass='';S.acoes=[];S.conflito=null;S.view='gate';S.err='';render();return;}
+  if(ac==='consabre'){S.cons=consNovo();render();return;}
+  if(ac==='consfecha'){consPararTimer();S.cons=null;render();return;}
+  if(ac==='consmodo'&&S.cons){consLeCampos();S.cons.modo=b.getAttribute('data-m')==='semana'?'semana':'dia';S.cons.res=null;S.cons.msg='';render();return;}
+  if(ac==='consop'&&S.cons){consLeCampos();S.cons.op=b.getAttribute('data-op')||'TODAS';render();return;}
+  if(ac==='conspreset'&&S.cons){var cp=b.getAttribute('data-p'),hc=hojeISO();
+    S.cons.data=cp==='ontem'?isoMais(hc,-1):(cp==='semanaant'?isoMais(hc,-7):hc);S.cons.res=null;S.cons.msg='';render();return;}
+  if(ac==='consgo'){consPedir();return;}
+  if(ac==='conspdf'){consPdf();return;}
+  if(ac==='sair'){pararAtu();consPararTimer();S.cons=null;S.atu=null;lsSet(LS_PASS,'');S.pass='';S.acoes=[];S.conflito=null;S.view='gate';S.err='';render();return;}
   if(ac==='relabre'){S.rel=relNovo();render();return;}
   if(ac==='relfecha'){S.rel=null;render();return;}
   if(ac==='relop'&&S.rel){relLeCampos();S.rel.op=b.getAttribute('data-op')||'TODAS';S.rel.msg='';render();return;}
@@ -974,7 +1133,8 @@ root.addEventListener('click',function(ev){var b=ev.target.closest('[data-act]')
     if(!S.prog.quem||!S.prog.senha){S.conflito=null;S.msg='Informe seu nome e a senha de programação e envie de novo.';S.msgOk=false;render();return;}
     tratAdd(S.conflito.id);S.conflito=null;
     enviar('vincular',{plano:c.plano,motorista:c.motorista_pedido,placa:c.placa_pedida,sobrescrever:true},false);}});
-root.addEventListener('change',function(ev){if(S.rel&&/^rel(Data|De|Ate)$/.test(ev.target.id||'')){relLeCampos();S.rel.msg='';}});
+root.addEventListener('change',function(ev){if(S.cons&&ev.target.id==='consData'){consLeCampos();S.cons.res=null;S.cons.msg='';render();return;}
+  if(S.rel&&/^rel(Data|De|Ate)$/.test(ev.target.id||'')){relLeCampos();S.rel.msg='';}});
 root.addEventListener('submit',function(ev){
   ev.preventDefault();var id=ev.target.id;
   if(id==='gateForm'){var v=document.getElementById('pw').value;if(!v)return;S.pass=v;S.err='';lsSet(LS_PASS,v);S.view='ok';render();carrega();carregaPend();carregaHist();agenda();return;}
