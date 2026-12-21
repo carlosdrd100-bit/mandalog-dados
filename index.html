@@ -231,6 +231,7 @@ body.cc footer{display:none}
 .pb-sl-row{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
 .pb-sl-g{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pb-sl-g>span{font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:var(--ink-2);margin-right:2px}
 .pb-sl-g .chips{margin:0}
+.pb-dt{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font:inherit;font-size:13px;color-scheme:dark}
 .pb-upd{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12.5px;color:var(--ink-2)}
 .pb-sec{font-family:var(--f-display);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin:8px 2px 0;display:flex;align-items:center;gap:12px}
 .pb-sec::after{content:'';flex:1;height:1px;background:var(--line)}
@@ -646,15 +647,17 @@ function leituraIx(cur,serie,recsPorOp){
   var semFin=cur.n-cur.fin.length;
   if(cur.n)l.push('<b>'+semFin+'</b> de '+cur.n+' rotas do período ainda não tiveram a finalização registrada pelo robô.');
   return l;}
-function slaIx(per,iop){
+function slaIx(per,iop,rng){
   var H=S.hist;
   if(!H||!H.rotas)return '<section class="ixcard"><h2>SLA e prazos</h2><p class="hint">O histórico é montado a cada leitura do robô (de 2 em 2 horas). Volte depois da próxima leitura.</p></section>';
   var agora=new Date();
   var todas=Object.keys(H.rotas).map(function(k){return H.rotas[k];});
   var filtra=function(r){return iop==='TODAS'||opDe(r)===iop;};
   var janela=function(ini,fim){return todas.filter(function(r){var t=dtLocal(r.ref);return t>=ini&&t<fim&&filtra(r);});};
-  var corte=new Date(agora.getTime()-per*86400000),corte2=new Date(agora.getTime()-2*per*86400000);
-  var cur=calcIx(janela(corte,new Date(agora.getTime()+86400000)),agora);
+  var corte=rng?rng.ini:new Date(agora.getTime()-per*86400000),fimJ=rng?rng.fim:new Date(agora.getTime()+86400000);
+  if(rng)per=Math.max(1,Math.round((fimJ-corte)/86400000));
+  var corte2=new Date(corte.getTime()-per*86400000);
+  var cur=calcIx(janela(corte,fimJ),agora);
   var primeira=todas.reduce(function(m,r){var t=dtLocal(r.ref);return (!m||t<m)?t:m;},null);
   var prev=(primeira&&primeira<=new Date(corte.getTime()-per*0.5*86400000))?calcIx(janela(corte2,corte),agora):null;
   if(prev&&!prev.n)prev=null;
@@ -662,7 +665,7 @@ function slaIx(per,iop){
   var porOp={};cur.recs.forEach(function(r){var o=opDe(r);(porOp[o]=porOp[o]||[]).push(r);});
   var leitura=leituraIx(cur,serie,iop==='TODAS'?porOp:{});
   var spkSla=spark(serie);
-  var h='<p class="pb-nota" style="margin:0">Rotas MANDALOG com saída nos últimos '+per+' dias · histórico do robô · meta do cliente: finalizar em 24 h</p>'+
+  var h='<p class="pb-nota" style="margin:0">Rotas MANDALOG com saída '+(rng?'de '+fmtDMA(rng.de)+' a '+fmtDMA(rng.ate):'nos últimos '+per+' dias')+' · histórico do robô · meta do cliente: finalizar em 24 h</p>'+
     '<div class="ix-kpis">'+
       kpiIx('SLA · finalizadas em até 24 h',cur.sla,fmt1(cur.sla)+'%','≥ '+METAS.sla+'%',cur.sla!==null&&cur.sla>=METAS.sla,deltaHtml(cur.sla,prev&&prev.sla,'pts',true),spkSla)+
       kpiIx('Tempo médio até finalizar',cur.tempo,fmt1(cur.tempo)+' h','≤ '+METAS.tempo+' h',cur.tempo!==null&&cur.tempo<=METAS.tempo,deltaHtml(cur.tempo,prev&&prev.tempo,'h',false))+
@@ -767,13 +770,15 @@ function aderMapa(recs,iv,met){
   var tot=val(aderCalc(recs,now));
   h+='<tr class="pb-tot"><td>Todas</td>'+bk.map(function(b){var v=val(b.c);return '<td class="'+clsMeta(v,meta)+'">'+(v===null?'—':Math.round(v)+'%')+'</td>';}).join('')+'<td class="'+clsMeta(tot,meta)+'">'+(tot===null?'—':Math.round(tot)+'%')+'</td></tr></tbody></table></div>';
   return h;}
-function aderHtml(per,iop,iv,met){
+function aderHtml(per,iop,iv,met,rng){
   var A=S.ader;
   var gerado=A&&A.gerado,aat=S.aatu&&S.aatu.msg?' · <span class="upd"><span class="'+(S.aatu.cls||'')+'">'+esc(S.aatu.msg)+'</span></span>':'';
   var topo='<div class="pb-upd">'+(gerado?'Aderência lida em <b>'+esc(String(gerado).slice(8,10)+'/'+String(gerado).slice(5,7)+' '+String(gerado).slice(11,16))+'</b> ('+txtIdade(gerado)+')':'Aderência ainda não carregada')+aat+
     '<button type="button" class="btn ghost" data-act="aderatu"'+(S.aatu&&S.aatu.busy?' disabled':'')+'>↻ Atualizar aderência</button></div>';
   if(!A||!A.rotas)return {topo:topo,corpo:'<section class="pb-card"><h3>Aderência ao GM7Driver</h3><p class="sub">Utilização da ferramenta e assinaturas, por dia e por semana.</p><div class="empty">Os dados de aderência ainda não foram carregados. O robô lê o GM7 toda sexta-feira à noite (23h30); para ver agora, toque em <b>↻ Atualizar aderência</b>.</div></section>'};
-  var hoje=hojeISO(),ini=isoMais(hoje,-(per-1)),ini0=isoMais(ini,-per),todas=Object.keys(A.rotas).map(function(k){return A.rotas[k];});
+  var hoje=rng?rng.ate:hojeISO(),ini=rng?rng.de:isoMais(hoje,-(per-1));
+  if(rng)per=Math.max(1,Math.round((new Date(rng.ate+'T12:00:00')-new Date(rng.de+'T12:00:00'))/86400000)+1);
+  var ini0=isoMais(ini,-per),todas=Object.keys(A.rotas).map(function(k){return A.rotas[k];});
   var sel=function(r){return iop==='TODAS'||r.operacao===iop;};
   var recs=todas.filter(function(r){return r.data>=ini&&r.data<=hoje&&sel(r);}),ant=todas.filter(function(r){return r.data>=ini0&&r.data<ini&&sel(r);});
   var now=new Date(),c=aderCalc(recs,now),cp=ant.length?aderCalc(ant,now):null;
@@ -785,7 +790,7 @@ function aderHtml(per,iop,iv,met){
     kp('Início no app · rotas iniciadas',c.pIni,METAS.uso,deltaHtml(c.pIni,cp&&cp.pIni,'pts',true))+
     kp('Assinaturas · paradas entregues assinadas',c.pAss,METAS.assin,deltaHtml(c.pAss,cp&&cp.pAss,'pts',true),spark(serA))+
     '<div class="ixk"><span class="ixt">Volume lido no período</span><b>'+c.n+'</b><span class="dl nd">'+c.ini+' iniciadas · '+c.fin+' finalizadas (de '+c.vn+' vencidas)</span><span class="dl nd">'+c.ass+' assinaturas em '+c.ent+' paradas entregues</span><span class="ixm">Rotas MANDALOG</span></div></div>';
-  h+='<div class="pb-row"><section class="pb-card"><h3>Visão geral</h3><p class="sub">Últimos '+per+' dias · meta tracejada no anel</p><div class="pb-donuts">'+
+  h+='<div class="pb-row"><section class="pb-card"><h3>Visão geral</h3><p class="sub">'+(rng?fmtDMA(rng.de)+' a '+fmtDMA(rng.ate):'Últimos '+per+' dias')+' · meta tracejada no anel</p><div class="pb-donuts">'+
       donutIx('Utilização',c.pUso,METAS.uso,c.fin+' de '+c.vn+' rotas',corMeta(c.pUso,METAS.uso))+
       donutIx('Início no app',c.pIni,METAS.uso,c.ini+' de '+c.n+' rotas',corMeta(c.pIni,METAS.uso))+
       donutIx('Assinaturas',c.pAss,METAS.assin,c.ass+' de '+c.ent+' paradas',corMeta(c.pAss,METAS.assin))+
@@ -806,16 +811,20 @@ function indicadores(){
   if(S.hist&&S.hist.rotas)Object.keys(S.hist.rotas).forEach(function(k){presentes[opDe(S.hist.rotas[k])]=1;});
   if(S.ader&&S.ader.rotas)Object.keys(S.ader.rotas).forEach(function(k){presentes[S.ader.rotas[k].operacao]=1;});
   var chip=function(act,attr,val,on,txt){return '<button type="button" class="chip sm'+(on?' on':'')+'" data-act="'+act+'" '+attr+'="'+val+'">'+txt+'</button>';};
-  var chipsPer=[7,15,30,60].map(function(d){return chip('per','data-per',d,per===d,d+' dias');}).join('');
+  var re=/^\d{4}-\d{2}-\d{2}$/,hj=hojeISO(),rng=null;
+  if(re.test(S.ide||'')&&re.test(S.iate||'')&&S.ide<=S.iate&&S.iate<=hj)rng={de:S.ide,ate:S.iate,ini:new Date(S.ide+'T00:00:00'),fim:new Date(isoMais(S.iate,1)+'T00:00:00')};
+  var chipsPer=[7,15,30,60].map(function(d){return chip('per','data-per',d,!rng&&per===d,d+' dias');}).join('');
+  var datas='<div class="pb-sl-g"><span>De</span><input id="ixDe" class="pb-dt" type="date" value="'+esc(S.ide||(rng?rng.de:isoMais(hj,-(per-1))))+'" max="'+hj+'"><span>Até</span><input id="ixAte" class="pb-dt" type="date" value="'+esc(S.iate||(rng?rng.ate:hj))+'" max="'+hj+'">'+
+    (rng?'<button type="button" class="chip sm" data-act="ixlimpa">Limpar datas</button>':'')+'</div>';
   var chipsIv=[['dia','Por dia'],['semana','Por semana']].map(function(m){return chip('iv','data-iv',m[0],iv===m[0],m[1]);}).join('');
   var chipsOp=OPS.filter(function(o){return o[0]==='TODAS'||presentes[o[0]];}).map(function(o){return chip('iop','data-op',o[0],iop===o[0],o[1]);}).join('');
-  var ad=aderHtml(per,iop,iv,met);
-  return '<div class="ix"><div class="pb-slicer"><div class="pb-sl-row"><div class="pb-sl-g"><span>Período</span><div class="chips" role="tablist" aria-label="Período">'+chipsPer+'</div></div>'+
+  var ad=aderHtml(per,iop,iv,met,rng);
+  return '<div class="ix"><div class="pb-slicer"><div class="pb-sl-row"><div class="pb-sl-g"><span>Período</span><div class="chips" role="tablist" aria-label="Período">'+chipsPer+'</div></div>'+datas+
     '<div class="pb-sl-g"><span>Visão</span><div class="chips" role="tablist" aria-label="Visão">'+chipsIv+'</div></div>'+
     '<div class="pb-sl-g"><span>Operação</span><div class="chips" role="tablist" aria-label="Operação">'+chipsOp+'</div></div></div>'+
     '<div class="pb-sl-row">'+ad.topo+'</div></div>'+
     '<div class="pb-sec"><b>Aderência</b> ao GM7Driver</div>'+ad.corpo+
-    '<div class="pb-sec"><b>SLA</b> e prazos</div>'+slaIx(per,iop)+'</div>';
+    '<div class="pb-sec"><b>SLA</b> e prazos</div>'+slaIx(per,iop,rng)+'</div>';
 }
 
 function agenda(){if(S.poll)clearInterval(S.poll);S.poll=setInterval(function(){if(S.view==='ok'){carrega();carregaPend();carregaHist();carregaAder();}},20000);}
@@ -1012,14 +1021,11 @@ function relGerar(tipo){
    O robo le o GM7 (so leitura), grava consulta.enc.json criptografado e o painel mostra e gera o PDF aqui no navegador. */
 var CONS_URL='consulta.enc.json';
 var FROT_NI={estourada:'Atraso crítico (6 h ou mais)',alerta:'Atrasada (2 h ou mais)',prazo:'Atraso pequeno',aguardando:'Aguardando o horário previsto'};
-function consNovo(){return {modo:'dia',data:hojeISO(),op:'TODAS',msg:'',ok:false,busy:false,id:'',res:null,timer:null,t0:0};}
-function consLeCampos(){var C=S.cons,e=document.getElementById('consData');if(C&&e&&/^\d{4}-\d{2}-\d{2}$/.test(e.value))C.data=e.value;}
-/* um dia, ou a semana (segunda a domingo) que contem a data escolhida, sem passar de hoje */
-function consPeriodo(C){
-  if(C.modo!=='semana')return [C.data,C.data];
-  var dow=(new Date(C.data+'T12:00:00').getDay()+6)%7,seg=isoMais(C.data,-dow),dom=isoMais(seg,6),hj=hojeISO();
-  return [seg,dom>hj?hj:dom];
-}
+function consNovo(){var sw=semanaSeg(true);return {modo:'dia',data:hojeISO(),de:sw[0],ate:sw[1],op:'TODAS',msg:'',ok:false,busy:false,id:'',res:null,timer:null,t0:0};}
+function consLeCampos(){var C=S.cons;if(!C)return;var re=/^\d{4}-\d{2}-\d{2}$/;
+  [['consData','data'],['consDe','de'],['consAte','ate']].forEach(function(p){var e=document.getElementById(p[0]);if(e&&re.test(e.value))C[p[1]]=e.value;});}
+/* um dia, ou o periodo De/Ate escolhido (ate 8 dias) */
+function consPeriodo(C){return C.modo==='periodo'?[C.de,C.ate]:[C.data,C.data];}
 function consRotPer(per){return per[0]===per[1]?fmtDMA(per[0]):fmtDMA(per[0])+' a '+fmtDMA(per[1]);}
 function consPararTimer(){var C=S.cons;if(C&&C.timer){clearInterval(C.timer);C.timer=null;}}
 function consItens(C){var r=C&&C.res;if(!r||!r.itens)return [];return r.itens.filter(function(i){return C.op==='TODAS'||opDe(i)===C.op;});}
@@ -1035,12 +1041,13 @@ function consContagem(its){return {ni:its.filter(function(i){return i.tipo==='na
 function consNomeArq(C){var r=C.res,pf=(r.de===r.ate?r.de:r.de+'_a_'+r.ate);return 'Pendencias-GM7-'+pf+'-'+(REL_ARQ[C.op]||C.op)+'.pdf';}
 function modalCons(){
   var C=S.cons;if(!C)return '';
-  var hj=hojeISO(),sem=C.modo==='semana',per=consPeriodo(C),its=consItens(C),r=C.res;
-  var campos='<label>'+(sem?'Qualquer dia da semana':'Data da saída')+'<input id="consData" type="date" value="'+esc(C.data)+'" max="'+hj+'"></label>'+
+  var hj=hojeISO(),sem=C.modo==='periodo',per=consPeriodo(C),its=consItens(C),r=C.res;
+  var campos=(sem?'<div class="grid" style="grid-template-columns:1fr 1fr"><label>De<input id="consDe" type="date" value="'+esc(C.de)+'" max="'+hj+'"></label><label>Até<input id="consAte" type="date" value="'+esc(C.ate)+'" max="'+hj+'"></label></div>':
+      '<label>Data da saída<input id="consData" type="date" value="'+esc(C.data)+'" max="'+hj+'"></label>')+
     '<div class="chips" style="margin-top:8px">'+(sem?
-      '<button type="button" class="chip sm" data-act="conspreset" data-p="semana">Esta semana</button><button type="button" class="chip sm" data-act="conspreset" data-p="semanaant">Semana anterior</button>':
+      '<button type="button" class="chip sm" data-act="conspreset" data-p="semana">Esta semana (seg até hoje)</button><button type="button" class="chip sm" data-act="conspreset" data-p="semanaant">Semana anterior (seg a dom)</button><button type="button" class="chip sm" data-act="conspreset" data-p="7">Últimos 7 dias</button>':
       '<button type="button" class="chip sm" data-act="conspreset" data-p="hoje">Hoje</button><button type="button" class="chip sm" data-act="conspreset" data-p="ontem">Ontem</button>')+'</div>'+
-    (sem?'<p class="hint" style="margin:6px 0 0">Semana de segunda a domingo: <b>'+esc(consRotPer(per))+'</b>'+(per[1]===hj?' (até hoje)':'')+'.</p>':'');
+    (sem?'<p class="hint" style="margin:6px 0 0">Período escolhido: <b>'+esc(consRotPer(per))+'</b> (máximo de 8 dias).</p>':'');
   var corpo='';
   if(r){
     var n=consContagem(its);
@@ -1055,7 +1062,7 @@ function modalCons(){
   }
   return '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="csT"><div class="modal-box cons"><h2 id="csT">Consultar GM7: rotas não iniciadas e não finalizadas</h2>'+
     '<p class="hint">O robô lê o GM7Driver agora (só leitura) e traz as rotas MANDALOG que saíram no dia ou na semana escolhida e que <b>não iniciaram</b> ou <b>não finalizaram</b>. Leva cerca de 1 a 2 minutos. Depois você baixa o PDF.</p>'+
-    '<div class="chips" role="radiogroup" aria-label="Tipo de consulta"><button type="button" class="chip sm'+(!sem?' on':'')+'" data-act="consmodo" data-m="dia" role="radio" aria-checked="'+(!sem)+'">Por dia</button><button type="button" class="chip sm'+(sem?' on':'')+'" data-act="consmodo" data-m="semana" role="radio" aria-checked="'+sem+'">Por semana</button></div>'+
+    '<div class="chips" role="radiogroup" aria-label="Tipo de consulta"><button type="button" class="chip sm'+(!sem?' on':'')+'" data-act="consmodo" data-m="dia" role="radio" aria-checked="'+(!sem)+'">Por dia</button><button type="button" class="chip sm'+(sem?' on':'')+'" data-act="consmodo" data-m="periodo" role="radio" aria-checked="'+sem+'">Por período (De / Até)</button></div>'+
     '<div style="margin-top:10px">'+campos+'</div>'+
     '<div class="chips" style="margin-top:12px" role="radiogroup" aria-label="Operação">'+REL_OPS.map(function(o){return '<button type="button" class="chip sm'+(C.op===o[0]?' on':'')+'" data-act="consop" data-op="'+o[0]+'" role="radio" aria-checked="'+(C.op===o[0])+'">'+o[1]+'</button>';}).join('')+'</div>'+
     (C.msg?'<p class="msg'+(C.ok?' ok':(C.busy?'':' bad'))+'" role="status">'+(C.busy?'<span class="gira">↻</span> ':'')+esc(C.msg)+'</p>':'')+corpo+
@@ -1065,10 +1072,13 @@ function modalCons(){
 }
 function consPedir(){
   var C=S.cons;if(!C||C.busy)return;consLeCampos();
-  var per=consPeriodo(C),hj=hojeISO();
+  var per=consPeriodo(C),hj=hojeISO(),re=/^\d{4}-\d{2}-\d{2}$/;
   function erro(m){C.msg=m;C.ok=false;render();}
-  if(C.data>hj)return erro('A data não pode ser futura.');
-  if(isoMais(C.data,60)<hj)return erro('O painel guarda 60 dias: escolha uma data mais recente.');
+  if(!re.test(per[0])||!re.test(per[1]))return erro(C.modo==='periodo'?'Escolha as duas datas.':'Escolha a data.');
+  if(per[1]>hj)return erro('A data não pode ser futura.');
+  if(per[0]>per[1])return erro('A data inicial é depois da final. Troque as datas.');
+  if(isoMais(per[0],7)<per[1])return erro('O período máximo é de 8 dias (por exemplo, de segunda a segunda).');
+  if(isoMais(per[0],60)<hj)return erro('O painel guarda 60 dias: escolha uma data mais recente.');
   if(!S.prog.quem||!S.prog.senha)return erro('Informe seu nome e a senha de programação na aba Lançamentos e tente de novo.');
   var id=novoId();C.id=id;C.res=null;C.busy=true;C.ok=false;C.msg='Enviando o pedido ao robô…';C.t0=Date.now();render();
   fetch(WORKER_URL.replace(/\/$/,'')+'/acao',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:'consultar_rotas',id:id,de:per[0],ate:per[1],senha:S.prog.senha,quem:S.prog.quem})})
@@ -1277,10 +1287,13 @@ function guarda(){var q=document.getElementById('pQuem'),s=document.getElementBy
 root.addEventListener('click',function(ev){var b=ev.target.closest('[data-act]');if(!b)return;var ac=b.getAttribute('data-act');
   if(ac==='consabre'){S.cons=consNovo();render();return;}
   if(ac==='consfecha'){consPararTimer();S.cons=null;render();return;}
-  if(ac==='consmodo'&&S.cons){consLeCampos();S.cons.modo=b.getAttribute('data-m')==='semana'?'semana':'dia';S.cons.res=null;S.cons.msg='';render();return;}
+  if(ac==='consmodo'&&S.cons){consLeCampos();S.cons.modo=b.getAttribute('data-m')==='periodo'?'periodo':'dia';S.cons.res=null;S.cons.msg='';render();return;}
   if(ac==='consop'&&S.cons){consLeCampos();S.cons.op=b.getAttribute('data-op')||'TODAS';render();return;}
   if(ac==='conspreset'&&S.cons){var cp=b.getAttribute('data-p'),hc=hojeISO();
-    S.cons.data=cp==='ontem'?isoMais(hc,-1):(cp==='semanaant'?isoMais(hc,-7):hc);S.cons.res=null;S.cons.msg='';render();return;}
+    if(cp==='semana'||cp==='semanaant'){var sw=semanaSeg(cp==='semana');S.cons.de=sw[0];S.cons.ate=sw[1];}
+    else if(cp==='7'){S.cons.ate=hc;S.cons.de=isoMais(hc,-6);}
+    else S.cons.data=cp==='ontem'?isoMais(hc,-1):hc;
+    S.cons.res=null;S.cons.msg='';render();return;}
   if(ac==='consgo'){consPedir();return;}
   if(ac==='conspdf'){consPdf();return;}
   if(ac==='sair'){pararAtu();pararAder();S.aatu=null;S.ader=null;consPararTimer();S.cons=null;S.atu=null;lsSet(LS_PASS,'');S.pass='';S.acoes=[];S.conflito=null;S.view='gate';S.err='';render();return;}
@@ -1302,7 +1315,8 @@ root.addEventListener('click',function(ev){var b=ev.target.closest('[data-act]')
   if(ac==='aderatu'){pedirAderencia();return;}
   if(ac==='iv'){S.iv=b.getAttribute('data-iv')==='semana'?'semana':'dia';if(S.iv==='semana'&&(S.per||30)<14)S.per=30;render();return;}
   if(ac==='hm'){S.hm=b.getAttribute('data-hm')==='uso'?'uso':'ass';render();return;}
-  if(ac==='per'){S.per=parseInt(b.getAttribute('data-per'),10)||30;render();return;}
+  if(ac==='per'){S.per=parseInt(b.getAttribute('data-per'),10)||30;S.ide=S.iate='';render();return;}
+  if(ac==='ixlimpa'){S.ide=S.iate='';render();return;}
   if(ac==='iop'){S.iop=b.getAttribute('data-op')||'TODAS';render();return;}
   if(ac==='aba'){S.anim=true;S.aba=b.getAttribute('data-aba')||'lanc';lsSet(LS_ABA,S.aba);render();window.scrollTo(0,0);return;}
   if(ac==='manter'&&S.conflito){tratAdd(S.conflito.id);S.conflito=null;S.msg='Mantido como estava. Nada foi alterado.';S.msgOk=true;render();return;}
@@ -1310,7 +1324,9 @@ root.addEventListener('click',function(ev){var b=ev.target.closest('[data-act]')
     if(!S.prog.quem||!S.prog.senha){S.conflito=null;S.msg='Informe seu nome e a senha de programação e envie de novo.';S.msgOk=false;render();return;}
     tratAdd(S.conflito.id);S.conflito=null;
     enviar('vincular',{plano:c.plano,motorista:c.motorista_pedido,placa:c.placa_pedida,sobrescrever:true},false);}});
-root.addEventListener('change',function(ev){if(S.cons&&ev.target.id==='consData'){consLeCampos();S.cons.res=null;S.cons.msg='';render();return;}
+root.addEventListener('change',function(ev){if(S.cons&&/^cons(Data|De|Ate)$/.test(ev.target.id||'')){consLeCampos();S.cons.res=null;S.cons.msg='';render();return;}
+  if(ev.target.id==='ixDe'||ev.target.id==='ixAte'){var de=document.getElementById('ixDe').value,ate=document.getElementById('ixAte').value,hj2=hojeISO();
+    if(!de||!ate)return;if(de>ate){var t=de;de=ate;ate=t;}if(ate>hj2)ate=hj2;S.ide=de;S.iate=ate;render();return;}
   if(S.rel&&/^rel(Data|De|Ate)$/.test(ev.target.id||'')){relLeCampos();S.rel.msg='';}});
 root.addEventListener('submit',function(ev){
   ev.preventDefault();var id=ev.target.id;
