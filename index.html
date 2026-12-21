@@ -226,6 +226,45 @@ body.cc footer{display:none}
 .rbar{height:8px;border-radius:5px;background:var(--surface-2);margin-top:4px;overflow:hidden}.rbar i{display:block;height:100%;background:linear-gradient(90deg,#FF7A00,#FF5A3C);border-radius:5px}
 .rc{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}.rc u{text-decoration:none;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap}
 .c-e{background:var(--bad-bg);color:var(--bad)}.c-s{background:var(--warn-bg);color:var(--warn)}.c-n{background:var(--info-bg);color:var(--info)}
+/* ---------- indicadores no estilo Power BI: aderencia ao GM7Driver ---------- */
+.pb-slicer{background:linear-gradient(180deg,#1a1612,#141414);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.pb-sl-row{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.pb-sl-g{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pb-sl-g>span{font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:var(--ink-2);margin-right:2px}
+.pb-sl-g .chips{margin:0}
+.pb-upd{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12.5px;color:var(--ink-2)}
+.pb-sec{font-family:var(--f-display);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin:8px 2px 0;display:flex;align-items:center;gap:12px}
+.pb-sec::after{content:'';flex:1;height:1px;background:var(--line)}
+.pb-sec b{color:var(--or);font-weight:700}
+.pb-row{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:10px}
+.pb-row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:10px}
+.ixk .spk{top:auto;bottom:34px;width:30%;height:30px}
+@media (max-width:980px){.pb-row,.pb-row2{grid-template-columns:minmax(0,1fr)}}
+.pb-card{background:linear-gradient(180deg,#1b1713,var(--surface));border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:0}
+.pb-card h3{font-family:var(--f-display);font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--ink);margin:0}
+.pb-card .sub{font-size:12px;color:var(--ink-2);margin:1px 0 8px}
+.pb-donuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-top:6px}
+.dn{text-align:center}.dn svg{width:100%;max-width:132px;height:auto}
+.dn-v{fill:var(--ink);font-size:22px;font-weight:700;font-family:var(--f-display);font-variant-numeric:tabular-nums}
+.dn-t{font-size:12px;color:var(--ink);font-weight:600;line-height:1.2}.dn-s{font-size:11px;color:var(--ink-2)}
+.pb-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--ink-2);margin:2px 0 4px}.pb-leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}.pb-leg i.m{width:20px;height:0;border-top:2px dashed #FFD9B0;border-radius:0;vertical-align:3px}
+.pb-op{padding:9px 0;border-top:1px solid var(--line)}.pb-op:first-of-type{border-top:0}
+.pb-opn{font-weight:700;margin-bottom:4px}
+.pb-b{display:grid;grid-template-columns:86px minmax(0,1fr) 52px;gap:4px 10px;align-items:center;margin:3px 0}
+.pb-bl{font-size:12px;color:var(--ink-2)}
+.pb-bt{position:relative;height:12px;border-radius:7px;background:var(--surface-2)}.pb-bt i{display:block;height:100%;border-radius:7px}
+.pb-bt u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#FFD9B0;border-radius:1px}
+.pb-b b{font-family:var(--f-display);font-size:16px;text-align:right;font-variant-numeric:tabular-nums}
+.pb-b em{grid-column:2/4;font-style:normal;font-size:11px;color:var(--ink-2);margin-top:-2px}
+.pb-hm{width:100%;border-collapse:separate;border-spacing:3px;font-size:12.5px}
+.pb-hm th{font-size:11px;font-weight:600;color:var(--ink-2);text-align:center;padding:2px 0;white-space:nowrap}
+.pb-hm th:first-child,.pb-hm td:first-child{text-align:left;white-space:nowrap;padding-right:8px}
+.pb-hm{table-layout:fixed;min-width:560px}.pb-hm th:first-child,.pb-hm td:first-child{width:104px}
+.pb-hm td{text-align:center;padding:9px 1px;border-radius:7px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.pb-hm td:first-child{font-weight:600;background:none}
+.hm-ok{background:var(--ok-bg);color:var(--ok)}.hm-wn{background:var(--warn-bg);color:var(--warn)}.hm-bad{background:var(--bad-bg);color:var(--bad)}.hm-na{background:var(--surface-2);color:var(--ink-2);font-weight:400!important}
+.pb-hm-wrap{overflow-x:auto}
+.pb-tot td{border-top:0}
+.pb-nota{font-size:12px;color:var(--ink-2);margin:6px 0 0}
 /* ---------- conferencia planilha x GM7 ---------- */
 .cf-wrap{display:flex;flex-direction:column;gap:10px}
 .cf-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
@@ -301,7 +340,7 @@ footer{font-size:12px;color:var(--ink-2)}
 var WORKER_URL='https://mandalog-painel.carlos-eduardo-c87.workers.dev';
 var RESULT_URL='acoes.enc.json';
 var PEND_URL='pendencias.enc.json';
-var HIST_URL='historico.enc.json';
+var HIST_URL='historico.enc.json',ADER_URL='aderencia.enc.json';
 var LS_ABA='mandalog-aba-v2';
 var LOGO='https://mandalogcel-wq.github.io/mandalog-torre/assets/mandalog.png';
 var LS_PASS='mandalog-painel-senha-v1', LS_PROG='mandalog-programacao-v1', LS_TRAT='mandalog-conflitos-tratados-v1';
@@ -375,7 +414,7 @@ function confItens(op){var c=S.pend&&S.pend.conferencia;if(!c||!c.itens)return [
 function confBreak(op){var m={};confItens(op).forEach(function(x){m[x.tipo]=(m[x.tipo]||0)+1;});var k=Object.keys(m);return k.length?k.map(function(t){var n=CF_ROT[t]||t;return m[t]+' '+n.charAt(0).toLowerCase()+n.slice(1);}).join(' · '):'tudo conferido';}
 function confOk(){var c=S.pend&&S.pend.conferencia;return !!(c&&c.ok);}
 /* metas (SLA do cliente: finalizar no mesmo dia da saída = 24 h). Ajuste aqui se a meta mudar. */
-var METAS={sla:95,tempo:18,semMov:2,naoIni:0,estouradas:0};
+var METAS={sla:95,tempo:18,semMov:2,naoIni:0,estouradas:0,uso:97,assin:97};   /* uso e assin: metas definidas pelo Carlos em 2026-12-21 (97%) */
 function contaPend(lista){var c={total:lista.length,estouradas:0,alerta:0,prazo:0,semMov:0,naoIni:0};lista.forEach(function(i){
   if(i.faixa==='estourada')c.estouradas++;else if(i.faixa==='alerta')c.alerta++;else c.prazo++;
   if(i.sem_movimento)c.semMov++;if(i.tipo==='nao_iniciada')c.naoIni++;});return c;}
@@ -413,7 +452,7 @@ function pararAtu(){if(S.atu&&S.atu.timer){clearInterval(S.atu.timer);S.atu.time
 function pedirAtualizacao(){
   if(S.atu&&S.atu.busy)return;
   var antes=(S.pend&&S.pend.gerado)||'';
-  carrega();carregaPend();carregaHist();   /* 1) a tela pega agora o ultimo resultado que o robo gravou */
+  carrega();carregaPend();carregaHist();carregaAder();   /* 1) a tela pega agora o ultimo resultado que o robo gravou */
   if(!S.prog.quem||!S.prog.senha){S.atu={busy:false,cls:'w',msg:'Tela atualizada. Para pedir leitura nova ao robô, informe seu nome e a senha de programação na aba Lançamentos.'};render();return;}
   S.atu={busy:true,cls:'',msg:'pedindo leitura nova ao robô…',antes:antes,t0:Date.now(),timer:null};render();
   fetch(WORKER_URL.replace(/\/$/,'')+'/acao',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:'atualizar',id:novoId(),senha:S.prog.senha,quem:S.prog.quem})})
@@ -607,10 +646,10 @@ function leituraIx(cur,serie,recsPorOp){
   var semFin=cur.n-cur.fin.length;
   if(cur.n)l.push('<b>'+semFin+'</b> de '+cur.n+' rotas do período ainda não tiveram a finalização registrada pelo robô.');
   return l;}
-function indicadores(){
+function slaIx(per,iop){
   var H=S.hist;
-  if(!H||!H.rotas)return '<section class="ixcard"><h2>Indicadores</h2><p class="hint">O histórico é montado a cada leitura do robô (de hora em hora). Volte depois da próxima leitura.</p></section>';
-  var per=S.per||7,iop=S.iop||'TODAS',agora=new Date();
+  if(!H||!H.rotas)return '<section class="ixcard"><h2>SLA e prazos</h2><p class="hint">O histórico é montado a cada leitura do robô (de 2 em 2 horas). Volte depois da próxima leitura.</p></section>';
+  var agora=new Date();
   var todas=Object.keys(H.rotas).map(function(k){return H.rotas[k];});
   var filtra=function(r){return iop==='TODAS'||opDe(r)===iop;};
   var janela=function(ini,fim){return todas.filter(function(r){var t=dtLocal(r.ref);return t>=ini&&t<fim&&filtra(r);});};
@@ -620,14 +659,10 @@ function indicadores(){
   var prev=(primeira&&primeira<=new Date(corte.getTime()-per*0.5*86400000))?calcIx(janela(corte2,corte),agora):null;
   if(prev&&!prev.n)prev=null;
   var serie=serieDia(cur.venc),est=S.pend&&S.pend.itens?contaPend(S.pend.itens.filter(function(i){return iop==='TODAS'||opDe(i)===iop;})).estouradas:null;
-  var presentes={};todas.forEach(function(r){presentes[opDe(r)]=1;});
-  var chipsPer=[7,15,30,60].map(function(d){return '<button type="button" class="chip sm'+(per===d?' on':'')+'" data-act="per" data-per="'+d+'">'+d+' dias</button>';}).join('');
-  var chipsOp=OPS.filter(function(o){return o[0]==='TODAS'||presentes[o[0]];}).map(function(o){return '<button type="button" class="chip sm'+(iop===o[0]?' on':'')+'" data-act="iop" data-op="'+o[0]+'">'+o[1]+'</button>';}).join('');
   var porOp={};cur.recs.forEach(function(r){var o=opDe(r);(porOp[o]=porOp[o]||[]).push(r);});
   var leitura=leituraIx(cur,serie,iop==='TODAS'?porOp:{});
   var spkSla=spark(serie);
-  var h='<div class="ix"><div class="ix-bar"><div class="chips" role="tablist" aria-label="Período">'+chipsPer+'</div><div class="chips" role="tablist" aria-label="Operação">'+chipsOp+'</div>'+
-    '<span class="ix-nota">Rotas MANDALOG com saída nos últimos '+per+' dias · histórico do robô · meta do cliente: finalizar em 24 h</span></div>'+
+  var h='<p class="pb-nota" style="margin:0">Rotas MANDALOG com saída nos últimos '+per+' dias · histórico do robô · meta do cliente: finalizar em 24 h</p>'+
     '<div class="ix-kpis">'+
       kpiIx('SLA · finalizadas em até 24 h',cur.sla,fmt1(cur.sla)+'%','≥ '+METAS.sla+'%',cur.sla!==null&&cur.sla>=METAS.sla,deltaHtml(cur.sla,prev&&prev.sla,'pts',true),spkSla)+
       kpiIx('Tempo médio até finalizar',cur.tempo,fmt1(cur.tempo)+' h','≤ '+METAS.tempo+' h',cur.tempo!==null&&cur.tempo<=METAS.tempo,deltaHtml(cur.tempo,prev&&prev.tempo,'h',false))+
@@ -640,11 +675,150 @@ function indicadores(){
     '<section class="ixcard"><div class="ix-h"><h2>SLA por dia de saída'+(iop==='TODAS'?' · todas as operações':' · '+(ABA_NOME[iop]||NOP[iop]||iop))+'</h2><span class="ix-leg"><i style="background:var(--ok)"></i>≥ meta <i style="background:var(--or)"></i>até 15 pts abaixo <i style="background:var(--bad)"></i>crítico <i class="ln"></i>média móvel 7 dias</span></div>'+graficoSla(serie)+'</section>'+
     (iop==='TODAS'?graficosPorOperacao(porOp):'')+
     (leitura.length?'<section class="ixcard ix-leit"><h2>Leitura do período</h2><ul>'+leitura.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul></section>':'')+
-    rankingIx('Motoristas com mais ocorrências','Rotas em que ficou fora do prazo, ficou sem movimento ou não foi iniciada. A placa é vinculada ao motorista dono do veículo, então o ranking é um só.',cur.recs,'motorista','Nenhuma ocorrência de motorista no período.')+'</div>';
+    rankingIx('Motoristas com mais ocorrências','Rotas em que ficou fora do prazo, ficou sem movimento ou não foi iniciada. A placa é vinculada ao motorista dono do veículo, então o ranking é um só.',cur.recs,'motorista','Nenhuma ocorrência de motorista no período.');
   return h;
 }
+/* ---------- aderencia ao GM7Driver: utilizacao (rotas iniciadas/finalizadas) e assinaturas ---------- */
+var C_USO='#FF7A00',C_ASS='#6EA8FF';
+function carregaAder(){
+  if(!S.pass)return;
+  fetch(ADER_URL+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.status===200?r.json():null;}).then(function(env){
+    if(!env){if(S.ader!==null){S.ader=null;render();}return;}
+    return decrypt(env,S.pass).then(function(d){S.ader=d;render();},function(){});
+  }).catch(function(){});
+}
+function pararAder(){if(S.aatu&&S.aatu.timer){clearInterval(S.aatu.timer);S.aatu.timer=null;}}
+function pedirAderencia(){
+  if(S.aatu&&S.aatu.busy)return;
+  var antes=(S.ader&&S.ader.gerado)||'';
+  if(!S.prog.quem||!S.prog.senha){S.aatu={busy:false,cls:'w',msg:'Informe seu nome e a senha de programação na aba Lançamentos para pedir leitura ao robô.'};render();return;}
+  S.aatu={busy:true,cls:'',msg:'pedindo ao robô…',antes:antes,t0:Date.now(),timer:null};render();
+  fetch(WORKER_URL.replace(/\/$/,'')+'/acao',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:'aderencia',id:novoId(),senha:S.prog.senha,quem:S.prog.quem})})
+    .then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});})
+    .then(function(x){
+      if(!(x.j&&x.j.ok)){S.aatu={busy:false,cls:'e',msg:'não foi possível pedir ao robô: '+((x.j&&x.j.erro)||('HTTP '+x.s))};render();return;}
+      S.aatu.msg='o robô está lendo o GM7 (leva de 2 a 4 minutos)…';render();
+      S.aatu.timer=setInterval(function(){
+        carregaAder();var a=S.aatu;if(!a)return;
+        if(S.ader&&S.ader.gerado&&S.ader.gerado!==a.antes){pararAder();S.aatu={busy:false,cls:'o',msg:'atualizado às '+String(S.ader.gerado).slice(11,16)};render();return;}
+        if(Date.now()-a.t0>9*60000){pararAder();S.aatu={busy:false,cls:'w',msg:'o robô ainda não respondeu; tente de novo em instantes'};render();}
+      },10000);})
+    .catch(function(){S.aatu={busy:false,cls:'e',msg:'não consegui falar com o robô agora'};render();});
+}
+function segIso(iso){var d=new Date(iso+'T12:00:00');return isoMais(iso,-((d.getDay()+6)%7));}
+function corMeta(v,meta){return v===null?'var(--ink-2)':(v>=meta?'var(--ok)':(v>=meta-10?'var(--warn)':'var(--bad)'));}
+function clsMeta(v,meta){return v===null?'hm-na':(v>=meta?'hm-ok':(v>=meta-10?'hm-wn':'hm-bad'));}
+function pctTxt(v){return v===null?'—':fmt1(v)+'%';}
+/* recs = registros do robo; devolve utilizacao (rota finalizada / rota programada vencida ha mais de 24 h), inicio e assinaturas */
+function aderCalc(recs,agora){
+  var lim=new Date(agora.getTime()-24*3600000);
+  var prog=recs.filter(function(r){return dtLocal(r.ref)<=agora;}),venc=prog.filter(function(r){return dtLocal(r.ref)<=lim;});
+  var ini=prog.filter(function(r){return r.iniciada;}).length,fin=venc.filter(function(r){return r.finalizada;}).length,ent=0,ass=0;
+  recs.forEach(function(r){if(r.entregues!=null){ent+=r.entregues;ass+=(r.assinadas||0);}});
+  return {n:prog.length,ini:ini,vn:venc.length,fin:fin,ent:ent,ass:ass,pIni:pct(ini,prog.length),pUso:pct(fin,venc.length),pAss:pct(ass,ent)};}
+function aderBuckets(recs,iv){var m={};recs.forEach(function(r){var k=iv==='semana'?segIso(r.data):r.data;(m[k]=m[k]||[]).push(r);});
+  return Object.keys(m).sort().map(function(k){return {k:k,recs:m[k],c:aderCalc(m[k],new Date())};});}
+function rotBucket(k,iv){return iv==='semana'?'sem '+fmtDM(k):fmtDM(k);}
+function donutIx(titulo,v,meta,sub,cor){
+  var R=46,C=2*Math.PI*R,f=v===null?0:Math.min(100,v)/100,a=meta/100*2*Math.PI-Math.PI/2,x1=60+(R-9)*Math.cos(a),y1=60+(R-9)*Math.sin(a),x2=60+(R+8)*Math.cos(a),y2=60+(R+8)*Math.sin(a);
+  return '<div class="dn"><svg viewBox="0 0 120 120" role="img" aria-label="'+titulo+': '+pctTxt(v)+', meta '+meta+'%">'+
+    '<circle cx="60" cy="60" r="'+R+'" fill="none" stroke="var(--surface-2)" stroke-width="12"/>'+
+    '<circle cx="60" cy="60" r="'+R+'" fill="none" stroke="'+cor+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(f*C).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 60 60)"/>'+
+    '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#FFD9B0" stroke-width="2.4" stroke-linecap="round"><title>Meta '+meta+'%</title></line>'+
+    '<text x="60" y="67" text-anchor="middle" class="dn-v">'+(v===null?'—':Math.round(v)+'%')+'</text></svg>'+
+    '<div class="dn-t">'+titulo+'</div><div class="dn-s">'+sub+'</div></div>';}
+function aderGrafico(bk,iv){
+  if(!bk.length)return '<div class="empty" style="margin:10px 0">Sem rotas no período escolhido.</div>';
+  var W=1200,H=330,pl=46,pr=16,pt=26,pb=50,n=bk.length,slot=(W-pl-pr)/n,bw=Math.max(5,Math.min(34,slot*.36));
+  function y(v){return pt+(H-pt-pb)*(1-v/100);}
+  var s='<svg class="ixsvg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Aderência por '+(iv==='semana'?'semana':'dia')+': utilização e assinaturas">';
+  [0,25,50,75,100].forEach(function(g){s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(g)+'" y2="'+y(g)+'" stroke="var(--line)"/><text x="'+(pl-8)+'" y="'+(y(g)+4)+'" text-anchor="end" class="ax">'+g+'%</text>';});
+  var passo=n>16?Math.ceil(n/16):1,rot=n<=18;
+  bk.forEach(function(b,i){
+    var cx=pl+slot*i+slot/2,u=b.c.pUso,a=b.c.pAss;
+    [[u,C_USO,cx-bw-1,'Utilização',b.c.fin,b.c.vn],[a,C_ASS,cx+1,'Assinaturas',b.c.ass,b.c.ent]].forEach(function(z){
+      if(z[0]===null)return;var h=Math.max(2,(H-pt-pb)*z[0]/100);
+      s+='<g><title>'+rotBucket(b.k,iv)+' · '+z[3]+': '+fmt1(z[0])+'% ('+z[4]+' de '+z[5]+')</title><path d="M'+z[2].toFixed(1)+' '+(H-pb)+'V'+(H-pb-h+4).toFixed(1)+'Q'+z[2].toFixed(1)+' '+(H-pb-h).toFixed(1)+' '+(z[2]+4).toFixed(1)+' '+(H-pb-h).toFixed(1)+'H'+(z[2]+bw-4).toFixed(1)+'Q'+(z[2]+bw).toFixed(1)+' '+(H-pb-h).toFixed(1)+' '+(z[2]+bw).toFixed(1)+' '+(H-pb-h+4).toFixed(1)+'V'+(H-pb)+'Z" fill="'+z[1]+'"/>';
+      if(n<=12)s+='<text x="'+(z[2]+bw/2).toFixed(1)+'" y="'+(H-pb-h-6).toFixed(1)+'" text-anchor="middle" class="vl">'+Math.round(z[0])+'</text>';
+      s+='</g>';});
+    if(i%passo===0)s+='<text x="'+cx.toFixed(1)+'" y="'+(H-pb+17)+'" text-anchor="middle" class="ax">'+rotBucket(b.k,iv)+'</text><text x="'+cx.toFixed(1)+'" y="'+(H-pb+31)+'" text-anchor="middle" class="ax2">'+b.c.n+' rotas</text>';
+  });
+  var m1=METAS.uso,m2=METAS.assin;
+  s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(m1)+'" y2="'+y(m1)+'" stroke="#FFD9B0" stroke-width="1.6" stroke-dasharray="7 5"/><text x="'+(W-pr)+'" y="'+(y(m1)-6)+'" text-anchor="end" class="meta">Meta '+m1+'%</text>';
+  if(m2!==m1)s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(m2)+'" y2="'+y(m2)+'" stroke="#9DB7E8" stroke-width="1.6" stroke-dasharray="3 5"/><text x="'+(W-pr)+'" y="'+(y(m2)+16)+'" text-anchor="end" class="meta">Meta assinaturas '+m2+'%</text>';
+  return s+'</svg>';}
+function barraAd(rot,v,meta,txt,cor){return '<div class="pb-b"><span class="pb-bl">'+rot+'</span><div class="pb-bt"><i style="width:'+(v===null?0:Math.min(100,v))+'%;background:'+cor+'"></i><u style="left:'+meta+'%"></u></div><b>'+pctTxt(v)+'</b><em>'+txt+'</em></div>';}
+function aderPorOp(recs){
+  var ordem=['SUMARE','GRU','SJC','AGUDOS','SEM'],h='';
+  ordem.forEach(function(o){var rs=recs.filter(function(r){return r.operacao===o;});if(!rs.length)return;var c=aderCalc(rs,new Date());
+    h+='<div class="pb-op"><div class="pb-opn">'+(ABA_NOME[o]||NOP[o]||o)+'</div>'+
+      barraAd('Utilização',c.pUso,METAS.uso,c.fin+' de '+c.vn+' rotas finalizadas',C_USO)+
+      barraAd('Assinaturas',c.pAss,METAS.assin,c.ass+' de '+c.ent+' paradas entregues',C_ASS)+'</div>';});
+  return h||'<div class="empty">Sem rotas no período.</div>';}
+function aderMapa(recs,iv,met){
+  var bk=aderBuckets(recs,iv).slice(-12);if(!bk.length)return '<div class="empty">Sem rotas no período.</div>';
+  var meta=met==='uso'?METAS.uso:METAS.assin,ops=['SUMARE','GRU','SJC','AGUDOS','SEM'].filter(function(o){return recs.some(function(r){return r.operacao===o;});});
+  var val=function(c){return met==='uso'?c.pUso:c.pAss;},now=new Date();
+  var h='<div class="pb-hm-wrap"><table class="pb-hm"><thead><tr><th></th>'+bk.map(function(b){return '<th>'+rotBucket(b.k,iv)+'</th>';}).join('')+'<th>Total</th></tr></thead><tbody>';
+  ops.forEach(function(o){
+    h+='<tr><td>'+(ABA_NOME[o]||NOP[o]||o)+'</td>'+bk.map(function(b){var rs=b.recs.filter(function(r){return r.operacao===o;}),v=rs.length?val(aderCalc(rs,now)):null;
+      return '<td class="'+clsMeta(v,meta)+'" title="'+rotBucket(b.k,iv)+' · '+(ABA_NOME[o]||o)+'">'+(v===null?'—':Math.round(v)+'%')+'</td>';}).join('')+
+      (function(){var rs=recs.filter(function(r){return r.operacao===o;}),v=val(aderCalc(rs,now));return '<td class="'+clsMeta(v,meta)+'">'+(v===null?'—':Math.round(v)+'%')+'</td>';})()+'</tr>';});
+  var tot=val(aderCalc(recs,now));
+  h+='<tr class="pb-tot"><td>Todas</td>'+bk.map(function(b){var v=val(b.c);return '<td class="'+clsMeta(v,meta)+'">'+(v===null?'—':Math.round(v)+'%')+'</td>';}).join('')+'<td class="'+clsMeta(tot,meta)+'">'+(tot===null?'—':Math.round(tot)+'%')+'</td></tr></tbody></table></div>';
+  return h;}
+function aderHtml(per,iop,iv,met){
+  var A=S.ader;
+  var gerado=A&&A.gerado,aat=S.aatu&&S.aatu.msg?' · <span class="upd"><span class="'+(S.aatu.cls||'')+'">'+esc(S.aatu.msg)+'</span></span>':'';
+  var topo='<div class="pb-upd">'+(gerado?'Aderência lida em <b>'+esc(String(gerado).slice(8,10)+'/'+String(gerado).slice(5,7)+' '+String(gerado).slice(11,16))+'</b> ('+txtIdade(gerado)+')':'Aderência ainda não carregada')+aat+
+    '<button type="button" class="btn ghost" data-act="aderatu"'+(S.aatu&&S.aatu.busy?' disabled':'')+'>↻ Atualizar aderência</button></div>';
+  if(!A||!A.rotas)return {topo:topo,corpo:'<section class="pb-card"><h3>Aderência ao GM7Driver</h3><p class="sub">Utilização da ferramenta e assinaturas, por dia e por semana.</p><div class="empty">Os dados de aderência ainda não foram carregados. O robô lê o GM7 toda noite (23h30); para ver agora, toque em <b>↻ Atualizar aderência</b>.</div></section>'};
+  var hoje=hojeISO(),ini=isoMais(hoje,-(per-1)),ini0=isoMais(ini,-per),todas=Object.keys(A.rotas).map(function(k){return A.rotas[k];});
+  var sel=function(r){return iop==='TODAS'||r.operacao===iop;};
+  var recs=todas.filter(function(r){return r.data>=ini&&r.data<=hoje&&sel(r);}),ant=todas.filter(function(r){return r.data>=ini0&&r.data<ini&&sel(r);});
+  var now=new Date(),c=aderCalc(recs,now),cp=ant.length?aderCalc(ant,now):null;
+  var bkDia=aderBuckets(recs,'dia'),bk=iv==='semana'?aderBuckets(recs,'semana'):bkDia;
+  var serU=bkDia.filter(function(b){return b.c.pUso!==null;}).map(function(b){return {v:b.c.pUso};}),serA=bkDia.filter(function(b){return b.c.pAss!==null;}).map(function(b){return {v:b.c.pAss};});
+  var kp=function(t,v,meta,extra,spk){return kpiIx(t,v,pctTxt(v),'≥ '+meta+'%',v!==null&&v>=meta,extra,spk);};
+  var h='<div class="ix-kpis">'+
+    kp('Utilização · rotas finalizadas no GM7Driver',c.pUso,METAS.uso,deltaHtml(c.pUso,cp&&cp.pUso,'pts',true),spark(serU))+
+    kp('Início no app · rotas iniciadas',c.pIni,METAS.uso,deltaHtml(c.pIni,cp&&cp.pIni,'pts',true))+
+    kp('Assinaturas · paradas entregues assinadas',c.pAss,METAS.assin,deltaHtml(c.pAss,cp&&cp.pAss,'pts',true),spark(serA))+
+    '<div class="ixk"><span class="ixt">Volume lido no período</span><b>'+c.n+'</b><span class="dl nd">'+c.ini+' iniciadas · '+c.fin+' finalizadas (de '+c.vn+' vencidas)</span><span class="dl nd">'+c.ass+' assinaturas em '+c.ent+' paradas entregues</span><span class="ixm">Rotas MANDALOG</span></div></div>';
+  h+='<div class="pb-row"><section class="pb-card"><h3>Visão geral</h3><p class="sub">Últimos '+per+' dias · meta tracejada no anel</p><div class="pb-donuts">'+
+      donutIx('Utilização',c.pUso,METAS.uso,c.fin+' de '+c.vn+' rotas',corMeta(c.pUso,METAS.uso))+
+      donutIx('Início no app',c.pIni,METAS.uso,c.ini+' de '+c.n+' rotas',corMeta(c.pIni,METAS.uso))+
+      donutIx('Assinaturas',c.pAss,METAS.assin,c.ass+' de '+c.ent+' paradas',corMeta(c.pAss,METAS.assin))+
+    '</div></section>'+
+    '<section class="pb-card"><div class="ix-h"><h3>Aderência por '+(iv==='semana'?'semana':'dia')+'</h3></div><p class="sub">Percentual de utilização e de assinaturas'+(iv==='semana'?' (semana de segunda a domingo)':'')+'</p>'+
+      '<div class="pb-leg"><span><i style="background:'+C_USO+'"></i>Utilização (rota finalizada no GM7Driver)</span><span><i style="background:'+C_ASS+'"></i>Assinaturas (paradas entregues assinadas)</span><span><i class="m"></i>Meta</span></div>'+aderGrafico(bk,iv)+'</section></div>';
+  h+='<div class="pb-row2"><section class="pb-card"><h3>Por operação</h3><p class="sub">Mesmo período, com a meta marcada em cada barra</p>'+aderPorOp(recs)+'</section>'+
+    '<section class="pb-card"><div class="ix-h"><h3>Mapa de calor</h3><div class="chips" role="tablist" aria-label="Indicador do mapa">'+
+      [['ass','Assinaturas'],['uso','Utilização']].map(function(m){return '<button type="button" class="chip sm'+(met===m[0]?' on':'')+'" data-act="hm" data-hm="'+m[0]+'">'+m[1]+'</button>';}).join('')+'</div></div>'+
+      '<p class="sub">Operação × '+(iv==='semana'?'semana':'dia')+' (até 12 colunas mais recentes) · verde = meta, amarelo = até 10 pts abaixo, vermelho = crítico</p>'+aderMapa(recs,iv,met)+'</section></div>';
+  var avs=(A.avisos||[]);
+  h+='<p class="pb-nota">Utilização = rotas finalizadas no GM7Driver ÷ rotas programadas há mais de 24 h. Início no app = rotas iniciadas ÷ rotas já na hora de sair. Assinaturas = paradas entregues com assinatura ÷ paradas entregues. O GM7 não informa se o registro foi feito no aplicativo ou manualmente. Metas: '+METAS.uso+'% de utilização e '+METAS.assin+'% de assinaturas.'+(avs.length?' Aviso do robô: '+esc(avs.join(' '))+'':'')+'</p>';
+  return {topo:topo,corpo:h};
+}
+function indicadores(){
+  var per=S.per||30,iop=S.iop||'TODAS',iv=S.iv||'dia',met=S.hm||'ass';
+  var presentes={};
+  if(S.hist&&S.hist.rotas)Object.keys(S.hist.rotas).forEach(function(k){presentes[opDe(S.hist.rotas[k])]=1;});
+  if(S.ader&&S.ader.rotas)Object.keys(S.ader.rotas).forEach(function(k){presentes[S.ader.rotas[k].operacao]=1;});
+  var chip=function(act,attr,val,on,txt){return '<button type="button" class="chip sm'+(on?' on':'')+'" data-act="'+act+'" '+attr+'="'+val+'">'+txt+'</button>';};
+  var chipsPer=[7,15,30,60].map(function(d){return chip('per','data-per',d,per===d,d+' dias');}).join('');
+  var chipsIv=[['dia','Por dia'],['semana','Por semana']].map(function(m){return chip('iv','data-iv',m[0],iv===m[0],m[1]);}).join('');
+  var chipsOp=OPS.filter(function(o){return o[0]==='TODAS'||presentes[o[0]];}).map(function(o){return chip('iop','data-op',o[0],iop===o[0],o[1]);}).join('');
+  var ad=aderHtml(per,iop,iv,met);
+  return '<div class="ix"><div class="pb-slicer"><div class="pb-sl-row"><div class="pb-sl-g"><span>Período</span><div class="chips" role="tablist" aria-label="Período">'+chipsPer+'</div></div>'+
+    '<div class="pb-sl-g"><span>Visão</span><div class="chips" role="tablist" aria-label="Visão">'+chipsIv+'</div></div>'+
+    '<div class="pb-sl-g"><span>Operação</span><div class="chips" role="tablist" aria-label="Operação">'+chipsOp+'</div></div></div>'+
+    '<div class="pb-sl-row">'+ad.topo+'</div></div>'+
+    '<div class="pb-sec"><b>Aderência</b> ao GM7Driver</div>'+ad.corpo+
+    '<div class="pb-sec"><b>SLA</b> e prazos</div>'+slaIx(per,iop)+'</div>';
+}
 
-function agenda(){if(S.poll)clearInterval(S.poll);S.poll=setInterval(function(){if(S.view==='ok'){carrega();carregaPend();carregaHist();}},20000);}
+function agenda(){if(S.poll)clearInterval(S.poll);S.poll=setInterval(function(){if(S.view==='ok'){carrega();carregaPend();carregaHist();carregaAder();}},20000);}
 
 /* ---------- relatorio (PDF / Excel): um dia ou um periodo, gerado no proprio navegador ---------- */
 var LIBS={pdf:['https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'],
@@ -1109,7 +1283,7 @@ root.addEventListener('click',function(ev){var b=ev.target.closest('[data-act]')
     S.cons.data=cp==='ontem'?isoMais(hc,-1):(cp==='semanaant'?isoMais(hc,-7):hc);S.cons.res=null;S.cons.msg='';render();return;}
   if(ac==='consgo'){consPedir();return;}
   if(ac==='conspdf'){consPdf();return;}
-  if(ac==='sair'){pararAtu();consPararTimer();S.cons=null;S.atu=null;lsSet(LS_PASS,'');S.pass='';S.acoes=[];S.conflito=null;S.view='gate';S.err='';render();return;}
+  if(ac==='sair'){pararAtu();pararAder();S.aatu=null;S.ader=null;consPararTimer();S.cons=null;S.atu=null;lsSet(LS_PASS,'');S.pass='';S.acoes=[];S.conflito=null;S.view='gate';S.err='';render();return;}
   if(ac==='relabre'){S.rel=relNovo();render();return;}
   if(ac==='relfecha'){S.rel=null;render();return;}
   if(ac==='relop'&&S.rel){relLeCampos();S.rel.op=b.getAttribute('data-op')||'TODAS';S.rel.msg='';render();return;}
@@ -1125,7 +1299,10 @@ root.addEventListener('click',function(ev){var b=ev.target.closest('[data-act]')
   if(ac==='fop'){S.opf=b.getAttribute('data-op')||'TODAS';render();return;}
   if(ac==='fsit'){S.sit=b.getAttribute('data-sit')||'TODAS';render();return;}
   if(ac==='cft'){var ct=b.getAttribute('data-tipo')||'';S.cft=S.cft===ct?'':ct;render();return;}
-  if(ac==='per'){S.per=parseInt(b.getAttribute('data-per'),10)||7;render();return;}
+  if(ac==='aderatu'){pedirAderencia();return;}
+  if(ac==='iv'){S.iv=b.getAttribute('data-iv')==='semana'?'semana':'dia';if(S.iv==='semana'&&(S.per||30)<14)S.per=30;render();return;}
+  if(ac==='hm'){S.hm=b.getAttribute('data-hm')==='uso'?'uso':'ass';render();return;}
+  if(ac==='per'){S.per=parseInt(b.getAttribute('data-per'),10)||30;render();return;}
   if(ac==='iop'){S.iop=b.getAttribute('data-op')||'TODAS';render();return;}
   if(ac==='aba'){S.anim=true;S.aba=b.getAttribute('data-aba')||'lanc';lsSet(LS_ABA,S.aba);render();window.scrollTo(0,0);return;}
   if(ac==='manter'&&S.conflito){tratAdd(S.conflito.id);S.conflito=null;S.msg='Mantido como estava. Nada foi alterado.';S.msgOk=true;render();return;}
@@ -1137,7 +1314,7 @@ root.addEventListener('change',function(ev){if(S.cons&&ev.target.id==='consData'
   if(S.rel&&/^rel(Data|De|Ate)$/.test(ev.target.id||'')){relLeCampos();S.rel.msg='';}});
 root.addEventListener('submit',function(ev){
   ev.preventDefault();var id=ev.target.id;
-  if(id==='gateForm'){var v=document.getElementById('pw').value;if(!v)return;S.pass=v;S.err='';lsSet(LS_PASS,v);S.view='ok';render();carrega();carregaPend();carregaHist();agenda();return;}
+  if(id==='gateForm'){var v=document.getElementById('pw').value;if(!v)return;S.pass=v;S.err='';lsSet(LS_PASS,v);S.view='ok';render();carrega();carregaPend();carregaHist();carregaAder();agenda();return;}
   guarda();
   if(id==='lancarForm'){
     var plano=document.getElementById('pPlano').value.trim(),mot=document.getElementById('pMot').value.trim(),placa=document.getElementById('pPlaca').value.trim().toUpperCase();
@@ -1187,7 +1364,7 @@ root.addEventListener('submit',function(ev){
 });
 
 S.pass=lsGet(LS_PASS);S.aba=lsGet(LS_ABA)||'lanc';
-if(S.pass){S.view='ok';render();carrega();carregaPend();carregaHist();agenda();}else render();
+if(S.pass){S.view='ok';render();carrega();carregaPend();carregaHist();carregaAder();agenda();}else render();
 })();
 </script>
 </body>
