@@ -415,7 +415,7 @@ function confItens(op){var c=S.pend&&S.pend.conferencia;if(!c||!c.itens)return [
 function confBreak(op){var m={};confItens(op).forEach(function(x){m[x.tipo]=(m[x.tipo]||0)+1;});var k=Object.keys(m);return k.length?k.map(function(t){var n=CF_ROT[t]||t;return m[t]+' '+n.charAt(0).toLowerCase()+n.slice(1);}).join(' · '):'tudo conferido';}
 function confOk(){var c=S.pend&&S.pend.conferencia;return !!(c&&c.ok);}
 /* metas (SLA do cliente: finalizar no mesmo dia da saída = 24 h). Ajuste aqui se a meta mudar. */
-var METAS={sla:95,tempo:18,semMov:2,naoIni:0,estouradas:0,uso:97,assin:97};   /* uso e assin: metas definidas pelo Carlos em 2026-12-21 (97%) */
+var METAS={sla:97,tempo:18,semMov:2,naoIni:0,estouradas:0,uso:97,assin:97};   /* uso e assin: metas definidas pelo Carlos em 2026-12-21 (97%) */
 function contaPend(lista){var c={total:lista.length,estouradas:0,alerta:0,prazo:0,semMov:0,naoIni:0};lista.forEach(function(i){
   if(i.faixa==='estourada')c.estouradas++;else if(i.faixa==='alerta')c.alerta++;else c.prazo++;
   if(i.sem_movimento)c.semMov++;if(i.tipo==='nao_iniciada')c.naoIni++;});return c;}
