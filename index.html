@@ -797,6 +797,11 @@ function aderHtml(per,iop,iv,met,rng){
     '</div></section>'+
     '<section class="pb-card"><div class="ix-h"><h3>Aderência por '+(iv==='semana'?'semana':'dia')+'</h3></div><p class="sub">Percentual de utilização e de assinaturas'+(iv==='semana'?' (semana de segunda a domingo)':'')+'</p>'+
       '<div class="pb-leg"><span><i style="background:'+C_USO+'"></i>Utilização (rota finalizada no GM7Driver)</span><span><i style="background:'+C_ASS+'"></i>Assinaturas (paradas entregues assinadas)</span><span><i class="m"></i>Meta</span></div>'+aderGrafico(bk,iv)+'</section></div>';
+  var agoraN=new Date(),naoIni=recs.filter(function(r){return !r.iniciada&&dtLocal(r.ref)<=agoraN;}).sort(function(a,b){return String(a.ref)<String(b.ref)?-1:1;});
+  h+='<section class="pb-card"><h3>Rotas não iniciadas no app · '+naoIni.length+'</h3><p class="sub">'+(rng?fmtDMA(rng.de)+' a '+fmtDMA(rng.ate):'Últimos '+per+' dias')+' · rotas MANDALOG que já deviam ter saído e não têm início registrado no GM7Driver</p>'+
+    (naoIni.length?'<div class="cons-scroll"><table class="cf-tab"><thead><tr><th>Operação</th><th>Plano</th><th>Saída prevista</th><th>Atraso</th><th>Situação</th></tr></thead><tbody>'+
+      naoIni.map(function(r){var h0=(agoraN-dtLocal(r.ref))/3600000;return '<tr><td data-r="Operação">'+esc(NOP[r.operacao]||r.operacao||'')+'</td><td><span class="pn">'+esc(r.plano)+'</span> '+btnCopia(r.plano)+'</td><td data-r="Saída prevista">'+esc(fmtDH(r.ref))+'</td><td data-r="Atraso">'+(h0>=48?Math.floor(h0/24)+' dias':Math.round(h0)+' h')+'</td><td><span class="badge '+(h0>=24?'err':'ign')+'">'+(r.finalizada?'Finalizada sem início registrado':'Não iniciada')+'</span></td></tr>';}).join('')+'</tbody></table></div>':
+      '<div class="empty">✔ Todas as rotas do período foram iniciadas.</div>')+'</section>';
   h+='<div class="pb-row2"><section class="pb-card"><h3>Por operação</h3><p class="sub">Mesmo período, com a meta marcada em cada barra</p>'+aderPorOp(recs)+'</section>'+
     '<section class="pb-card"><div class="ix-h"><h3>Mapa de calor</h3><div class="chips" role="tablist" aria-label="Indicador do mapa">'+
       [['ass','Assinaturas'],['uso','Utilização']].map(function(m){return '<button type="button" class="chip sm'+(met===m[0]?' on':'')+'" data-act="hm" data-hm="'+m[0]+'">'+m[1]+'</button>';}).join('')+'</div></div>'+
