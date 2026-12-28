@@ -1209,9 +1209,9 @@ function andamento(){
 }
 /* ---------- reentregas: NFs nao entregues, lancadas pelo cliente como reentrega para outro dia ---------- */
 function reentregas(off){
-  return '<section class="card"><h2>Reentregas</h2><p class="hint">Notas que não foram entregues e que o cliente lançou como reentrega. Cole <b>uma NF por linha, com a senha ao lado</b> (<span class="mono">NF;senha</span>). O robô copia cliente e cidade da primeira entrega, na própria aba, e cria uma linha nova com STATUS = REENTREGA e a senha (Sumaré e Agudos: coluna COMPLEMENTO; GRU e SJC: coluna SENHAS).</p>'+
+  return '<section class="card"><h2>Reentregas</h2><p class="hint">Notas que não foram entregues e que o cliente lançou como reentrega. Cole <b>uma NF por linha, com a senha ao lado</b> (<span class="mono">NF;senha</span>). O robô busca cada NF no GM7 e usa o <b>plano da rota nova</b> (informe só data, motorista, placa e perfil). Cliente e cidade são copiados da linha anterior da NF (no GRU vêm do GM7). Cria uma linha nova com STATUS = REENTREGA e a senha (Sumaré e Agudos: coluna COMPLEMENTO; GRU e SJC: coluna SENHAS).</p>'+
     '<form id="reentForm"><div class="grid">'+
-    '<label>Nº do plano<input id="ePlano" class="mono" inputmode="numeric" placeholder="plano novo, ex.: 6103333346" maxlength="40" required></label>'+
+    '<label>Nº do plano (opcional)<input id="ePlano" class="mono" inputmode="numeric" placeholder="em branco = busca no GM7" maxlength="40"></label>'+
     '<label>Data de saída<input id="eData" type="date" value="'+esc(S.edata)+'" required></label>'+
     '<label>Motorista<input id="eMot" placeholder="nome e sobrenome" maxlength="80" required></label>'+
     '<label>Placa<input id="ePlaca" class="mono" placeholder="ABC1D23" maxlength="8" required></label>'+
@@ -1360,7 +1360,7 @@ root.addEventListener('submit',function(ev){
     var nfs=leNfs(document.getElementById('eNfs').value);
     function e3(m){S.msg3=m;S.msg3Ok=false;render();}
     if(!aba5)return e3('Escolha a operação pelos botões Café Sumaré, Café GRU, Café SJC ou Café Agudos.');
-    if(!/^[A-Za-z0-9._\- ]{3,40}$/.test(pl5))return e3('Número do plano inválido.');
+    if(pl5&&!/^[A-Za-z0-9._\- ]{3,40}$/.test(pl5))return e3('Número do plano inválido.');
     if(!/^\d{4}-\d{2}-\d{2}$/.test(dt5))return e3('Escolha a data de saída.');
     if(mo5.length<3)return e3('Informe o motorista.');
     if(!/^[A-Z]{3}-?[0-9][A-Z0-9][0-9]{2}$/.test(pc5))return e3('Placa inválida (ex.: ABC1D23).');
@@ -1370,7 +1370,7 @@ root.addEventListener('submit',function(ev){
     if(!nfs.itens.length)return e3('Informe ao menos uma NF.');
     if(nfs.itens.length>100)return e3('No máximo 100 NFs por pedido.');
     S.edata=dt5;
-    if(!confirm('Lançar '+nfs.itens.length+' NF(s) como REENTREGA na aba '+ABA_NOME[aba5]+'?\nPlano '+pl5+' · saída '+dt5.split('-').reverse().join('/')+'\nMotorista '+mo5+' · placa '+pc5+' · perfil '+pf5+'\n\nO robô cria uma linha nova para cada NF, com os dados da primeira entrega.'))return;
+    if(!confirm('Lançar '+nfs.itens.length+' NF(s) como REENTREGA na aba '+ABA_NOME[aba5]+'?\nPlano '+(pl5||'da rota nova no GM7')+' · saída '+dt5.split('-').reverse().join('/')+'\nMotorista '+mo5+' · placa '+pc5+' · perfil '+pf5+'\n\nO robô busca cada NF no GM7 e cria uma linha nova. NF sem rota nova no GM7 não é lançada e aparece no resultado.'))return;
     enviar('reentrega',{plano:pl5,aba:aba5,data:dt5,motorista:mo5,placa:pc5,perfil:pf5,itens:nfs.itens},true);return;}
   if(id==='impForm'){
     var p4=document.getElementById('iPlano').value.trim();
