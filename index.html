@@ -1209,7 +1209,7 @@ function andamento(){
 }
 /* ---------- reentregas: NFs nao entregues, lancadas pelo cliente como reentrega para outro dia ---------- */
 function reentregas(off){
-  return '<section class="card"><h2>Reentregas</h2><p class="hint">Notas que não foram entregues e que o cliente lançou como reentrega. Cole <b>uma NF por linha, com a senha ao lado</b> (<span class="mono">NF;senha</span>). O robô busca cada NF no GM7 e usa o <b>plano atrelado à NF</b> (informe só data, motorista, placa e perfil). Cliente e cidade são copiados da linha anterior da NF (no GRU vêm do GM7). Cria uma linha nova com STATUS = REENTREGA e a senha (Sumaré e Agudos: coluna COMPLEMENTO; GRU e SJC: coluna SENHAS).</p>'+
+  return '<section class="card"><h2>Reentregas</h2><p class="hint">Notas que não foram entregues e que o cliente lançou como reentrega. Cole <b>uma NF por linha, com a senha ao lado</b> (<span class="mono">NF;senha</span>). O robô busca cada NF no GM7 e usa o <b>plano atrelado à NF</b> (informe só data, motorista, placa e perfil). Cliente e cidade são copiados da linha anterior da NF; se ela não estiver na aba (e no GRU), vêm do GM7. Cria uma linha nova com STATUS = REENTREGA e a senha (Sumaré e Agudos: coluna COMPLEMENTO; GRU e SJC: coluna SENHAS).</p>'+
     '<form id="reentForm"><div class="grid">'+
     '<label>Nº do plano (opcional)<input id="ePlano" class="mono" inputmode="numeric" placeholder="em branco = busca no GM7" maxlength="40"></label>'+
     '<label>Data de saída<input id="eData" type="date" value="'+esc(S.edata)+'" required></label>'+
