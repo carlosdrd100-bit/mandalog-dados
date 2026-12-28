@@ -1209,7 +1209,7 @@ function andamento(){
 }
 /* ---------- reentregas: NFs nao entregues, lancadas pelo cliente como reentrega para outro dia ---------- */
 function reentregas(off){
-  return '<section class="card"><h2>Reentregas</h2><p class="hint">Notas que não foram entregues e que o cliente lançou como reentrega. Cole <b>uma NF por linha, com a senha ao lado</b> (<span class="mono">NF;senha</span>). O robô busca cada NF no GM7 e usa o <b>plano da rota nova</b> (informe só data, motorista, placa e perfil). Cliente e cidade são copiados da linha anterior da NF (no GRU vêm do GM7). Cria uma linha nova com STATUS = REENTREGA e a senha (Sumaré e Agudos: coluna COMPLEMENTO; GRU e SJC: coluna SENHAS).</p>'+
+  return '<section class="card"><h2>Reentregas</h2><p class="hint">Notas que não foram entregues e que o cliente lançou como reentrega. Cole <b>uma NF por linha, com a senha ao lado</b> (<span class="mono">NF;senha</span>). O robô busca cada NF no GM7 e usa o <b>plano atrelado à NF</b> (informe só data, motorista, placa e perfil). Cliente e cidade são copiados da linha anterior da NF (no GRU vêm do GM7). Cria uma linha nova com STATUS = REENTREGA e a senha (Sumaré e Agudos: coluna COMPLEMENTO; GRU e SJC: coluna SENHAS).</p>'+
     '<form id="reentForm"><div class="grid">'+
     '<label>Nº do plano (opcional)<input id="ePlano" class="mono" inputmode="numeric" placeholder="em branco = busca no GM7" maxlength="40"></label>'+
     '<label>Data de saída<input id="eData" type="date" value="'+esc(S.edata)+'" required></label>'+
@@ -1370,7 +1370,7 @@ root.addEventListener('submit',function(ev){
     if(!nfs.itens.length)return e3('Informe ao menos uma NF.');
     if(nfs.itens.length>100)return e3('No máximo 100 NFs por pedido.');
     S.edata=dt5;
-    if(!confirm('Lançar '+nfs.itens.length+' NF(s) como REENTREGA na aba '+ABA_NOME[aba5]+'?\nPlano '+(pl5||'da rota nova no GM7')+' · saída '+dt5.split('-').reverse().join('/')+'\nMotorista '+mo5+' · placa '+pc5+' · perfil '+pf5+'\n\nO robô busca cada NF no GM7 e cria uma linha nova. NF sem rota nova no GM7 não é lançada e aparece no resultado.'))return;
+    if(!confirm('Lançar '+nfs.itens.length+' NF(s) como REENTREGA na aba '+ABA_NOME[aba5]+'?\nPlano '+(pl5||'o da NF no GM7')+' · saída '+dt5.split('-').reverse().join('/')+'\nMotorista '+mo5+' · placa '+pc5+' · perfil '+pf5+'\n\nO robô busca cada NF no GM7 e cria uma linha nova. NF sem plano no GM7 não é lançada e aparece no resultado.'))return;
     enviar('reentrega',{plano:pl5,aba:aba5,data:dt5,motorista:mo5,placa:pc5,perfil:pf5,itens:nfs.itens},true);return;}
   if(id==='impForm'){
     var p4=document.getElementById('iPlano').value.trim();
