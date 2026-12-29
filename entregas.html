@@ -61,7 +61,7 @@ button.wa,button.wa:hover{background:linear-gradient(135deg,#22c55e,#128c4a);bor
 button.menor{min-height:30px;font-size:12px;padding:0 10px;border-radius:9px}
 main.largo{max-width:960px}
 #abas{grid-template-columns:repeat(2,1fr)}
-@media (min-width:600px){#abas{grid-template-columns:repeat(5,1fr)}}
+@media (min-width:600px){#abas{grid-template-columns:repeat(3,1fr)}main.largo #abas{grid-template-columns:repeat(6,1fr)}}
 button.copiar{min-height:26px;font-size:11.5px;padding:0 9px;border-radius:8px;vertical-align:middle}
 .perfil{display:inline-block;background:#fff;color:#000;font-weight:800;font-size:14px;border-radius:8px;padding:2px 10px}
 .card p{margin:8px 0}
@@ -132,6 +132,12 @@ td.tl{text-align:left;white-space:normal;min-width:90px}td.bom{color:#4ade80;fon
 .onl{margin:6px 0 12px}.onl button.onb{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;font-size:14px;font-weight:800}.onl i.pt{width:10px;height:10px;border-radius:50%;background:#00b368;box-shadow:0 0 0 4px rgba(0,179,104,.25);display:inline-block}.onl table{margin-top:8px}.onl .sem{color:#ff8a00;font-weight:800}
 .pg-g span{position:sticky;left:14px}.pg-top button{min-height:38px;padding:0 14px;font-size:13px;font-weight:800}.pg-top .sp{flex:1}@media (max-width:700px){.pg-a{flex-basis:112px;padding:8px 8px}.pg-b{flex-basis:104px;left:112px;padding:8px 8px;font-size:13px}.pg-in{width:auto!important}}
 @keyframes pisca{0%{background:#ff1f3d;box-shadow:0 0 26px 8px rgba(255,31,61,.85)}50%{background:#5a0a18;box-shadow:0 0 0 0 rgba(255,31,61,0)}}@media (prefers-reduced-motion:reduce){.sirene-bt{animation:none}}
+:root{--verm:#ff4d67;--amb:#ffb020;--azul:#5b95ff;--verde:#2fcf86}
+#ret{color:var(--txt)}#ret select{display:block;width:100%;height:46px;font:600 15px var(--f);color:var(--txt);background:#141b36;border:1px solid var(--lin);border-radius:14px;padding:0 12px;margin-top:6px;color-scheme:dark}#ret label{text-transform:none;letter-spacing:0;font-size:12.5px}
+#ret[hidden]{display:none}
+#ret button{min-height:42px;font:700 14px var(--f);color:var(--txt);background:var(--sup);border:1px solid var(--lin);border-radius:12px;padding:0 15px;cursor:pointer}#ret button:hover{background:rgba(255,255,255,.11)}#ret button:focus-visible{outline:2px solid #fff;outline-offset:2px}#ret button.pri{background:#ff6a13;border-color:#ff6a13;color:#1c0a00}#ret button.pri:hover{background:#ff8237}#ret button.wa{background:#1fae58;border-color:#1fae58;color:#031a0c}#ret button.wa:hover{background:#2bc469}#ret button.leve{min-height:34px;font-size:13px;padding:0 11px;color:var(--sub)}#ret .ln{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#ret #rt-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;margin:0 0 14px}#ret #rt-kpis button{display:block;text-align:left;padding:11px 13px;min-height:78px}#ret #rt-kpis button.on{border-color:#fff;background:rgba(255,255,255,.13)}#ret #rt-kpis b{display:block;font-size:27px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}#ret #rt-kpis span{font-size:12.5px;color:var(--sub);font-weight:600}#ret .nf{background:var(--sup);border:1px solid var(--lin);border-radius:16px;padding:14px;margin:0 0 10px}#ret .nf.crit{border-color:var(--verm);background:rgba(255,77,103,.09)}#ret .nf .cab{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:6px}#ret .num{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}#ret .selo{border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:800;color:#10152b;background:var(--sub)}#ret .selo.verm{background:var(--verm)}#ret .selo.amb{background:var(--amb)}#ret .selo.azul{background:var(--azul)}#ret .selo.verde{background:var(--verde)}#ret .dias{margin-left:auto;font-weight:800;font-size:14px}#ret .crit .dias{color:#ff9aa8}#ret .nf p{margin:3px 0;font-size:14px}#ret .nf .i{color:var(--sub);font-size:13px}#ret .alerta{color:#ffc58a;font-weight:700}#ret .passos{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:11px 0;font-size:12px;color:var(--sub);list-style:none;padding:0}#ret .passos li{border-top:4px solid rgba(148,163,205,.25);padding-top:5px}#ret .passos li.ok{border-color:var(--verde);color:var(--txt)}#ret .passos li.ag{border-color:var(--amb);color:var(--txt);font-weight:700}#ret details{margin-top:9px;font-size:13px;color:var(--sub)}#ret summary{cursor:pointer;font-weight:700}#ret details ol{margin:6px 0 0;padding-left:20px}#ret dialog{border:1px solid var(--lin);border-radius:16px;background:#121a33;color:var(--txt);padding:18px;max-width:440px;width:94%}#ret dialog::backdrop{background:rgba(0,0,0,.65)}#ret dialog h2{margin:0 0 4px;font-size:18px}#ret dialog label{margin-top:11px}#ret .erro{color:#ff9aa8;font-weight:700;font-size:13px;min-height:19px;margin:9px 0}#ret #rt-fb{min-height:21px;margin:8px 0;font-size:13.5px;font-weight:700;color:#7ee2a8}#ret .vazio{padding:26px;text-align:center;color:var(--sub);border:1px dashed var(--lin);border-radius:14px}#ret textarea{width:100%;height:190px;background:#0d1329;color:var(--txt);border:1px solid var(--lin);border-radius:12px;padding:10px;font:13px/1.45 var(--f)}#ret input[type=file]{height:auto;padding:9px}#ret .fgr{display:block;max-width:100%;max-height:60vh;border-radius:10px;margin:10px 0;background:#fff}#ret #rt-fv .fgr{max-height:190px}#ret .mini{display:inline-flex;align-items:center;gap:8px;margin:7px 0 0;padding:4px 11px 4px 5px}#ret .mini img{width:34px;height:34px;object-fit:cover;border-radius:7px}#ret [hidden]{display:none!important}#ret .env{background:var(--sup);border:1px solid var(--lin);border-radius:16px;padding:13px 14px;margin:14px 0;color:var(--txt)}#ret .env summary{font-size:16px;font-weight:800}#ret .grande{flex:1 1 100%;min-height:50px;font-size:15px}#ret #rt-tf{min-height:20px;margin:0 0 8px;font-weight:700;color:#7ee2a8}#ret #rt-tv img{width:100%;border-radius:14px;display:block;margin-bottom:10px}#ret button:disabled{opacity:.45;cursor:not-allowed}
+
+@media (max-width:520px){#ret .passos{grid-template-columns:1fr 1fr}#ret .dias{margin-left:0;width:100%}#ret .nf .ln button{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -155,6 +161,21 @@ td.tl{text-align:left;white-space:normal;min-width:90px}td.bom{color:#4ade80;fon
 <div id="topo"></div>
 <div id="ver"></div>
 <div id="conteudo"></div>
+<section id="ret" hidden aria-label="Retornos em aberto">
+<p class="st">Cada NF não entregue, a partir de 29/12/2026, fica aqui até ter senha, devolução no CD e comprovante. Sem a senha da 3C o CD não recebe, e a carga continua com o motorista.</p>
+<p class="st" id="rt-st" role="status"></p>
+<div class="avisos" id="rt-sem" hidden></div>
+<label style="margin-bottom:12px">Buscar NF, plano, cliente ou motorista<input id="rt-busca" type="search" autocomplete="off"></label>
+<div id="rt-kpis"></div>
+<div class="ln"><button type="button" data-a="ler">Atualizar retornos</button><button type="button" data-a="relacao">Resumo interno para o WhatsApp</button><button type="button" data-a="enviei" id="rt-env"></button></div>
+<details class="env" id="rt-tenv"><summary>Enviar tratativas à 3C</summary><div class="grade" style="margin:10px 0"><label>NFs com saída em<input id="rt-td" type="date"></label></div>
+<div class="ln"><button type="button" class="wa grande" id="rt-twa">Enviar tratativas à 3C (WhatsApp)</button><button type="button" id="rt-tww">WhatsApp Web (computador sem o app)</button><button type="button" id="rt-tbx">Baixar imagem</button><button type="button" id="rt-tms">Copiar mensagem padrão</button><button type="button" id="rt-ttx" data-a="trata">Lista em texto</button></div>
+<p class="st" style="margin:8px 0">O botão verde abre o compartilhamento: escolha <b>WhatsApp</b> e depois o grupo.</p><p id="rt-tf" role="status"></p><div id="rt-tv"></div></details>
+<p id="rt-fb" role="status"></p>
+<div id="rt-lista"></div>
+<dialog id="rt-dlg" aria-labelledby="rt-dt"><form id="rt-df" novalidate><h2 id="rt-dt"></h2><p class="st" id="rt-ds"></p><div id="rt-dc"></div><p class="erro" id="rt-de" role="alert"></p><div class="ln"><button type="submit" class="pri" id="rt-dok">Salvar</button><button type="button" data-a="fechar">Cancelar</button></div></form></dialog>
+<dialog id="rt-dfoto" aria-labelledby="rt-fft"><h2 id="rt-fft"></h2><img id="rt-ffi" class="fgr" alt="Foto da nota assinada"><button type="button" data-a="ffoto">Fechar</button></dialog>
+</section>
 <dialog id="dlg"><form method="dialog" id="dlgf"><h2>Plano impactado</h2><p>Plano <b id="dlgpl"></b>: alocado no GM7, mas não carregado. Ele sai das rotas sem login e dos números do cliente.</p><label>Motivo<select id="mot"><option value="">Escolha o motivo…</option></select></label><label id="lmotx" hidden>Descreva<input id="motx" maxlength="100" autocomplete="off"></label><p class="st bad" id="dlge"></p><div class="ln"><button type="button" id="dlgok" class="principal">Marcar impactado</button><button type="button" id="dlgno">Cancelar</button></div></form></dialog>
 </main>
 <script>
@@ -588,15 +609,18 @@ function tela(){
   clearTimeout(S.pt);S.pt=setTimeout(prefetch,600);
   $('ver').innerHTML='';$('conteudo').innerHTML='';$('topo').innerHTML='';
   $('cal').innerHTML='';
-  if(!S.dados&&S.aba!=='historico'){$('abas').innerHTML='';$('ops').innerHTML='';$('busca').innerHTML='';return;}
+  document.getElementById('ret').hidden=S.aba!=='retornos';
+  if(!S.dados&&S.aba!=='historico'&&S.aba!=='retornos'){$('abas').innerHTML='';$('ops').innerHTML='';$('busca').innerHTML='';return;}
   $('cal').innerHTML=barraCal();
   atualizaSac();
-  $('abas').innerHTML=botao('data-aba="cliente"','Resumo do cliente',S.aba==='cliente'?'on':'')+botao('data-aba="rotas"','Progresso de rota',S.aba==='rotas'?'on':'')+botao('data-aba="pend"','Não finalizadas',S.aba==='pend'?'on':'')+botao('data-aba="interno"','Interno (gestão)',S.aba==='interno'?'on':'')+botao('data-aba="historico"','Histórico (KPIs)',S.aba==='historico'?'on':'');
+  $('abas').innerHTML=botao('data-aba="cliente"','Resumo do cliente',S.aba==='cliente'?'on':'')+botao('data-aba="rotas"','Progresso de rota',S.aba==='rotas'?'on':'')+botao('data-aba="pend"','Não finalizadas',S.aba==='pend'?'on':'')+botao('data-aba="retornos"','Retornos em aberto',S.aba==='retornos'?'on':'')+botao('data-aba="interno"','Interno (gestão)',S.aba==='interno'?'on':'')+botao('data-aba="historico"','Histórico (KPIs)',S.aba==='historico'?'on':'');
   $('ops').innerHTML=botao('data-op=""','Todas',S.op?'':'on')+OPS.map(function(o){return botao('data-op="'+o[0]+'"',o[1],S.op===o[0]?'on':'');}).join('');
-  document.querySelector('main').className=(S.aba==='historico'||S.aba==='rotas')?'largo':'';
+  document.querySelector('main').className=(S.aba==='historico'||S.aba==='rotas'||S.aba==='retornos')?'largo':'';
   if(S.aba!=='rotas')$('busca').innerHTML='';
   else if(!$('q'))$('busca').innerHTML='<label style="margin-bottom:10px">Código (plano, motorista ou placa)<input id="q" autocomplete="off" value="'+esc(S.busca)+'"></label>';
   if(S.aba==='historico'){telaHistorico();return;}
+  if(S.aba==='retornos'){RETORNOS.abrir(S.abaAnt!=='retornos');S.abaAnt='retornos';return;}
+  S.abaAnt=S.aba;
   if(!daOp().length){$('conteudo').innerHTML='<p class="st">Nenhuma rota na roteirização em '+dmy(S.dados.data)+(S.op?' para '+nomeOp(S.op):'')+'.</p>';return;}
   if(S.aba==='pend'){telaPend();return;}
   if(S.aba!=='rotas'){$('topo').innerHTML=conferir(daOp())+(S.aba==='cliente'?painelEnvios(daOp()):'')+acoes(S.aba)+(S.aba==='interno'?listaPlanos(daOp()):'');mostrar(canvasDe(S.aba));}
@@ -1183,6 +1207,190 @@ document.querySelector('main').addEventListener('change',function(ev){var id=ev.
   if(ev.target.hasAttribute&&ev.target.hasAttribute('data-meta')){var mm=metas(),vv=parseFloat(String(ev.target.value).replace(',','.'));if(isFinite(vv)){mm[ev.target.getAttribute('data-meta')]=Math.min(100,Math.max(0,vv));gravarMetas(mm);}return tela();}
 if(ev.target.classList&&ev.target.classList.contains('obs'))salvarObs(ev.target);});
 document.querySelector('main').addEventListener('input',function(ev){if(ev.target.id==='q'){S.busca=ev.target.value;S.pgX=null;$('conteudo').innerHTML=cartoesRotas();posProgresso();}else if(ev.target.id==='pgHora'){S.pgHora=ev.target.checked;S.pgX=null;$('conteudo').innerHTML=cartoesRotas();posProgresso();}else if(ev.target.id==='hfiltro'){H.filtro=ev.target.value;telaHistorico();}});
+/* ---------- RETORNOS EM ABERTO: ciclo da NF não entregue até a senha, a devolução no CD e o comprovante ---------- */
+var RETORNOS=(function(){
+var CAMPOS=['nc','rel','ped','dest','rec','cond','comp','fim'],H=3600000,D=24*H,PRAZO=24,B=[],filtro='abertas',alvo=null,semMot=[],ultimo='',sincEm=0,lidoEm=0,ocupado=false;
+var $=function(i){return document.getElementById('rt-'+i);};
+function quem(){return document.getElementById('nome').value.trim();}
+function opn(){return S.op?nomeOp(S.op):'';}
+function p2(n){return ('0'+n).slice(-2);}
+function dm(ms){var d=new Date(ms);return p2(d.getDate())+'/'+p2(d.getMonth()+1);}
+function dh(ms){var d=new Date(ms);return dm(ms)+' às '+p2(d.getHours())+'h'+p2(d.getMinutes());}
+function iso(ms){var d=new Date(ms);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
+function isoDm(s){return s.slice(8,10)+'/'+s.slice(5,7);}
+function api(corpo){corpo.senha=document.getElementById('senha').value;
+  if(!corpo.senha)return Promise.reject(new Error('informe a senha de programação'));
+  return fetch(WORKER_URL+'/retornos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)})
+    .then(function(r){return r.json().then(function(j){if(!j.ok){var e=new Error(j.erro||('HTTP '+r.status));e.st=r.status;throw e;}return j;});},function(){throw new Error('sem conexão com a Cloudflare');});}
+/* a linha do banco vira o cartão da tela; "em" = 18h do dia da saída, para o alerta de 24h contar do fim do dia */
+function nota(l){var b=l.b,x={id:l.id,data:l.data,nf:l.nf,v:l.v,ant:l.volta,plano:b.plano,cli:b.cli,cid:b.cid,mot:b.mot||'não informado',placa:b.placa||'sem placa',op:OPS.some(function(o){return o[0]===b.op;})?nomeOp(b.op):b.op,motivo:b.motivo,gm:b.gm,em:new Date(l.data+'T18:00:00').getTime()};
+  CAMPOS.forEach(function(k){x[k]=l.m[k]==null?null:l.m[k];});x.nc=l.m.nc===false?false:!!b.nc;
+  x.log=[{t:x.em,d:1,q:'Painel',x:'Não entregue: '+b.motivo}].concat(l.log);return x;}
+function repete(){B.forEach(function(x){var d=B.filter(function(y){return y.nf===x.nf&&y.data>x.data;})[0];x.nota=d&&!x.fim?'Esta NF também consta não entregue na saída de '+isoDm(d.data)+'.':'';});}
+function carregar(sinc){
+  if(ocupado)return;ocupado=true;lidoEm=Date.now();if(!ultimo)$('st').textContent='Lendo os retornos…';
+  api({acao:'listar',sinc:!!sinc}).then(function(j){ocupado=false;if(sinc)sincEm=Date.now();if(j.semMotivo)semMot=j.semMotivo;
+    var t=JSON.stringify([j.notas,semMot]);$('st').className='st';$('st').textContent='Atualizado às '+horaAgora()+'. As marcações aparecem para todos que usam o painel.';
+    if(t!==ultimo){var primeira=!ultimo;ultimo=t;B=j.notas.map(nota);repete();if(primeira)dataPadrao();tela();}},
+  function(e){ocupado=false;$('st').className='st bad';$('st').textContent='Não atualizou: '+e.message+'.';});}
+function dataPadrao(){var o=iso(Date.now()-D),ds=B.map(function(x){return x.data;}).sort();$('td').value=ds.indexOf(o)>=0||!ds.length?o:ds[ds.length-1];}
+function trocar(l){B=B.map(function(x){return x.id===l.id?nota(l):x;});repete();ultimo='-';tela();}
+function falhou(e,onde){onde.textContent='Não salvou: '+e.message+'.';if(e.st===409)carregar(false);}
+function avisoMotivo(){var l=semMot.filter(function(a){return !S.op||a.op===S.op;});$('sem').hidden=!l.length;
+  $('sem').innerHTML=l.length?'<b>Fora do controle por falta de motivo</b><br>'+l.map(function(a){return isoDm(a.data)+' · '+esc(nomeOp(a.op))+': '+a.n+(a.n===1?' nota não finalizada':' notas não finalizadas');}).join('<br>')+'<br>Escreva o motivo na aba <b>Não finalizadas</b> desse dia para a nota entrar aqui.':'';}
+/* estado calculado, nunca digitado: assim ninguém tira a nota da lista só trocando um status */
+function est(x){
+  var agora=Date.now();
+  if(x.fim)return {k:'fim',t:'Encerrada',c:'verde',p:9};
+  if(x.nc){var at=agora-x.em>PRAZO*H;return {k:'nc',t:at?'Não carregada há mais de 24h':'Não carregada, reprogramar',c:at?'verm':'amb',p:at?0:3};}
+  if(!x.dest){var tarde=agora-x.em>PRAZO*H;
+    if(!x.ped)return {k:'pedir',t:tarde?(true?'Sem senha registrada há mais de 24h':'Senha não pedida há mais de 24h'):'Pedir senha à 3C',c:tarde?'verm':'amb',p:tarde?0:3};
+    return {k:'espera',t:tarde?'Sem senha há mais de 24h':'Aguardando senha da 3C',c:tarde?'verm':'amb',p:tarde?0:4};}
+  if(!x.rec){var par=agora-x.dest.t>PRAZO*H;return {k:'levar',t:par?(true?'Com senha, sem prova de devolução':'Com senha e não devolvida'):'Com senha, levar ao CD',c:par?'verm':'azul',p:par?0:5};}
+  if(!x.comp){var sem=agora-x.rec.t>PRAZO*H;return {k:'comp',t:sem?'Sem comprovante há mais de 24h':'Buscar comprovante na 3C',c:sem?'verm':'amb',p:sem?0:2};}
+  if(x.dest.k==='Reentrega')return x.dest.data<iso(agora)?{k:'vencida',t:x.dest.data?'Reentrega vencida':'Reentrega sem nova data',c:'verm',p:1}:{k:'prog',t:'Reentrega em '+isoDm(x.dest.data),c:'azul',p:6};
+  return {k:'dev',t:'Falta ou avaria a tratar',c:'amb',p:7};
+}
+function dias(x){return Math.round((new Date(iso(Date.now())+'T12:00:00')-new Date(x.data+'T12:00:00'))/D);}
+function parado(x){var d=dias(x);return d<1?'hoje':d+(d===1?' dia em aberto':' dias em aberto');}
+var F=[['abertas','Em aberto',function(e){return e.k!=='fim';}],['crit','Críticas',function(e){return e.c==='verm';}],['senha','Sem senha da 3C',function(e){return e.k==='pedir'||e.k==='espera';}],['levar','Com senha, devolver no CD',function(e){return e.k==='levar';}],['comp','Devolvidas, falta o comprovante',function(e){return e.k==='comp';}],['cd','Com comprovante, a concluir',function(e){return e.k==='vencida'||e.k==='prog'||e.k==='dev';}],['nc','Não carregadas, reprogramar',function(e){return e.k==='nc';}],['fim','Encerradas',function(e){return e.k==='fim';}]];
+function base(){var q=$('busca').value.trim().toLowerCase(),o=opn();return B.filter(function(x){return (!o||x.op===o)&&(!q||[x.nf,x.plano,x.cli,x.mot,x.placa].join(' ').toLowerCase().indexOf(q)>=0);});}
+function bt(a,nf,t,c){return '<button type="button" class="'+(c||'')+'" data-a="'+a+'" data-nf="'+esc(nf)+'">'+t+'</button>';}
+function passos(x){var f=[true,!!x.rel,!!x.dest,!!x.rec,!!x.comp],nada=x.fim&&!x.rec,ag=x.fim?-1:f.indexOf(false);
+  return '<ol class="passos">'+['Não entregue','Relação enviada','Senha da 3C','Devolvida no CD','Comprovante'].map(function(t,i){return '<li class="'+(f[i]?'ok':i===ag?'ag':'')+'">'+(f[i]?'✓ ':'')+t+(nada&&!f[i]?' (não se aplica)':'')+'</li>';}).join('')+'</ol>';}
+function cartaoNF(x){var e=est(x),crit=e.c==='verm',a='';
+  if(e.k==='nc')a=bt('repro',x.id,'Reprogramar ou cancelar','pri');
+  else if(e.k==='pedir')a=bt('pedi',x.id,'Pedi a senha','pri')+bt('dest',x.id,'Já tenho a senha');
+  else if(e.k==='espera')a=bt('dest',x.id,'Senha chegou','pri');
+  else if(e.k==='levar')a=bt('rec',x.id,'Registrar devolução no CD','pri')+bt('dest',x.id,'Mudar destino');
+  else if(e.k==='comp')a=bt('comp',x.id,'Peguei o comprovante','pri');
+  else if(e.k==='vencida')a=bt('dest',x.id,'Reprogramar','pri')+bt('fim',x.id,'Encerrar com prova');
+  else if(e.k!=='fim')a=bt('fim',x.id,'Encerrar com prova','pri')+bt('dest',x.id,'Mudar destino');
+  if(!x.fim&&!x.rec&&!x.nc)a+=bt('canhoto',x.id,'Foi entregue, tenho o canhoto');
+  return '<article class="nf'+(crit?' crit':'')+'"><div class="cab"><span class="num">NF '+esc(x.nf)+'</span><span class="selo '+e.c+'">'+esc(e.t)+'</span>'+(x.fim?'':'<span class="dias">'+parado(x)+'</span>')+'</div>'+
+    '<p><b>'+esc(x.cli)+'</b> · '+esc(x.cid)+'</p>'+(x.fim?'<p>'+esc(x.mot)+' · '+esc(x.placa)+'</p>':'<p>Carga: <b>'+(x.rec?'no CD':x.nc?'não saiu do CD (confirmar)':true?'local não confirmado · último motorista '+esc(x.mot)+' · '+esc(x.placa):'com '+esc(x.mot)+' · '+esc(x.placa))+'</b>'+(x.nc?'':x.dest?' · '+esc(x.dest.k)+', senha '+esc(x.dest.senha):' · sem senha')+'</p>')+'<p class="i">Plano '+esc(x.plano)+' · '+esc(x.op)+' · não entregue em '+dm(x.em)+' · '+esc(x.motivo)+(x.valor?' · R$ '+x.valor.toLocaleString('pt-BR',{minimumFractionDigits:2}):'')+'</p>'+(x.nota?'<p class="alerta">⚠ '+esc(x.nota)+'</p>':'')+
+    (x.gm&&!x.fim?'<p class="alerta">⚠ O GM7 diz entregue. Corrigir a baixa ou apresentar o canhoto.</p>':'')+
+    (x.cond&&x.cond.c!=='Completa e sem avaria'?'<p class="alerta">⚠ '+esc(x.cond.c)+': '+esc(x.cond.obs)+'</p>':'')+(x.rec?'<p class="i">Devolvida em '+dh(x.rec.t)+' · '+(x.rec.turno==='Dia'?'<b>dia</b>: conferida por '+esc(x.rec.q)+' e pela 3C ('+esc(x.rec.nome)+')':'<b>madrugada</b>: conferida só pela 3C'+(x.rec.nome?' ('+esc(x.rec.nome)+')':''))+'</p>':'')+
+    (x.comp?'<p class="i">Comprovante com '+esc(x.comp.q)+' em '+dh(x.comp.t)+'</p>'+(x.comp.foto?'<button type="button" class="leve" data-a="foto" data-nf="'+esc(x.id)+'">Ver comprovante assinado</button>':''):'')+(x.nc?'':passos(x))+
+    '<div class="ln">'+a+(x.ant?bt('volta',x.id,'Desfazer última marcação','leve'):'')+'</div>'+
+    '<details><summary>Histórico</summary><ol>'+x.log.map(function(l){return '<li>'+(l.d?dm(l.t):dh(l.t))+' · <b>'+esc(l.q)+'</b> · '+esc(l.x)+'</li>';}).join('')+'</ol></details></article>';}
+function semRel(){return base().filter(function(x){return !x.rel&&!x.fim;});}
+function tela(){var l=base();avisoMotivo();var sr=semRel().length;$('env').hidden=!sr;$('env').textContent='Marcar relação enviada à 3C ('+sr+')';
+  $('kpis').innerHTML=F.map(function(f){return '<button type="button" data-f="'+f[0]+'" class="'+(filtro===f[0]?'on':'')+'" aria-pressed="'+(filtro===f[0])+'"><b>'+l.filter(function(x){return f[2](est(x));}).length+'</b><span>'+f[1]+'</span></button>';}).join('');
+  var fx=F.filter(function(f){return f[0]===filtro;})[0],v=l.filter(function(x){return fx[2](est(x));}).sort(function(a,b){return est(a).p-est(b).p||a.em-b.em;});
+  if($('tenv').open)verTrata();
+  $('lista').innerHTML=v.length?v.map(cartaoNF).join(''):'<p class="vazio">Nenhuma nota nesta seleção.</p>';}
+function copia(x){var o={};CAMPOS.forEach(function(k){if(x[k]!=null)o[k]=x[k];});if(o.nc)delete o.nc;return JSON.parse(JSON.stringify(o));}
+function achar(nf){return B.filter(function(x){return x.id===nf;})[0];}
+function sel(id,rot,ops){return '<label>'+rot+'<select id="rt-'+id+'"><option value="">Escolha…</option>'+ops.map(function(o){return '<option>'+o+'</option>';}).join('')+'</select></label>';}
+function inp(id,rot,tipo,ex){return '<label>'+rot+'<input id="rt-'+id+'" type="'+(tipo||'text')+'" maxlength="120" autocomplete="off" '+(ex||'')+'></label>';}
+/* a foto é reduzida no próprio aparelho antes de guardar */
+var foto='',lendo=0,vez=0;
+function lerFoto(arq){foto='';$('fv').innerHTML='';$('de').textContent='';var v=++vez;if(!arq){lendo=0;return;}lendo=1;
+  var u=URL.createObjectURL(arq),im=new Image(),fim=function(e){URL.revokeObjectURL(u);if(v!==vez||!$('fv'))return;lendo=0;if(e){$('de').textContent=e;$('ft').value='';}else $('fv').innerHTML='<img class="fgr" alt="Foto escolhida da nota assinada" src="'+foto+'"><p class="st">Confira se a assinatura do conferente da 3C, a data e o número da NF estão legíveis.</p>';};
+  im.onload=function(){if(v!==vez){URL.revokeObjectURL(u);return;}var k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);foto=c.toDataURL('image/jpeg',.72);fim('');};
+  im.onerror=function(){fim('Não consegui abrir essa foto. Escolha uma imagem JPG ou PNG.');};im.src=u;}
+var DIA='Dia: conferente da Mandalog e da 3C',NOITE='Madrugada: só a conferência da 3C';
+function conf(){foto='';lendo=0;return sel('c1','Como a mercadoria chegou',['Completa e sem avaria','Com falta ou avaria'])+inp('c2','O que faltou ou avariou (obrigatório se houver)')+inp('c3','Nome do conferente da 3C que recebeu')+'<label>Foto do comprovante assinado<input id="rt-ft" type="file" accept="image/*"></label><div id="rt-fv" aria-live="polite"></div>';}
+function valida(){var c=$('c1').value;if(!c)return 'Escolha como a mercadoria chegou.';if(c!=='Completa e sem avaria'&&!$('c2').value.trim())return 'Descreva a falta ou avaria.';if(!$('c3').value.trim())return 'Informe o nome do conferente da 3C.';if(lendo)return 'Aguarde a foto terminar de carregar.';if(!foto)return 'Anexe a foto do comprovante assinado.';return '';}
+/* devolução completa encerra com o comprovante; reentrega e avaria continuam em aberto */
+function comprova(x,q,ini){var c=$('c1').value,o=$('c2').value.trim(),n=Date.now();x.cond={c:c,obs:o};x.comp={t:n,q:q,foto:foto};var fecha=x.dest.k==='Devolução'&&c==='Completa e sem avaria';if(fecha)x.fim={t:n,q:q,r:'Devolvida no CD em '+dm(x.rec.t)+', comprovante assinado'};
+  return [ini+'. 3C: '+$('c3').value.trim()+'. '+c+(o?' ('+o+')':'')+', com foto do comprovante'+(fecha?'. Encerrada':'')];}
+var TELAS={
+  rec:{t:'Registrar devolução no CD',h:function(){return sel('c4','Quando descarregou',[DIA,NOITE])+inp('c5','Data e hora da descarga','datetime-local')+'<div id="rt-gn" hidden><p class="st" style="margin:12px 0 0">A nota fica em "Buscar comprovante na 3C" até a Mandalog pegar o documento assinado.</p></div><div id="rt-gd" hidden>'+conf()+'</div>';},
+    s:function(x,q){var tu=$('c4').value,w=$('c5').value,ms=w?new Date(w).getTime():0;if(!tu)return 'Informe se foi de dia ou de madrugada.';if(!ms)return 'Informe a data e a hora da descarga.';if(ms>Date.now())return 'A descarga não pode ser no futuro.';if(iso(ms)<x.data)return 'A descarga não pode ser antes da data de saída.';
+      if(tu===NOITE){x.rec={t:ms,q:q,turno:'Madrugada',nome:''};return ['Devolvida no CD em '+dh(ms)+', madrugada, conferida só pela 3C. Falta o comprovante'];}
+      var e=valida();if(e)return e;x.rec={t:ms,q:q,turno:'Dia',nome:$('c3').value.trim()};return comprova(x,q,'Devolvida no CD em '+dh(ms)+', conferida por '+q+' e pela 3C');}},
+  comp:{t:'Peguei o comprovante',h:function(){return conf();},s:function(x,q){var e=valida();if(e)return e;x.rec={t:x.rec.t,q:x.rec.q,turno:x.rec.turno,nome:$('c3').value.trim()};return comprova(x,q,'Comprovante da madrugada com '+q);}},
+  repro:{t:'Reprogramar ou cancelar',h:function(){return sel('c4','A mercadoria está no CD?',['Sim, conferi no CD','Não encontrei no CD'])+sel('c1','O que foi definido',['Nova saída programada','Cancelada pela 3C'])+inp('c3','Nova data de saída','date','min="'+iso(Date.now())+'"');},
+    s:function(x,q){var v=$('c4').value,k=$('c1').value,d=$('c3').value;if(!v)return 'Confirme se a mercadoria está no CD.';if(v.charAt(0)==='N'){x.nc=false;return ['Não carregada, mas a mercadoria não está no CD. Passou para o controle de retorno'];}if(!k)return 'Escolha o que foi definido.';if(k.charAt(0)==='N'&&!d)return 'Informe a nova data de saída.';if(d&&d<iso(Date.now()))return 'A nova data não pode ser anterior a hoje.';x.fim={t:Date.now(),q:q,r:k.charAt(0)==='N'?'Nova saída em '+isoDm(d):'Cancelada pela 3C'};return [k+(k.charAt(0)==='N'?' para '+isoDm(d):'')+', mercadoria conferida no CD'];}},
+  pedi:{t:'Pedi a senha à 3C',h:function(){return inp('c2','A quem pediu e por onde');},
+    s:function(x,q){var o=$('c2').value.trim();if(!o)return 'Informe a quem pediu e por onde.';x.ped={t:Date.now(),q:q};return ['Senha pedida à 3C: '+o];}},
+  dest:{t:'Senha da 3C e destino',h:function(){return sel('c1','Destino autorizado',['Reentrega','Devolução'])+inp('c2','Senha da 3C')+inp('c3','Nova data de saída (só reentrega)','date','min="'+iso(Date.now())+'"');},
+    s:function(x,q){var k=$('c1').value,s=$('c2').value.trim(),d=$('c3').value;if(!k)return 'Escolha o destino autorizado.';if(!s)return 'Informe a senha. Sem senha, o CD não recebe e a carga continua com o motorista.';if(k==='Reentrega'&&!d)return 'Informe a nova data de saída.';if(k==='Reentrega'&&d<iso(Date.now()))return 'A nova data não pode ser anterior a hoje.';if(!x.ped)x.ped={t:Date.now(),q:q};x.dest={t:Date.now(),q:q,k:k,senha:s,data:k==='Reentrega'?d:''};return [k+(x.dest.data?' para '+isoDm(d):'')+', senha '+s];}},
+  fim:{t:'Encerrar com prova',h:function(x){return sel('c1','Prova conferida',x.dest.k==='Reentrega'?['Canhoto assinado e datado','2ª via assinada pelo cliente']:['Falta ou avaria resolvida com a 3C','NFD emitida'])+inp('c2','Número do protocolo ou da NFD');},
+    s:function(x,q){var c=$('c1').value,o=$('c2').value.trim();if(!c)return 'Escolha a prova conferida.';if(!o)return 'Informe o número do protocolo ou da NFD.';x.fim={t:Date.now(),q:q,r:c.indexOf('Falta')===0?'Falta ou avaria resolvida com a 3C':c==='NFD emitida'?'Devolução concluída, NFD emitida':'Reentrega concluída, canhoto assinado'};return ['Encerrada: '+c+', nº '+o];}},
+  canhoto:{t:'Foi entregue, tenho o canhoto',h:function(){return sel('c1','O canhoto tem NF, data, nome e assinatura?',['Sim, conferi os quatro','Não, falta alguma informação'])+inp('c2','Número do protocolo');},
+    s:function(x,q){var c=$('c1').value,o=$('c2').value.trim();if(!c)return 'Confira o canhoto.';if(c.charAt(0)==='N')return 'Canhoto incompleto não encerra a nota. Peça a 2ª via ao cliente.';if(!o)return 'Informe o número do protocolo.';x.fim={t:Date.now(),q:q,r:'Entrega comprovada com canhoto'};return ['Encerrada com canhoto válido, protocolo '+o];}}
+};
+function abrir(a,nf){var x=achar(nf);if(!quem()){$('fb').textContent='Preencha "Seu nome" no topo da página antes de marcar.';document.getElementById('nome').focus();return;}
+  alvo={a:a,nf:nf};$('dt').textContent=TELAS[a].t;$('ds').textContent='NF '+x.nf+' · '+x.cli+' · conferido por '+quem();$('dc').innerHTML=TELAS[a].h(x);$('de').textContent='';$('dlg').showModal();}
+function relacao(){var g=[['🔴 *CRÍTICAS*',function(e){return e.c==='verm';}],['🟡 *NÃO CARREGADA, REPROGRAMAR*',function(e){return e.k==='nc';}],['🟡 *SEM SENHA DA 3C*',function(e){return e.k==='pedir'||e.k==='espera';}],['🔵 *COM SENHA, LEVAR AO CD*',function(e){return e.k==='levar';}],['🔵 *REENTREGA PROGRAMADA*',function(e){return e.k==='prog';}],['🟡 *BUSCAR COMPROVANTE NA 3C*',function(e){return e.k==='comp';}],['🟡 *FALTA OU AVARIA A TRATAR*',function(e){return e.k==='dev';}]],l=base(),ab=l.filter(function(x){return !x.fim;}),o=opn();
+  var s='*RETORNOS EM ABERTO* · '+(o||'Todas as operações')+'\n'+dh(Date.now())+' · '+ab.length+(ab.length===1?' nota':' notas')+'\n';
+  g.forEach(function(k,i){var v=ab.filter(function(x){var e=est(x);return k[1](e)&&(i===0||e.c!=='verm');}).sort(function(a,b){return a.em-b.em;});if(v.length)s+='\n'+k[0]+'\n'+v.map(function(x){return '• NF '+x.nf+' · '+x.cli+' · '+est(x).t+(x.nc?'':' · carga '+(x.rec?'no CD':true?'a confirmar, motorista '+x.mot:'com '+x.mot))+' · '+parado(x);}).join('\n')+'\n';});
+  alvo=null;$('dt').textContent='Resumo interno';$('ds').textContent='Confira, copie e cole no grupo interno.';$('dc').innerHTML='<textarea id="rt-rt" readonly aria-label="Texto da relação"></textarea>';$('rt').value=s;$('de').textContent='';$('dok').textContent='Copiar texto';$('dlg').showModal();}
+/* não carregada com nova saída ainda não foi entregue: para a 3C conta como em andamento */
+function enc(x){return !!x.fim&&String(x.fim.r||'').indexOf('Nova saída')!==0;}
+function situ(x){var k=est(x).k;return k==='fim'&&!enc(x)?['REPROGRAMADA',AZUL[0],'#fff']:k==='fim'?['ENCERRADA',VERDE[1],'#fff']:k==='nc'?['REPROGRAMAR',AMBAR[0],'#241300']:(k==='pedir'||k==='espera')?['AG. SENHA',AMBAR[0],'#241300']:k==='dev'?['EM TRATATIVA',VERM[0],'#fff']:x.dest.k==='Reentrega'?['REENTREGA',AZUL[0],'#fff']:['DEVOLUÇÃO',ROXO[0],'#fff'];}
+function doDia(){var d=$('td').value;return base().filter(function(x){return iso(x.em)===d;}).sort(function(a,b){return (a.plano+a.cli+a.nf).localeCompare(b.plano+b.cli+b.nf);});}
+function imagemTrata(){
+  var l=doDia(),op=opn()||'Todas as operações';if(!l.length)return null;novo(100);
+  var li=l.map(function(x){var m=quebra(x.motivo,158,14,600,3),z=quebra(tratativa(x),180,14,700,5);return {x:x,m:m,z:z,h:Math.max(66,26+Math.max(m.length,z.length)*19)};}),tot=0;li.forEach(function(a){tot+=a.h;});
+  var y0=470,h=y0+50+tot+10+110,c=novo(h),n=l.length,fim=l.filter(enc).length,ag=l.filter(function(x){var k=est(x).k;return k==='pedir'||k==='espera';}).length;
+  topo('Tratativas das NFs não entregues','3 Corações · '+op,['RETORNO DO DIA SEGUINTE',AZUL[0]]);
+  cartao(40,268,1000,150,28);var q=String(n);txt(q,72,372,84,T1,800);var xn=72+larg(q,84,800)+22;
+  txt(n===1?'NF acompanhada':'NFs acompanhadas',xn,334,26,T1,800);txt(fim+(fim===1?' encerrada':' encerradas')+'  ·  '+(n-fim)+' em andamento  ·  '+ag+' aguardando senha',xn,372,20,T2,600);txt('Referente à relação de não entregues enviada ao final do dia',xn,400,17,T2,600);
+  txt('Motivo e tratativa de cada NF',40,y0-20,26,T1,800);cartao(40,y0,1000,50+tot+10,22);
+  [['Plano',64],['Cliente / cidade',184],['Nota fiscal',420],['Motivo',514],['Situação',684],['Tratativa',838]].forEach(function(k){txt(k[0],k[1],y0+32,14,T2,800);});
+  c.cortes=[y0-34];c.titulo='Tratativas das NFs não entregues · '+op;var yy=y0+50;
+  li.forEach(function(a,i){var x=a.x,s=situ(x);ret(60,yy,960,1,TRILHO);if(i)c.cortes.push(yy);
+    txt(x.plano,64,yy+27,16,T1,800);txt(x.op.replace('Café ','').toUpperCase(),64,yy+45,12,T2,800);txt(cabe(x.cli,226,16,800),184,yy+27,16,T1,800);txt(cabe(x.cid,226,14),184,yy+47,14,T2,400);txt(x.nf,420,yy+27,16,T1,800);
+    a.m.forEach(function(w,k){txt(w,514,yy+27+k*19,14,T1,600);});selo(s[0],684,yy+11,s[1],s[2],12);a.z.forEach(function(w,k){txt(w,838,yy+27+k*19,14,T1,700);});yy+=a.h;});
+  rodape(h,'Tratativas das NFs não entregues');return c;
+}
+var PRONTO=null;
+function verTrata(){var g0=S.dados;S.dados={data:$('td').value||iso(Date.now()),lidoEm:new Date().toISOString()};try{verTrata2();}finally{S.dados=g0;}}
+function verTrata2(){var c=imagemTrata(),v=$('tv');v.innerHTML='';PRONTO=null;['twa','tww','tbx','ttx','tms'].forEach(function(i){$(i).disabled=!c;});if(!c){v.innerHTML='<p class="st">Nenhuma NF não entregue nessa data de saída.</p>';return;}
+  var p=fatiar(c);PRONTO=p.map(function(x,i){return new File([blob(x)],'tratativas-'+S.dados.data+(p.length>1?'-'+(i+1):'')+'.png',{type:'image/png'});});
+  p.forEach(function(x,i){var im=new Image();im.src=x.toDataURL('image/png');im.alt='Imagem '+(i+1)+' de '+p.length+' que será enviada';v.appendChild(im);});}
+function baixaTudo(m){PRONTO.forEach(function(a){baixar(a,a.name);});$('tf').textContent=m||'Imagem baixada.';}
+function copiaT(i,depois){var cop;try{cop=navigator.clipboard.write([new ClipboardItem({'image/png':PRONTO[i]})]);}catch(e){cop=Promise.reject(e);}
+  cop.then(function(){$('tf').textContent=depois;},function(){baixaTudo('Não consegui copiar: a imagem foi baixada. Anexe no grupo pelo clipe.');});}
+/* mensagem padrão que acompanha a imagem: data e totais saem da própria lista */
+function mensagemPadrao(){var l=doDia(),n=l.length,f=l.filter(enc).length,ag=l.filter(function(x){var k=est(x).k;return k==='pedir'||k==='espera';}),nf=function(v){return v.map(function(x){return x.nf;}).join(', ');},h=new Date().getHours();
+  return (h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+', pessoal.\n\n*Tratativas das NFs não entregues | '+(opn()||'Todas as operações')+' | Saídas de '+isoDm($('td').value)+'*\n\nSegue o retorno das notas da relação enviada ao final do dia, com a tratativa de cada uma.\n\n• NFs acompanhadas: '+n+'\n• Encerradas: '+f+'\n• Em andamento: '+(n-f)+
+    (ag.length?'\n\n*Precisamos da 3C:* liberação de senha para '+(ag.length===1?'a NF ':'as NFs ')+nf(ag)+'.':'')+(n>f?'\n\nAs notas em andamento seguem no nosso controle até o comprovante de devolução ou a entrega comprovada.':'\n\nTodas as notas dessa relação estão encerradas.');}
+function enviaWa(){var a=PRONTO;if(!a)return;if(navigator.share&&navigator.canShare&&navigator.canShare({files:a}))navigator.share({files:a}).then(function(){$('tf').textContent='Compartilhado. Confira no grupo se a mensagem saiu.';},function(e){if(e&&e.name==='AbortError')$('tf').textContent='Compartilhamento cancelado.';else semShareT();});else semShareT();}
+function semShareT(){if(PRONTO.length>1)baixaTudo('Imagens baixadas. Abra o grupo no WhatsApp e anexe.');else copiaT(0,'Imagem copiada. Abra o grupo no WhatsApp, cole com Ctrl+V e envie.');}
+function enviaWeb(){if(!PRONTO)return;if(PRONTO.length>1)baixaTudo('Imagens baixadas. Anexe no grupo pelo clipe.');else copiaT(0,'Imagem copiada. No WhatsApp Web, abra o grupo e cole com Ctrl+V.');window.open('https://web.whatsapp.com/','mandalog-whatsapp');}
+/* reporte à 3C no dia seguinte: mesmas NFs da relação enviada no fim do dia, sem nome de motorista */
+function tratativa(x){var k=est(x).k,s=x.dest?x.dest.k+' autorizada, senha '+x.dest.senha:'';
+  return k==='fim'?(x.fim.r||'Ciclo encerrado'):k==='nc'?'Não carregada, em reprogramação':k==='pedir'?'Senha em solicitação à 3C':k==='espera'?'Aguardando senha da 3C':k==='levar'?s+(x.dest.data?', nova saída em '+isoDm(x.dest.data):'')+', retorno ao CD a confirmar':
+    k==='comp'?'Devolvida no CD em '+dm(x.rec.t)+', comprovante a retirar':k==='prog'?'Reentrega programada para '+isoDm(x.dest.data):k==='vencida'?'Reentrega a reprogramar':'Devolvida com falta ou avaria, em tratativa';}
+function textoTrata(){var d=$('td').value,v=doDia();
+  $('rt').value=!v.length?'':'*TRATATIVAS DAS NFs NÃO ENTREGUES*\nSaídas de '+isoDm(d)+' · '+(opn()||'todas as operações')+'\nReferente à relação enviada ao final do dia\n\n'+v.map(function(x){return '• *NF '+x.nf+'* · '+x.cli+'\n  Motivo: '+x.motivo+'\n  Tratativa: '+tratativa(x);}).join('\n\n')+'\n\nEncerradas: '+v.filter(enc).length+' de '+v.length;
+  $('de').textContent=v.length?'':'Nenhuma NF não entregue nessa data de saída.';$('dok').disabled=!v.length;}
+function trata(){alvo=null;$('dt').textContent='Tratativas em texto';$('ds').textContent='Confira cada linha antes de enviar.';$('dc').innerHTML='<textarea id="rt-rt" readonly aria-label="Texto das tratativas"></textarea>';$('dok').textContent='Copiar texto';textoTrata();$('dlg').showModal();}
+
+var raiz=document.getElementById('ret');
+raiz.addEventListener('click',function(ev){var f=ev.target.closest('[data-f]'),b=ev.target.closest('[data-a]');
+  if(f){filtro=f.getAttribute('data-f');tela();return;}if(!b)return;var a=b.getAttribute('data-a'),id=b.getAttribute('data-nf');$('fb').textContent='';
+  if(a==='fechar')$('dlg').close();else if(a==='ffoto')$('dfoto').close();else if(a==='relacao')relacao();else if(a==='trata')trata();else if(a==='ler')carregar(true);
+  else if(a==='foto'){var y=achar(id);b.disabled=true;api({acao:'foto',chave:y.comp.foto}).then(function(j){b.disabled=false;$('ffi').src=j.foto;$('fft').textContent='Comprovante assinado · NF '+y.nf;$('dfoto').showModal();},function(e){b.disabled=false;$('fb').textContent='Não abriu a foto: '+e.message+'.';});}
+  else if(a==='enviei'||a==='volta'){var q=quem();if(!q){$('fb').textContent='Preencha "Seu nome" no topo da página antes de marcar.';document.getElementById('nome').focus();return;}
+    b.disabled=true;
+    if(a==='enviei')api({acao:'relacao',ids:semRel().map(function(x){return x.id;}),quem:q}).then(function(j){b.disabled=false;$('fb').textContent=j.n+(j.n===1?' nota marcada':' notas marcadas')+' como informadas à 3C.';carregar(false);},function(e){b.disabled=false;falhou(e,$('fb'));});
+    else{var x=achar(id);api({acao:'desfazer',id:x.id,v:x.v,quem:q}).then(function(j){trocar(j.nota);$('fb').textContent='NF '+x.nf+': marcação desfeita. O histórico foi mantido.';},function(e){b.disabled=false;falhou(e,$('fb'));});}}
+  else if(TELAS[a])abrir(a,id);});
+$('df').addEventListener('submit',function(ev){ev.preventDefault();
+  if(!alvo){var t=$('rt');t.select();var ok=function(){$('dlg').close();$('fb').textContent='Texto copiado.';},ruim=function(){$('de').textContent='Não copiou sozinho. Use Ctrl+C no texto selecionado.';};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(ok,ruim);else ruim();return;}
+  if($('dok').disabled)return;
+  var x=JSON.parse(JSON.stringify(achar(alvo.nf))),q=quem(),r=TELAS[alvo.a].s(x,q);
+  if(typeof r==='string'){$('de').textContent=r;return;}
+  var m=copia(x),fo='';if(alvo.a==='repro'&&x.nc===false)m.nc=false;if(m.comp&&String(m.comp.foto).indexOf('data:')===0){fo=m.comp.foto;m.comp.foto='';}
+  $('dok').disabled=true;$('dok').textContent='Salvando…';$('de').textContent='';
+  api({acao:'marcar',id:x.id,v:x.v,quem:q,texto:r[0],m:m,foto:fo||undefined}).then(function(j){$('dlg').close();trocar(j.nota);$('fb').textContent='NF '+x.nf+': '+r[0]+'.';},
+    function(e){$('dok').disabled=false;$('dok').textContent='Salvar';falhou(e,$('de'));});});
+$('dlg').addEventListener('close',function(){$('dok').textContent='Salvar';$('dok').disabled=false;});
+$('dc').addEventListener('change',function(ev){if(ev.target.id==='rt-ft')lerFoto(ev.target.files[0]);if(ev.target.id==='rt-c4'&&$('gd')){$('gd').hidden=ev.target.value!==DIA;$('gn').hidden=ev.target.value!==NOITE;}});
+$('td').addEventListener('change',verTrata);$('tenv').addEventListener('toggle',function(){if($('tenv').open)verTrata();});
+$('twa').addEventListener('click',enviaWa);$('tww').addEventListener('click',enviaWeb);$('tbx').addEventListener('click',function(){if(PRONTO)baixaTudo();});
+$('tms').addEventListener('click',function(){var m=mensagemPadrao();navigator.clipboard.writeText(m).then(function(){$('tf').textContent='Mensagem copiada. Cole no grupo junto com a imagem.';},function(){trata();$('dt').textContent='Mensagem padrão';$('rt').value=m;$('de').textContent='';});});
+$('busca').addEventListener('input',tela);
+setInterval(function(){if(S.aba==='retornos'&&!document.hidden&&!$('dlg').open&&Date.now()-lidoEm>=60000)carregar(Date.now()-sincEm>=300000);},5000);
+return {abrir:function(novaVez){if(novaVez||!lidoEm)carregar(true);if(ultimo)tela();}};
+})();
 $('data').value=hoje();$('senha').value=guardado().senha||'';
 $('data').addEventListener('change',function(){if($('senha').value)ler(false);else tela();});
 var img=new Image();img.crossOrigin='anonymous';img.onload=function(){logo=img;if(S.dados)tela();};img.src=LOGO;
