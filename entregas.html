@@ -169,7 +169,7 @@ td.tl{text-align:left;white-space:normal;min-width:90px}td.bom{color:#4ade80;fon
 <div class="avisos" id="rt-sem" hidden></div>
 <label style="margin-bottom:12px">Buscar NF, plano, cliente ou motorista<input id="rt-busca" type="search" autocomplete="off"></label>
 <div id="rt-kpis"></div>
-<div class="ln"><button type="button" data-a="ler">Atualizar retornos</button><button type="button" data-a="relacao">Resumo interno para o WhatsApp</button><button type="button" data-a="enviei" id="rt-env"></button></div>
+<div class="ln"><button type="button" data-a="ler">Atualizar retornos</button><button type="button" data-a="relacao">Resumo interno para o WhatsApp</button><button type="button" data-a="enviei" id="rt-env"></button><button type="button" data-a="desenviei" id="rt-des" hidden></button></div>
 <details class="env" id="rt-tenv"><summary>Enviar tratativas à 3C</summary><div class="grade" style="margin:10px 0"><label>NFs com saída em<input id="rt-td" type="date"></label></div>
 <div class="ln"><button type="button" class="wa grande" id="rt-twa">Enviar tratativas à 3C (WhatsApp)</button><button type="button" id="rt-tww">WhatsApp Web (computador sem o app)</button><button type="button" id="rt-tbx">Baixar imagem</button><button type="button" id="rt-tms">Copiar mensagem padrão</button><button type="button" id="rt-ttx" data-a="trata">Lista em texto</button></div>
 <p class="st" style="margin:8px 0">O botão verde abre o compartilhamento: escolha <b>WhatsApp</b> e depois o grupo.</p><p id="rt-tf" role="status"></p><div id="rt-tv"></div></details>
@@ -1298,7 +1298,13 @@ function cartaoNF(x){var e=est(x),crit=e.c==='verm',a='';
     obsOutro(x)+'<div class="ln">'+a+(x.ant?bt('volta',x.id,'Desfazer última marcação','leve'):'')+'</div>'+
     '<details><summary>Histórico</summary><ol>'+x.log.map(function(l){return '<li>'+(l.d?dm(l.t):dh(l.t))+' · <b>'+esc(l.q)+'</b> · '+esc(l.x)+'</li>';}).join('')+'</ol></details></article>';}
 function semRel(){return base().filter(function(x){return !x.rel&&!x.fim;});}
-function tela(){var l=base();avisoMotivo();var sr=semRel().length;$('env').hidden=!sr;$('env').textContent='Marcar relação enviada à 3C ('+sr+')';
+/* cada clique em Marcar relação enviada grava o mesmo horário em todas as notas: é assim que se acha o último envio, para desmarcar tudo de uma vez */
+function ultimoEnvio(){var v=base().filter(function(x){return x.rel&&!x.fim;}),t=Math.max.apply(null,v.map(function(x){return x.rel.t;}).concat(0));return v.filter(function(x){return x.rel.t===t;});}
+function desmarcar(ids,q){var ok=0,erro=null,fila=ids.slice();
+  function vai(){var id=fila.shift(),x=id&&achar(id);if(!id)return Promise.resolve();if(!x||!x.rel)return vai();var m=copia(x);delete m.rel;if(x.nc===false)m.nc=false;
+    return api({acao:'marcar',id:x.id,v:x.v,quem:q,texto:'Desmarcada: a relação não foi enviada à 3C',m:m}).then(function(){ok++;},function(e){erro=e;}).then(vai);}
+  return Promise.all([vai(),vai(),vai(),vai()]).then(function(){return {ok:ok,erro:erro};});}
+function tela(){var l=base();avisoMotivo();var ue=ultimoEnvio();$('des').hidden=!ue.length;if(ue.length)$('des').textContent='Desmarcar envio de '+dh(ue[0].rel.t)+' ('+ue.length+')';var sr=semRel().length;$('env').hidden=!sr;$('env').textContent='Marcar relação enviada à 3C ('+sr+')';
   $('kpis').innerHTML=F.map(function(f){return '<button type="button" data-f="'+f[0]+'" class="'+(filtro===f[0]?'on':'')+'" aria-pressed="'+(filtro===f[0])+'"><b>'+l.filter(function(x){return f[2](est(x));}).length+'</b><span>'+f[1]+'</span></button>';}).join('');
   var fx=F.filter(function(f){return f[0]===filtro;})[0],v=l.filter(function(x){return fx[2](est(x));}).sort(function(a,b){return est(a).p-est(b).p||a.em-b.em;});
   if($('tenv').open)verTrata();
@@ -1395,6 +1401,8 @@ raiz.addEventListener('click',function(ev){var f=ev.target.closest('[data-f]'),b
   if(f){filtro=f.getAttribute('data-f');tela();return;}if(!b)return;var a=b.getAttribute('data-a'),id=b.getAttribute('data-nf');$('fb').textContent='';
   if(a==='fechar')$('dlg').close();else if(a==='ffoto')$('dfoto').close();else if(a==='relacao')relacao();else if(a==='trata')trata();else if(a==='ler')carregar(true);
   else if(a==='foto'){var y=achar(id);b.disabled=true;api({acao:'foto',chave:y.comp.foto}).then(function(j){b.disabled=false;$('ffi').src=j.foto;$('fft').textContent='Comprovante assinado · NF '+y.nf;$('dfoto').showModal();},function(e){b.disabled=false;$('fb').textContent='Não abriu a foto: '+e.message+'.';});}
+  else if(a==='desenviei'){var qd=quem();if(!qd){$('fb').textContent='Preencha "Seu nome" no topo da página antes de marcar.';document.getElementById('nome').focus();return;}
+    b.disabled=true;$('fb').textContent='Desmarcando…';desmarcar(ultimoEnvio().map(function(x){return x.id;}),qd).then(function(r){b.disabled=false;$('fb').textContent=r.ok+(r.ok===1?' nota desmarcada':' notas desmarcadas')+': a relação não foi enviada à 3C.'+(r.erro?' Parte não salvou: '+r.erro.message+'. Clique de novo.':'');carregar(false);});}
   else if(a==='enviei'||a==='volta'){var q=quem();if(!q){$('fb').textContent='Preencha "Seu nome" no topo da página antes de marcar.';document.getElementById('nome').focus();return;}
     b.disabled=true;
     if(a==='enviei')api({acao:'relacao',ids:semRel().map(function(x){return x.id;}),quem:q}).then(function(j){b.disabled=false;$('fb').textContent=j.n+(j.n===1?' nota marcada':' notas marcadas')+' como informadas à 3C.';carregar(false);},function(e){b.disabled=false;falhou(e,$('fb'));});
